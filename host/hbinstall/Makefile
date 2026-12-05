@@ -13,8 +13,13 @@ LDADD := -lSceIpmi -lkernel_web -lSceLibcInternal -lSceNet -lSceSsl -lSceHttp -l
 
 all: $(ELF)
 
-$(ELF): main.c elfldr_boot.c notify.c update_impl.inc webapp/index.html icons/wk-store.png
-	$(CC) $(CFLAGS) -o $@ main.c elfldr_boot.c notify.c /tmp/elfldr-src/elfldr.c /tmp/elfldr-src/pt.c $(LDADD)
+ELFLDR_SRC := /tmp/elfldr-src
+ASSETS := sce_sys/param.json sce_sys/icon0.png sce_sys/pic1.png webapp/index.html \
+	icons/launcher-home.jpg icons/x-f1reball-x.jpg icons/wk-store.png assets/bootstrap.elf
+ELFLDR_DEPS := $(ELFLDR_SRC)/elfldr.c $(ELFLDR_SRC)/elfldr.h $(ELFLDR_SRC)/pt.c $(ELFLDR_SRC)/pt.h
+
+$(ELF): main.c iconsmall.c iconsmall.h elfldr_boot.c notify.c notify.h update_impl.inc $(ASSETS) $(ELFLDR_DEPS)
+	$(CC) $(CFLAGS) -o $@ main.c iconsmall.c elfldr_boot.c notify.c /tmp/elfldr-src/elfldr.c /tmp/elfldr-src/pt.c $(LDADD)
 
 clean:
 	rm -f $(ELF)

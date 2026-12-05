@@ -24,7 +24,7 @@ The full [guide](https://x-f1reball-x.github.io/elf-launcher/docs/guide/) has mo
 
 - D-pad: move between tiles, buttons and the sidebar
 - Cross: press the selected item
-- Triangle: load the selected payload
+- Triangle: refresh the page
 - Circle: go back
 - Square: open the Quick menu
 

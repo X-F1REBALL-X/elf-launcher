@@ -25,10 +25,9 @@
 #include <sys/user.h>
 #include <ps5/kernel.h>
 #include <stdarg.h>
+#include "notify.h"
 
 int sceSystemServiceLaunchWebBrowser(const char *uri, void *);
-#define IOVEC_SIZE(x) (sizeof(x) / sizeof(struct iovec))
-#define IOVEC_ENTRY(x) {x ? x : 0, x ? strlen(x) + 1 : 0}
 #define TITLE_ID "ELFL00001"
 #ifndef EL_HTTP_PORT
 #define EL_HTTP_PORT 1000
@@ -36,7 +35,7 @@ int sceSystemServiceLaunchWebBrowser(const char *uri, void *);
 #ifndef PORT
 #define PORT EL_HTTP_PORT
 #endif
-#define HOME_ICON_VERSION "1.0.23"
+#define HOME_ICON_VERSION "1.0.25"
 #define HOME_ICON_VER_PATH "/data/elf-launcher/home-icon.ver"
 
 #define INCASSET(name, file)                                                   \
@@ -60,6 +59,8 @@ INCASSET(ico_owner_avatar, "icons/x-f1reball-x.jpg");
 INCASSET(ico_wk_store, "icons/wk-store.png");
 
 static int send_blob(int c, const char *ctype, const void *body, size_t n);
+/* Serializes https_download_url users: g_upd_err is one shared buffer. */
+static pthread_mutex_t dl_mu = PTHREAD_MUTEX_INITIALIZER;
 
 /* ---- APP_VERSION of this build (embedded webapp) and of the mirror copy ----
  * A launcher sent straight to elfldr (:9021) only lives in RAM; boot loaders
@@ -118,10 +119,10 @@ static int file_app_ver(const char *path, char *out, size_t outsz) {
   free(b);
   return rc;
 }
-/* -1 a<b, 0 equal/unknown, 1 a>b (numeric x.y.z) */
+/* -1 a<b, 0 equal/unknown, 1 a>b (numeric x.y.z[.n], like 2.1.6.59) */
 static int ver_cmp(const char *a, const char *b) {
   int i;
-  for (i = 0; i < 3; i++) {
+  for (i = 0; i < 4; i++) {
     long x = strtol(a, (char **)&a, 10), y = strtol(b, (char **)&b, 10);
     if (x != y)
       return x > y ? 1 : -1;
@@ -131,30 +132,29 @@ static int ver_cmp(const char *a, const char *b) {
   return 0;
 }
 
+static int send_code(int c, int code, const char *ctype, const char *cors,
+                     const void *body, size_t n);
+static char g_cors[256];
+
+/* built-in icons are linked with ?v=N, so a long cache is safe */
+static int send_icon_blob(int c, const char *ctype, const void *body, size_t n) {
+  char extra[300];
+  snprintf(extra, sizeof(extra), "%sCache-Control: public, max-age=31536000\r\n",
+           g_cors);
+  return send_code(c, 200, ctype, extra, body, n);
+}
+
 static int send_icon(int c, const char *path) {
   const char *name = path;
   if (!strncmp(name, "icons/", 6))
     name += 6;
   if (!strcmp(name, "launcher-home.jpg"))
-    return send_blob(c, "image/jpeg", ico_launcher_home, ico_launcher_home_size);
+    return send_icon_blob(c, "image/jpeg", ico_launcher_home, ico_launcher_home_size);
   if (!strcmp(name, "x-f1reball-x.jpg"))
-    return send_blob(c, "image/jpeg", ico_owner_avatar, ico_owner_avatar_size);
+    return send_icon_blob(c, "image/jpeg", ico_owner_avatar, ico_owner_avatar_size);
   if (!strcmp(name, "wk-store.png"))
-    return send_blob(c, "image/png", ico_wk_store, ico_wk_store_size);
+    return send_icon_blob(c, "image/png", ico_wk_store, ico_wk_store_size);
   return -1;
-}
-
-static int __attribute__((unused)) remount_system_ex(void) {
-  struct iovec iov[] = {
-      IOVEC_ENTRY("from"),      IOVEC_ENTRY("/dev/ssd0.system_ex"),
-      IOVEC_ENTRY("fspath"),    IOVEC_ENTRY("/system_ex"),
-      IOVEC_ENTRY("fstype"),    IOVEC_ENTRY("exfatfs"),
-      IOVEC_ENTRY("large"),     IOVEC_ENTRY("yes"),
-      IOVEC_ENTRY("timezone"),  IOVEC_ENTRY("static"),
-      IOVEC_ENTRY("async"),     IOVEC_ENTRY(NULL),
-      IOVEC_ENTRY("ignoreacl"), IOVEC_ENTRY(NULL),
-  };
-  return nmount(iov, IOVEC_SIZE(iov), MNT_UPDATE);
 }
 
 static int install_file(const char *path, const uint8_t *data, size_t size) {
@@ -217,7 +217,7 @@ static int tile_dirs_and_files(void) {
 #define NID_InstallTitleDir "Wudg3Xe3heE"
 #define NID_AppUnInstall "U0R69uEHte4"
 
-static void __attribute__((unused)) elevate_for_appinst(void) {
+static void elevate_for_appinst(void) {
   uint8_t privcaps[16] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
                           0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
   kernel_set_ucred_authid(-1, 0x4801000000000013L);
@@ -225,7 +225,7 @@ static void __attribute__((unused)) elevate_for_appinst(void) {
 }
 
 
-static int __attribute__((unused)) kernel_handle(uint32_t *out) {
+static int kernel_handle(uint32_t *out) {
   if (!kernel_dynlib_handle(-1, "libkernel_web.sprx", out) ||
       !kernel_dynlib_handle(-1, "libkernel.sprx", out) ||
       !kernel_dynlib_handle(-1, "libkernel_sys.sprx", out))
@@ -233,7 +233,7 @@ static int __attribute__((unused)) kernel_handle(uint32_t *out) {
   return -1;
 }
 
-static int __attribute__((unused)) load_appinst_util(uint32_t *ah_out) {
+static int load_appinst_util(uint32_t *ah_out) {
   uint32_t kh = 0, ah = 0;
   int (*LoadStart)(const char *, size_t, const void *, uint32_t, void *,
                    int *) = 0;
@@ -363,7 +363,6 @@ out:
 /* The loader starts only when the page is opened, not during install. */
 int start_real_elfldr(void);
 pid_t elfldr_find_pid(const char *name);
-void notify(const char *fmt, ...);
 static void evlog(const char *kind, const char *fmt, ...);
 static int start_elfldr_guarded(void);
 static int loader_started;
@@ -679,7 +678,7 @@ static void handle_power(int c, const char *qs, int is_post) {
     send_json_code(c, 400, "{\"ok\":false,\"message\":\"do must be restart, rest or off\"}");
     return;
   }
-  evlog("info", "%s from the launcher", what == 1 ? "restart" : what == 2 ? "rest mode" : "power off");
+  evlog("info", "%s from the launcher", what == 1 ? "Restart" : what == 2 ? "Rest mode" : "Power off");
   snprintf(out, sizeof(out), "{\"ok\":true,\"do\":\"%s\"}", what == 1 ? "restart" : what == 2 ? "rest" : "off");
   send_json(c, 1, out, strlen(out));
   if (pthread_create(&th, NULL, power_thread, (void *)(intptr_t)what) == 0)
@@ -714,11 +713,14 @@ static const char *http_reason(int code) {
 static int send_code(int c, int code, const char *ctype, const char *cors,
                      const void *body, size_t n) {
   char hdr[512];
+  /* a caller that sets its own Cache-Control (icons) skips no-store */
+  int own = cors && strstr(cors, "Cache-Control:");
   int h = snprintf(hdr, sizeof(hdr),
                    "HTTP/1.1 %s\r\nContent-Type: %s\r\n"
-                   "Content-Length: %zu\r\nCache-Control: no-store\r\n"
+                   "Content-Length: %zu\r\n%s"
                    "%sConnection: close\r\n\r\n",
-                   http_reason(code), ctype, n, cors ? cors : "");
+                   http_reason(code), ctype, n,
+                   own ? "" : "Cache-Control: no-store\r\n", cors ? cors : "");
   if (h <= 0 || h >= (int)sizeof(hdr) || send_all(c, hdr, (size_t)h))
     return -1;
   return n ? send_all(c, body, n) : 0;
@@ -802,17 +804,22 @@ static int mirror_disk(const char *rel, char *out, size_t outsz) {
   return 0;
 }
 
-static int file_is_elf(const char *disk) {
-  unsigned char mag[4];
-  int fd;
+/* First 4 bytes of a file. 0 ok. */
+static int read_magic(const char *disk, unsigned char mag[4]) {
+  int fd = open(disk, O_RDONLY);
   ssize_t n;
-  fd = open(disk, O_RDONLY);
   if (fd < 0)
-    return 0;
+    return -1;
   n = read(fd, mag, 4);
   close(fd);
-  return n == 4 && mag[0] == 0x7f && mag[1] == 'E' && mag[2] == 'L' &&
-         mag[3] == 'F';
+  return n == 4 ? 0 : -1;
+}
+
+/* Plain ELF only (AutoPayload list); file_is_payload also takes SELF. */
+static int file_is_elf(const char *disk) {
+  unsigned char mag[4];
+  return !read_magic(disk, mag) && mag[0] == 0x7f && mag[1] == 'E' &&
+         mag[2] == 'L' && mag[3] == 'F';
 }
 
 static int local_file(const char *rel, char *out, size_t outsz) {
@@ -840,11 +847,11 @@ static int local_file(const char *rel, char *out, size_t outsz) {
 static void tile_report(int err) {
   if (err) {
     notify("Home icon failed");
-    evlog("error", "home tile install failed (0x%08X): %s", (unsigned)err, tile_fail[0] ? tile_fail : "unknown step");
-  } else {
-    notify("Home icon installed");
-    evlog("info", "home tile installed (" TITLE_ID ")");
-  }
+    evlog("error", "Home tile install failed (0x%08X): %s", (unsigned)err, tile_fail[0] ? tile_fail : "unknown step");
+  } else
+    /* Success: no Sony notify. One log line (install only runs when
+       HOME_ICON_VERSION changes or on request), so the log shows it. */
+    evlog("info", "Home tile installed");
 }
 
 /* One install attempt per process; never block :1000 on AppInstUtil. */
@@ -1638,8 +1645,10 @@ static void sock_timeouts(int fd, int rcv_ms, int snd_ms) {
 static int read_request(int c, char *buf, size_t cap, size_t *hdr_len,
                         size_t *got) {
   size_t n = 0;
-  int64_t deadline = mono_ms() + 15000;
-  sock_timeouts(c, 5000, 10000);
+  /* Headers only: a client that trickles them holds the single :1000 loop,
+     so keep this short (bodies are read by workers with longer timeouts). */
+  int64_t deadline = mono_ms() + 5000;
+  sock_timeouts(c, 2000, 10000);
   while (n + 1 < cap) {
     ssize_t r = recv(c, buf + n, cap - 1 - n, 0);
     char *e;
@@ -1771,6 +1780,29 @@ static int origin_allowed(int c, const char *origin) {
   return 0;
 }
 
+/* DNS rebinding guard: a hostile page that rebinds its own name to the
+ * console is same-origin, so it could send X-ELFL. Its Host header still
+ * carries that name, so only accept the console's own addresses.
+ * No Host at all (HTTP/1.0 tools) is allowed; browsers always send one. */
+static int host_allowed(int c, const char *hdrs, const char *end) {
+  char v[128], ip[48];
+  char *colon;
+  if (hdr_get(hdrs, end, "Host", v, sizeof(v)) || !v[0])
+    return 1;
+  if (v[0] == '[')
+    return !strncmp(v, "[::1]", 5);
+  colon = strchr(v, ':');
+  if (colon)
+    *colon = 0;
+  if (!strcmp(v, "127.0.0.1") || !strcasecmp(v, "localhost"))
+    return 1;
+  if (!conn_local_ip(c, ip, sizeof(ip)) && !strcmp(v, ip))
+    return 1;
+  if (!lan_ip(ip, sizeof(ip)) && !strcmp(v, ip))
+    return 1;
+  return 0;
+}
+
 /* "https://host[:port]/path..." -> "https://host[:port]" */
 static void referer_origin(const char *ref, char *out, size_t outsz) {
   const char *s = strstr(ref, "://");
@@ -1807,6 +1839,19 @@ static int req_trusted(int c, const char *hdrs, const char *end) {
     return origin_allowed(c, o);
   }
   return 0;
+}
+
+/* Request comes from the console itself (its browser / WK Autoloader). */
+static int peer_is_local(int c) {
+  struct sockaddr_in peer, me;
+  socklen_t pl = sizeof(peer), ml = sizeof(me);
+  if (getpeername(c, (struct sockaddr *)&peer, &pl) || peer.sin_family != AF_INET)
+    return 0;
+  if (ntohl(peer.sin_addr.s_addr) >> 24 == 127)
+    return 1;
+  if (getsockname(c, (struct sockaddr *)&me, &ml))
+    return 0;
+  return peer.sin_addr.s_addr == me.sin_addr.s_addr;
 }
 
 static int has_origin_or_referer(const char *hdrs, const char *end) {
@@ -1888,13 +1933,7 @@ static int magic_ok(const unsigned char *m) {
 
 static int file_is_payload(const char *disk) {
   unsigned char mag[4];
-  int fd = open(disk, O_RDONLY);
-  ssize_t n;
-  if (fd < 0)
-    return 0;
-  n = read(fd, mag, 4);
-  close(fd);
-  return n == 4 && magic_ok(mag);
+  return !read_magic(disk, mag) && magic_ok(mag);
 }
 
 static int has_payload_ext(const char *name) {
@@ -1965,10 +2004,11 @@ static int elfldr_connect(int wait_ms) {
   int64_t deadline;
   if (fd >= 0)
     return fd;
+  /* Only start bundled elfldr when nothing is listening. */
   start_elfldr_guarded();
   deadline = mono_ms() + wait_ms;
   while (mono_ms() < deadline) {
-    usleep(250000);
+    usleep(50000);
     fd = connect_port(9021);
     if (fd >= 0)
       return fd;
@@ -1976,11 +2016,17 @@ static int elfldr_connect(int wait_ms) {
   return -1;
 }
 
-/* Collect what elfldr (or the payload's stdout) writes back for ~ms. */
+/* Reply window for /run and /run_path. elfldr needs a moment to open the
+ * file and answer "Error reading URI payload" / "Unknown payload format";
+ * 50 ms was too short and turned those into 200 OK. A reply ends it early. */
+#define RUN_REPLY_MS 400
+
+/* Collect what elfldr (or the payload's stdout) writes back for up to ms.
+ * Stops at the first full line or when the loader closes the socket. */
 static void elfldr_reply(int fd, char *out, size_t outsz, int ms) {
   size_t n = 0, i;
-  int64_t deadline = mono_ms() + ms;
-  sock_timeouts(fd, 200, -1);
+  int64_t deadline = mono_ms() + (ms > 0 ? ms : 0);
+  sock_timeouts(fd, 50, -1);
   while (n + 1 < outsz && mono_ms() < deadline) {
     ssize_t r = recv(fd, out + n, outsz - 1 - n, 0);
     if (r == 0)
@@ -1991,6 +2037,9 @@ static void elfldr_reply(int fd, char *out, size_t outsz, int ms) {
       break;
     }
     n += (size_t)r;
+    /* Got a line: stop waiting, do not burn the full timeout. */
+    if (memchr(out, '\n', n) || memchr(out, '\r', n))
+      break;
   }
   for (i = 0; i < n; i++)
     if (out[i] == 0)
@@ -1998,7 +2047,8 @@ static void elfldr_reply(int fd, char *out, size_t outsz, int ms) {
   out[n] = 0;
 }
 
-static void pct_append(char *out, size_t outsz, size_t *k, const char *s) {
+/* Percent-encode s onto out. -1 when it did not fit (out is cut). */
+static int pct_append(char *out, size_t outsz, size_t *k, const char *s) {
   static const char hx[] = "0123456789ABCDEF";
   for (; *s && *k + 4 < outsz; s++) {
     unsigned char ch = (unsigned char)*s;
@@ -2013,6 +2063,7 @@ static void pct_append(char *out, size_t outsz, size_t *k, const char *s) {
     }
   }
   out[*k] = 0;
+  return *s ? -1 : 0;
 }
 
 /* First "[elfldr.elf] ..." line, or the first line of payload output. */
@@ -2078,13 +2129,16 @@ static int elfldr_send_path(const char *disk, const char *args, char *msg,
     return SEND_NOFILE;
   memcpy(uri, "file://", 8);
   k = 7;
-  pct_append(uri, sizeof(uri), &k, disk);
+  /* A cut path would load a different file: refuse instead. */
+  if (pct_append(uri, sizeof(uri), &k, disk))
+    return SEND_IO;
   if (args && args[0]) {
-    if (k + 7 < sizeof(uri)) {
-      memcpy(uri + k, "?args=", 7);
-      k += 6;
-    }
-    pct_append(uri, sizeof(uri), &k, args);
+    if (k + 7 >= sizeof(uri))
+      return SEND_IO;
+    memcpy(uri + k, "?args=", 7);
+    k += 6;
+    if (pct_append(uri, sizeof(uri), &k, args))
+      return SEND_IO;
   }
   if (k + 2 >= sizeof(uri))
     return SEND_IO;
@@ -2172,6 +2226,21 @@ static int find_pid_by_name(const char *name) {
   return best;
 }
 
+/* elfldr answers before the payload process exists: poll briefly for a pid
+ * newer than `before` (the newest one of that name before the send). */
+static int wait_pid_by_name(const char *name, int before, int ms) {
+  int64_t until = mono_ms() + ms;
+  int pid;
+  for (;;) {
+    pid = find_pid_by_name(name);
+    if (pid > before)
+      return pid;
+    if (mono_ms() >= until)
+      return 0;
+    usleep(50000);
+  }
+}
+
 static void add_to_auto_list(const char *base) {
   char listed[AUTO_MAX][AUTO_NAME_MAX];
   char joined[AUTO_MAX * AUTO_NAME_MAX];
@@ -2197,7 +2266,8 @@ static void add_to_auto_list(const char *base) {
   write_auto_names(joined);
 }
 
-/* ---- /browse and /run_path: only under these roots ---- */
+/* ---- /browse: quick-pick roots shown in Load file (not an access limit;
+ * reads and writes are checked by path_readable / path_allowed below) ---- */
 static const char *browse_roots[] = {"/", "/data", "/mnt/usb0", "/mnt/usb1",
                                      "/mnt/ext0", 0};
 
@@ -3243,7 +3313,8 @@ static void edit_reply(int c, const char *real, size_t n, int sys, const char *v
   struct stat st2;
   if (stat(real, &st2))
     st2.st_mtime = 0;
-  evlog("info", "%s %s (%zu bytes%s)", verb, real, n, sys ? ", system path" : "");
+  (void)sys;
+  evlog("info", "%s %s", verb, real);
   snprintf(out, sizeof(out),
            "{\"ok\":true,\"bytes\":%zu,\"mtime\":%lld,\"system\":%s,\"backup\":\"%s\"}", n,
            (long long)st2.st_mtime, sys ? "true" : "false", bkid);
@@ -3297,7 +3368,7 @@ static void handle_fs_write(int c, const char *qs, const char *req, size_t hlen,
   }
   if (edit_replace(real, &st, cur, curn, body, n, &what, bkid, sizeof(bkid))) {
     int e = errno;
-    evlog("error", "edit %s: %s: %s", real, what, strerror(e));
+    evlog("error", "Edit %s: %s: %s", real, what, strerror(e));
     fs_write_fail(c, what, e);
   } else
     edit_reply(c, real, n, sys, "edited", bkid);
@@ -3450,7 +3521,7 @@ static void handle_fs_restore(int c, const char *qs) {
   }
   if (edit_replace(real, &st, cur, curn, old, oldn, &what, bkid, sizeof(bkid))) {
     int e = errno;
-    evlog("error", "restore %s: %s: %s", real, what, strerror(e));
+    evlog("error", "Restore %s: %s: %s", real, what, strerror(e));
     fs_write_fail(c, what, e);
   } else
     edit_reply(c, real, oldn, sys, "restored", bkid);
@@ -3485,6 +3556,41 @@ static void handle_fs_backup_delete(int c, const char *qs) {
   }
 }
 
+/* The page is ~750 KB. Tag it by content so the browser keeps it and only
+ * asks "still the same?" (304, no body) until a new build changes it. */
+static void send_page(int c, const char *hdrs, const char *hend) {
+  static char etag[40];
+  char inm[100], extra[400], hdr[600];
+  int n;
+  if (!etag[0]) {
+    uint8_t h[32];
+    sha256_ctx ctx;
+    int i, k = 0;
+    sha256_init(&ctx);
+    sha256_update(&ctx, (const uint8_t *)index_html, index_html_size);
+    sha256_final(&ctx, h);
+    etag[k++] = '"';
+    for (i = 0; i < 12; i++)
+      k += snprintf(etag + k, sizeof(etag) - k, "%02x", h[i]);
+    etag[k++] = '"';
+    etag[k] = 0;
+  }
+  if (!hdr_get(hdrs, hend, "If-None-Match", inm, sizeof(inm)) &&
+      strstr(inm, etag)) {
+    n = snprintf(hdr, sizeof(hdr),
+                 "HTTP/1.1 304 Not Modified\r\nETag: %s\r\n"
+                 "Cache-Control: no-cache\r\n%sConnection: close\r\n\r\n",
+                 etag, g_cors);
+    if (n > 0 && n < (int)sizeof(hdr))
+      send_all(c, hdr, (size_t)n);
+    return;
+  }
+  snprintf(extra, sizeof(extra), "%sETag: %s\r\nCache-Control: no-cache\r\n",
+           g_cors, etag);
+  send_code(c, 200, "text/html; charset=utf-8", extra, index_html,
+            index_html_size);
+}
+
 /* GET /icon?url=https://... : a catalog payload's icon, fetched once from
  * GitHub (same host allowlist as downloads) and kept under
  * /data/elf-launcher/icons. Only PNG/JPEG/GIF/WebP up to 1 MB. A failed
@@ -3504,22 +3610,146 @@ static const char *icon_ctype(const uint8_t *m, size_t n) {
 
 static void icon_send(int c, const uint8_t *buf, size_t n, const char *ctype) {
   char extra[300];
-  snprintf(extra, sizeof(extra), "%sX-Icon: 1\r\n", g_cors);
+  /* the cache file is keyed by the URL, so the browser can keep it */
+  snprintf(extra, sizeof(extra),
+           "%sX-Icon: 1\r\nCache-Control: public, max-age=31536000, immutable\r\n",
+           g_cors);
   send_code(c, 200, ctype, extra, buf, n);
 }
 
-static void handle_icon(int c, const char *qs) {
+#include "iconsmall.h"
+/* sha256 of mirror files is computed from the file each time. Keep the
+ * result while size and mtime stay the same, so the tile pages do not hash
+ * every downloaded payload on each visit. */
+typedef struct {
+  char path[200];
+  long long size;
+  long long mt, mtn;
+  char sum[65];
+} sha_ent;
+static sha_ent g_sha[256];
+static int g_sha_next;
+static pthread_mutex_t g_sha_mu = PTHREAD_MUTEX_INITIALIZER;
+
+static int sha_cached(const char *dest, const struct stat *st, char *sum, size_t sumsz) {
+  int i, rc;
+  if (strlen(dest) >= sizeof(g_sha[0].path))
+    return read_sha256_sidecar(dest, sum, sumsz);
+  pthread_mutex_lock(&g_sha_mu);
+  for (i = 0; i < 256; i++) {
+    sha_ent *e = &g_sha[i];
+    if (e->path[0] && !strcmp(e->path, dest) && e->size == (long long)st->st_size &&
+        e->mt == (long long)st->st_mtim.tv_sec && e->mtn == (long long)st->st_mtim.tv_nsec) {
+      snprintf(sum, sumsz, "%s", e->sum);
+      pthread_mutex_unlock(&g_sha_mu);
+      return 0;
+    }
+  }
+  pthread_mutex_unlock(&g_sha_mu);
+  rc = read_sha256_sidecar(dest, sum, sumsz);
+  if (rc == 0 && strlen(sum) == 64) {
+    pthread_mutex_lock(&g_sha_mu);
+    for (i = 0; i < 256 && strcmp(g_sha[i].path, dest); i++)
+      ;
+    if (i == 256) {
+      i = g_sha_next;
+      g_sha_next = (g_sha_next + 1) % 256;
+    }
+    snprintf(g_sha[i].path, sizeof(g_sha[i].path), "%s", dest);
+    g_sha[i].size = (long long)st->st_size;
+    g_sha[i].mt = (long long)st->st_mtim.tv_sec;
+    g_sha[i].mtn = (long long)st->st_mtim.tv_nsec;
+    snprintf(g_sha[i].sum, sizeof(g_sha[i].sum), "%s", sum);
+    pthread_mutex_unlock(&g_sha_mu);
+  }
+  return rc;
+}
+
+#define ICON_SMALL 128
+
+static int icon_read(const char *p, uint8_t **buf, size_t *n) {
+  struct stat st;
+  int fd;
+  *buf = 0;
+  *n = 0;
+  if (stat(p, &st) || st.st_size <= 0 || st.st_size > 1024 * 1024)
+    return -1;
+  fd = open(p, O_RDONLY);
+  if (fd < 0)
+    return -1;
+  *buf = malloc((size_t)st.st_size);
+  if (!*buf || read(fd, *buf, (size_t)st.st_size) != st.st_size) {
+    free(*buf);
+    *buf = 0;
+    close(fd);
+    return -1;
+  }
+  close(fd);
+  *n = (size_t)st.st_size;
+  return 0;
+}
+
+/* Make <path>.s (small PNG) or <path>.n (keep original) for a cached icon. */
+static void icon_make_small(const char *path, const uint8_t *buf, size_t blen) {
+  char sp[220], tp[230];
+  uint8_t *sb = 0;
+  size_t sn = 0;
+  int fd;
+  snprintf(sp, sizeof(sp), "%s.s", path);
+  if (icon_shrink(buf, blen, ICON_SMALL, &sb, &sn) || sn >= blen) {
+    free(sb);
+    snprintf(sp, sizeof(sp), "%s.n", path);
+    fd = open(sp, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd >= 0)
+      close(fd);
+    return;
+  }
+  snprintf(tp, sizeof(tp), "%s.sp", path);
+  fd = open(tp, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (fd >= 0) {
+    int ok = write(fd, sb, sn) == (ssize_t)sn;
+    if (close(fd) || !ok || rename(tp, sp))
+      unlink(tp);
+  }
+  free(sb);
+}
+
+/* Serve the small copy if there is one. 0 = sent, 1 = no decision yet
+ * (needs shrinking), -1 = no small copy, send the original. */
+static int icon_send_small(int c, const char *path) {
+  char sp[220];
+  uint8_t *b;
+  size_t n;
+  struct stat st;
+  snprintf(sp, sizeof(sp), "%s.s", path);
+  if (!icon_read(sp, &b, &n)) {
+    if (icon_ctype(b, n)) {
+      icon_send(c, b, n, "image/png");
+      free(b);
+      return 0;
+    }
+    free(b);
+    unlink(sp);
+  }
+  snprintf(sp, sizeof(sp), "%s.n", path);
+  if (!stat(sp, &st))
+    return -1;
+  return 1;
+}
+
+
+static int handle_icon(int c, const char *qs, int may_fetch) {
   char url[1400], path[200], bad[210], tmp[220];
   uint8_t h[32], *buf = 0;
   size_t blen = 0;
   sha256_ctx ctx;
   struct stat st;
   const char *ct;
-  int i, fd;
+  int i, fd, drc;
   url[0] = 0;
   if (fs_qget(qs, "url", url, sizeof(url)) || !url_allowed_for_update(url)) {
     fs_reply_bad(c, 403, "url not allowed");
-    return;
+    return 0;
   }
   sha256_init(&ctx);
   sha256_update(&ctx, (const uint8_t *)url, strlen(url));
@@ -3530,6 +3760,18 @@ static void handle_icon(int c, const char *qs) {
   snprintf(bad, sizeof(bad), "%s.bad", path);
   snprintf(tmp, sizeof(tmp), "%s.part", path);
   if (!stat(path, &st) && st.st_size > 0 && st.st_size <= 1024 * 1024) {
+    int sr = icon_send_small(c, path);
+    if (sr == 0)
+      return 0;
+    if (sr == 1 && !may_fetch)
+      return 1; /* shrink it on the icon thread */
+    if (sr == 1 && !icon_read(path, &buf, &blen)) {
+      icon_make_small(path, buf, blen);
+      free(buf);
+      buf = 0;
+      if (!icon_send_small(c, path))
+        return 0;
+    }
     fd = open(path, O_RDONLY);
     if (fd >= 0) {
       buf = malloc((size_t)st.st_size);
@@ -3538,7 +3780,7 @@ static void handle_icon(int c, const char *qs) {
         close(fd);
         icon_send(c, buf, (size_t)st.st_size, ct);
         free(buf);
-        return;
+        return 0;
       }
       free(buf);
       buf = 0;
@@ -3548,9 +3790,14 @@ static void handle_icon(int c, const char *qs) {
   }
   if (!stat(bad, &st) && time(0) - st.st_mtime < 3600) {
     fs_reply_bad(c, 404, "icon unavailable");
-    return;
+    return 0;
   }
-  if (https_download_url(url, &buf, &blen) || !buf || !blen || blen > 1024 * 1024 ||
+  if (!may_fetch)
+    return 1;
+  pthread_mutex_lock(&dl_mu);
+  drc = https_download_url(url, &buf, &blen);
+  pthread_mutex_unlock(&dl_mu);
+  if (drc || !buf || !blen || blen > 1024 * 1024 ||
       !(ct = icon_ctype(buf, blen))) {
     free(buf);
     mkdir(LAUNCHER_DIR, 0755);
@@ -3559,7 +3806,7 @@ static void handle_icon(int c, const char *qs) {
     if (fd >= 0)
       close(fd);
     fs_reply_bad(c, 404, "icon unavailable");
-    return;
+    return 0;
   }
   mkdir(LAUNCHER_DIR, 0755);
   mkdir(ICON_DIR, 0755);
@@ -3569,9 +3816,51 @@ static void handle_icon(int c, const char *qs) {
     if (close(fd) || !ok || rename(tmp, path))
       unlink(tmp);
     unlink(bad);
+    icon_make_small(path, buf, blen);
+    if (!icon_send_small(c, path)) {
+      free(buf);
+      return 0;
+    }
   }
   icon_send(c, buf, blen, ct);
   free(buf);
+  return 0;
+}
+
+/* First fetch of an icon goes to GitHub and can take seconds. Do it on its
+ * own thread so the accept loop keeps serving the page. */
+typedef struct {
+  int c;
+  char qs[1500];
+} icon_job;
+
+static void *icon_fetch_thread(void *arg) {
+  icon_job *j = arg;
+  handle_icon(j->c, j->qs, 1);
+  close(j->c);
+  free(j);
+  return 0;
+}
+
+static void icon_route(int c, const char *qs) {
+  icon_job *j;
+  pthread_t th;
+  if (handle_icon(c, qs, 0) != 1) {
+    close(c);
+    return;
+  }
+  j = malloc(sizeof(*j));
+  if (j && strlen(qs) < sizeof(j->qs)) {
+    j->c = c;
+    strcpy(j->qs, qs);
+    if (!pthread_create(&th, NULL, icon_fetch_thread, j)) {
+      pthread_detach(th);
+      return;
+    }
+  }
+  free(j);
+  handle_icon(c, qs, 1);
+  close(c);
 }
 
 /* ---- session event log (since this launcher started = since jailbreak) ---- */
@@ -3602,7 +3891,9 @@ static void evlog(const char *kind, const char *fmt, ...) {
   pthread_mutex_unlock(&ev_mx);
 }
 static void handle_events(int c) {
-  char *out = malloc(EV_MAX * 460 + 256), k[40], m[420];
+  /* Per event: ~40 bytes of JSON + kind + escaped msg (<= 419). */
+  const size_t cap = EV_MAX * 520 + 256;
+  char *out = malloc(cap), k[40], m[420];
   size_t pos;
   int i, idx;
   if (!out) {
@@ -3610,17 +3901,21 @@ static void handle_events(int c) {
     return;
   }
   pthread_mutex_lock(&ev_mx);
-  pos = (size_t)sprintf(out, "{\"ok\":true,\"started\":%lld,\"now\":%lld,\"seq\":%lld,\"events\":[",
-                        ev_started, (long long)time(NULL), ev_seq);
-  for (i = 0; i < ev_count; i++) {
+  pos = (size_t)snprintf(out, cap, "{\"ok\":true,\"started\":%lld,\"now\":%lld,\"seq\":%lld,\"events\":[",
+                         ev_started, (long long)time(NULL), ev_seq);
+  for (i = 0; i < ev_count && pos + 3 < cap; i++) {
+    int w;
     idx = (ev_head - ev_count + i + EV_MAX) % EV_MAX;
     json_escape_name(ev_ring[idx].kind, k, sizeof(k));
     json_escape_name(ev_ring[idx].msg, m, sizeof(m));
-    pos += (size_t)sprintf(out + pos, "%s{\"t\":%lld,\"kind\":\"%s\",\"msg\":\"%s\"}", i ? "," : "",
-                           ev_ring[idx].t, k, m);
+    w = snprintf(out + pos, cap - 3 - pos, "%s{\"t\":%lld,\"kind\":\"%s\",\"msg\":\"%s\"}", i ? "," : "",
+                 ev_ring[idx].t, k, m);
+    if (w < 0 || (size_t)w >= cap - 3 - pos)
+      break; /* would not fit: stop at the last whole event */
+    pos += (size_t)w;
   }
   pthread_mutex_unlock(&ev_mx);
-  strcpy(out + pos, "]}");
+  memcpy(out + pos, "]}", 3);
   send_json_code(c, 200, out);
   free(out);
 }
@@ -3860,9 +4155,9 @@ static void *fsup_thread(void *arg) {
     if (!m[0])
       m = "write failed";
     unlink(tmp);
-    evlog("error", "upload to %s failed: %s", j->dst, m);
+    evlog("error", "Upload to %s failed: %s", j->dst, m);
   } else
-    evlog("info", "uploaded %s (%lld bytes)", j->dst, have);
+    evlog("info", "Uploaded %s", j->dst);
   {
     char e[PATH_MAX + 220];
     json_escape_name(ok ? j->dst : m, e, sizeof(e));
@@ -4166,7 +4461,7 @@ static void handle_backup_save(int c, const char *qs, const char *req, size_t hl
     char out[800], ep[700];
     json_escape_name(src, ep, sizeof(ep));
     snprintf(out, sizeof(out), "{\"ok\":true,\"path\":\"%s\",\"files\":%d}", ep, nfiles);
-    evlog("info", "backup saved to %s (%d files)", src, nfiles);
+    evlog("info", "Backup saved to %s (%d files)", src, nfiles);
     send_json_code(c, 200, out);
   }
 }
@@ -4339,13 +4634,11 @@ static void send_result_json(int c, int code, const char *cors, int ok,
   char json[1024], m[200], e[300], n[200];
   if (name && name[0]) {
     if (!ok)
-      evlog("error", "%s: %s", name, message ? message : "failed");
+      evlog("error", "Load failed: %s (%s)", name, message ? message : "error");
     else if (message && !strcmp(message, "saved"))
       evlog("info", "%s saved to Downloads", name);
-    else if (pid > 0)
-      evlog("load", "%s (pid %d)", name, pid);
     else
-      evlog("load", "%s", name);
+      evlog("load", "Loaded %s", name);
   }
   json_escape_name(message ? message : "", m, sizeof(m));
   json_escape_name(emsg ? emsg : "", e, sizeof(e));
@@ -4447,6 +4740,17 @@ static void handle_save_path(int c, const char *qs) {
 /* Verify mirror/elf-launcher.elf against its .sha256 (written by /update),
  * stamp the hand-off and give it to elfldr. The new instance kills us. */
 #define SELF_ELF_PATH MIRROR_DIR "/elf-launcher.elf"
+/* sha256 that /update verified for mirror/elf-launcher.elf. Kept outside the
+ * mirror folder (no sidecars there). A mirror sidecar read just hashes the
+ * file itself, so it could never catch a file swapped by upload/fs/write. */
+#define SELF_SHA_PATH "/data/elf-launcher/self-update.sha256"
+static void write_self_sha(const char *hex64) {
+  FILE *f = fopen(SELF_SHA_PATH, "w");
+  if (!f)
+    return;
+  fprintf(f, "%.64s\n", hex64);
+  fclose(f);
+}
 static void handle_self_update(int c) {
   char want[80], got[65], emsg[256], body[200];
   uint8_t hash[32];
@@ -4461,10 +4765,12 @@ static void handle_self_update(int c) {
     send_json_code(c, 404, "{\"ok\":false,\"message\":\"new launcher not downloaded\"}");
     return;
   }
-  /* Mirror checksums are computed on demand; never create sidecars. */
-  (void)f;
-  if (read_sha256_sidecar(SELF_ELF_PATH, want, sizeof(want)) != 0)
-    want[0] = 0;
+  f = fopen(SELF_SHA_PATH, "r");
+  if (f) {
+    if (!fgets(want, sizeof(want), f))
+      want[0] = 0;
+    fclose(f);
+  }
   want[64] = 0;
   fd = open(SELF_ELF_PATH, O_RDONLY);
   buf = malloc(65536);
@@ -4509,7 +4815,7 @@ static void handle_run_path(int c, const char *qs) {
   char in[1024], real[PATH_MAX], args[512], emsg[256];
   const char *base;
   struct stat st;
-  int rc, pid = 0;
+  int rc, pid = 0, before;
   in[0] = args[0] = 0;
   if (qs) {
     qget(qs, "path", in, sizeof(in));
@@ -4537,10 +4843,11 @@ static void handle_run_path(int c, const char *qs) {
     send_result_json(c, 409, g_cors, 0, "busy", 0, "", 0, "", base);
     return;
   }
-  rc = elfldr_send_path(real, args, emsg, sizeof(emsg), 1500);
+  before = find_pid_by_name(base);
+  rc = elfldr_send_path(real, args, emsg, sizeof(emsg), RUN_REPLY_MS);
   send_unlock();
   if (rc == SEND_OK)
-    pid = find_pid_by_name(base);
+    pid = wait_pid_by_name(base, before, 600);
   send_result_json(c, send_http_code(rc), g_cors, rc == SEND_OK,
                    send_err_text(rc), (long long)st.st_size, "", pid, emsg,
                    base);
@@ -4579,7 +4886,7 @@ static void run_upload(upload_job_t *j) {
   unsigned char head[4];
   size_t have = 0, headn = 0;
   sha256_ctx ctx;
-  int save = 0, autoadd = 0, fd, rc, pid = 0, i;
+  int save = 0, autoadd = 0, fd, rc, pid = 0, i, before;
   char *buf = 0;
   rawname[0] = args[0] = 0;
   qget(j->qs, "name", rawname, sizeof(rawname));
@@ -4681,9 +4988,10 @@ static void run_upload(upload_job_t *j) {
                      "", name);
     return;
   }
+  before = find_pid_by_name(name);
   rc = elfldr_send_path(dest, args, emsg, sizeof(emsg), 1500);
   if (rc == SEND_OK)
-    pid = find_pid_by_name(name);
+    pid = wait_pid_by_name(name, before, 600);
   send_result_json(j->c, send_http_code(rc), j->cors, rc == SEND_OK,
                    send_err_text(rc), (long long)have, hex, pid, emsg, name);
 }
@@ -4896,19 +5204,19 @@ static void close_browser_if_front(void) {
   el_launch_uri_param_t param;
   int prio = 256, mod, rc;
   if (!webkit_page_open()) {
-    evlog("info", "no web page open");
+    /* nothing to close */
     return;
   }
   (void)sceUserServiceInitialize(&prio);
   mod = sceKernelLoadStartModule("/system_ex/common_ex/lib/libSceShellUIUtil.sprx", 0, 0, 0, 0, 0);
   if (mod < 0) {
-    evlog("error", "shellui module 0x%x", (unsigned)mod);
+    evlog("error", "Could not close the browser (0x%x)", (unsigned)mod);
     return;
   }
   ui_init = (void *)kernel_dynlib_dlsym(-1, (uint32_t)mod, "sceShellUIUtilInitialize");
   ui_launch = (void *)kernel_dynlib_dlsym(-1, (uint32_t)mod, "sceShellUIUtilLaunchByUri");
   if (!ui_init || !ui_launch) {
-    evlog("error", "shellui symbols missing");
+    evlog("error", "Could not close the browser");
     return;
   }
   memset(&param, 0, sizeof(param));
@@ -4916,7 +5224,7 @@ static void close_browser_if_front(void) {
   ui_init();
   sceUserServiceGetForegroundUser((int *)&param.userId);
   rc = ui_launch("pshomeui:navigateToHome?bootCondition=psButton", &param);
-  evlog("info", "back to home rc=0x%x", (unsigned)rc);
+  (void)rc;
 }
 
 static void *headless_auto_close_thread(void *arg) {
@@ -4940,6 +5248,162 @@ static void start_headless_auto(void) {
     pthread_detach(th);
 }
 
+/* ---- /catalog_fetch and /update: downloads run on a worker so a slow
+ * GitHub answer does not freeze the single-threaded :1000 loop. ---- */
+static void dl_catalog_fetch(int c, const char *qs, const char *cors) {
+  char url[1400];
+  uint8_t *buf = 0;
+  size_t blen = 0;
+  int drc;
+  url[0] = 0;
+  if (qs[0])
+    qget(qs, "url", url, sizeof(url));
+  if (!url[0] || !url_allowed_for_update(url)) {
+    const char *err = "{\"ok\":false,\"message\":\"url not allowed\"}";
+    send_code(c, 500, "application/json", cors, err, strlen(err));
+    return;
+  }
+  drc = https_download_url(url, &buf, &blen);
+  if (drc || !buf || blen == 0 || blen > 2 * 1024 * 1024) {
+    char err[240];
+    snprintf(err, sizeof(err),
+             "{\"ok\":false,\"message\":\"%s\"}",
+             g_upd_err[0] ? g_upd_err : "catalog download failed");
+    send_code(c, 500, "application/json", cors, err, strlen(err));
+    free(buf);
+    return;
+  }
+  /* Serve raw JSON body for the page to parse. */
+  {
+    char hdr[448];
+    int h = snprintf(hdr, sizeof(hdr),
+                     "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
+                     "Content-Length: %zu\r\nCache-Control: no-store\r\n%sConnection: close\r\n\r\n",
+                     blen, cors);
+    if (h > 0)
+      send_all(c, hdr, (size_t)h);
+    send_all(c, buf, blen);
+  }
+  free(buf);
+}
+
+static void dl_update(int c, const char *qs, const char *cors) {
+  char rel[400], dest[512], url[1400], sha_exp[80], size_s[32], got_hex[65];
+  char json[320];
+  uint8_t *buf = 0;
+  size_t blen = 0;
+  long long expect_size = -1;
+  int drc, wrc;
+  rel[0] = url[0] = sha_exp[0] = size_s[0] = 0;
+  if (qs[0]) {
+    qget(qs, "path", rel, sizeof(rel));
+    qget(qs, "url", url, sizeof(url));
+    qget(qs, "sha256", sha_exp, sizeof(sha_exp));
+    qget(qs, "size", size_s, sizeof(size_s));
+  }
+  if (size_s[0])
+    expect_size = atoll(size_s);
+  if (mirror_disk(rel, dest, sizeof(dest))) {
+    const char *err = "{\"ok\":false,\"message\":\"bad path\"}";
+    send_code(c, 500, "application/json", cors, err, strlen(err));
+    return;
+  }
+  if (!url_allowed_for_update(url)) {
+    const char *err = "{\"ok\":false,\"message\":\"url not allowed\"}";
+    send_code(c, 500, "application/json", cors, err, strlen(err));
+    return;
+  }
+  if (!sha_exp[0] || strlen(sha_exp) != 64) {
+    const char *err = "{\"ok\":false,\"message\":\"sha256 required\"}";
+    send_code(c, 500, "application/json", cors, err, strlen(err));
+    return;
+  }
+  drc = https_download_url(url, &buf, &blen);
+  if (drc || !buf) {
+    evlog("error", "Download %s failed: %s", rel, g_upd_err[0] ? g_upd_err : "download failed");
+    snprintf(json, sizeof(json),
+             "{\"ok\":false,\"message\":\"%s\"}",
+             g_upd_err[0] ? g_upd_err : "download failed");
+    send_code(c, 500, "application/json", cors, json, strlen(json));
+    free(buf);
+    return;
+  }
+  if (expect_size >= 0 && (long long)blen != expect_size) {
+    snprintf(json, sizeof(json),
+             "{\"ok\":false,\"message\":\"size mismatch\"}");
+    send_code(c, 500, "application/json", cors, json, strlen(json));
+    free(buf);
+    return;
+  }
+  sha256_hex(buf, blen, got_hex);
+  if (strcasecmp(got_hex, sha_exp)) {
+    evlog("error", "Download %s failed: checksum mismatch", rel);
+    snprintf(json, sizeof(json),
+             "{\"ok\":false,\"message\":\"sha256 mismatch got %.12s\"}",
+             got_hex);
+    send_code(c, 500, "application/json", cors, json, strlen(json));
+    free(buf);
+    return;
+  }
+  wrc = write_atomic_under_data(dest, buf, blen);
+  free(buf);
+  if (wrc) {
+    snprintf(json, sizeof(json),
+             "{\"ok\":false,\"message\":\"write failed (%d)\"}", wrc);
+    send_code(c, 500, "application/json", cors, json, strlen(json));
+    return;
+  }
+  /* Keep .sha256 sidecar so Update can compare without rehashing. */
+  write_sha256_sidecar(dest, got_hex);
+  if (!strcmp(dest, SELF_ELF_PATH))
+    write_self_sha(got_hex);
+  evlog("update", "Downloaded %s", rel);
+  snprintf(json, sizeof(json),
+           "{\"ok\":true,\"bytes\":%zu,\"sha256\":\"%s\"}", blen,
+           got_hex);
+  send_code(c, 200, "application/json", cors, json, strlen(json));
+}
+
+typedef struct {
+  int c, update;
+  char cors[256];
+  char qs[];
+} dl_job_t;
+
+static void *dl_thread(void *arg) {
+  dl_job_t *j = arg;
+  pthread_mutex_lock(&dl_mu);
+  if (j->update)
+    dl_update(j->c, j->qs, j->cors);
+  else
+    dl_catalog_fetch(j->c, j->qs, j->cors);
+  pthread_mutex_unlock(&dl_mu);
+  close(j->c);
+  free(j);
+  return NULL;
+}
+
+/* Hands c to a worker (falls back to running inline); always closes c. */
+static void start_download_job(int c, const char *qs, int update) {
+  size_t n = qs ? strlen(qs) : 0;
+  dl_job_t *j = malloc(sizeof(*j) + n + 1);
+  pthread_t th;
+  if (!j) {
+    send_json_code(c, 500, "{\"ok\":false,\"message\":\"no memory\"}");
+    close(c);
+    return;
+  }
+  j->c = c;
+  j->update = update;
+  snprintf(j->cors, sizeof(j->cors), "%s", g_cors);
+  memcpy(j->qs, qs ? qs : "", n + 1);
+  if (pthread_create(&th, NULL, dl_thread, j)) {
+    dl_thread(j);
+    return;
+  }
+  pthread_detach(th);
+}
+
 static void serve(void) {
   int s = -1, tries;
   static char req[REQ_MAX + 1];
@@ -4960,7 +5424,7 @@ static void serve(void) {
     if (running_build(rbuild, sizeof(rbuild)) || strcmp(rbuild, LAUNCHER_BUILD_ID)) {
       newbuild = 1;
       takeover = 1;
-      evlog("info", "new launcher build %s replaces %s", LAUNCHER_BUILD_ID, rbuild[0] ? rbuild : "an older one");
+      evlog("info", "Launcher updated (build %s, was %s)", LAUNCHER_BUILD_ID, rbuild[0] ? rbuild : "older");
     }
   }
 
@@ -4971,7 +5435,7 @@ static void serve(void) {
     /* Update hand-off: replace the old server, keep the AutoPayload one-shot. */
     if (port_busy) {
       kill_other_elf_launchers();
-      usleep(300000);
+      usleep(100000);
     }
     already_up = 1; /* long bind retry below */
   } else if (!already_up)
@@ -4991,17 +5455,16 @@ static void serve(void) {
       if (wk_wants_open())
         launch_browser_now();
       else {
-        evlog("info", "leave closed (live server)");
         close_browser_if_front(); /* close now; AutoPayload continues in thread */
       }
       return;
     }
     kill_other_elf_launchers();
-    usleep(300000);
+    usleep(100000);
   } else if (port_busy && !takeover) {
     /* Something holds :1000 but does not answer: replace it. */
     kill_other_elf_launchers();
-    usleep(300000);
+    usleep(100000);
     already_up = 1;
   }
 
@@ -5010,11 +5473,11 @@ static void serve(void) {
   want_open = (takeover && !newbuild) ? 0 : wk_wants_open();
 
   /* The old server may need a moment to release :1000 after the kill. */
-  for (tries = already_up ? 20 : 3; tries > 0; tries--) {
+  for (tries = already_up ? 100 : 15; tries > 0; tries--) {
     if (bind_http(&s) == 0)
       break;
     s = -1;
-    usleep(250000);
+    usleep(50000);
   }
   /* The server must stay up whatever the open setting is. If the port is
    * still taken, clear stale launchers and keep trying for a minute; only
@@ -5060,7 +5523,6 @@ static void serve(void) {
     run_headless_auto();
     start_fresh_browser();
   } else {
-    evlog("info", "leave closed");
     start_headless_auto_then_close();
   }
   /* Bind of :1000. Install the home icon once in the background. */
@@ -5106,6 +5568,12 @@ static void serve(void) {
     hdrs = strstr(req, "\r\n");
     hdrs = hdrs ? hdrs + 2 : req + hlen;
     hend = req + hlen;
+    if (!host_allowed(c, hdrs, hend)) {
+      g_cors[0] = 0;
+      send_text_code(c, 403, "wrong Host: open the launcher by the console IP");
+      close(c);
+      continue;
+    }
     origin[0] = 0;
     hdr_get(hdrs, hend, "Origin", origin, sizeof(origin));
     set_cors_for(c, origin);
@@ -5155,8 +5623,17 @@ static void serve(void) {
       p += 6;
     if (is_mutating(p, q ? q + 1 : 0) && !req_trusted(c, hdrs, hend) &&
         /* WK Autoloader pings this with a no-cors GET that may carry neither
-           Origin nor Referer. It only re-runs the user's own AutoPayload. */
-        !(!strcmp(p, "trigger-auto") && !has_origin_or_referer(hdrs, hend))) {
+           Origin nor Referer. Only accept that from the console itself, so a
+           page on another LAN device cannot re-run the AutoPayload. */
+        !(!strcmp(p, "trigger-auto") && !has_origin_or_referer(hdrs, hend) &&
+          peer_is_local(c))) {
+      send_json_code(c, 403, "{\"ok\":false,\"message\":\"forbidden\"}");
+      close(c);
+      continue;
+    }
+    /* /notify is an <img> ping (also from the Pages copy in the PS5 browser,
+       which sends no usable Referer): trusted request or the console itself. */
+    if (!strcmp(p, "notify") && !req_trusted(c, hdrs, hend) && !peer_is_local(c)) {
       send_json_code(c, 403, "{\"ok\":false,\"message\":\"forbidden\"}");
       close(c);
       continue;
@@ -5240,8 +5717,7 @@ static void serve(void) {
       continue;
     }
     if (!strcmp(p, "icon")) {
-      handle_icon(c, q ? q + 1 : "");
-      close(c);
+      icon_route(c, q ? q + 1 : "");
       continue;
     }
     if (!strcmp(p, "fs/write")) {
@@ -5315,7 +5791,7 @@ static void serve(void) {
         close(c);
         continue;
       }
-      evlog("info", "launcher quit from the page");
+      evlog("info", "Launcher closed from the page");
       send_json_code(c, 200, "{\"ok\":true}");
       close(c);
       usleep(200000);
@@ -5481,6 +5957,68 @@ static void serve(void) {
       continue;
     }
 
+    /* POST /file_meta_batch, body: one path per line. Same answer as
+     * file_meta for each path, in one reply, so a page with 100 tiles asks
+     * once instead of 100 times. */
+    if (!strcmp(p, "file_meta_batch")) {
+      const char *why = 0;
+      size_t bn = 0, cap = 1024, pos;
+      char *body = is_post ? read_body(c, req, hlen, got, hdrs, hend, 131072, &bn, &why) : 0;
+      char *out, *line, *nl;
+      if (!body) {
+        const char *err = "{\"ok\":false,\"message\":\"bad body\"}";
+        send_json(c, 0, err, strlen(err));
+        drain_briefly(c);
+        close(c);
+        continue;
+      }
+      for (line = body; *line; line++)
+        if (*line == '\n')
+          cap += 700;
+      cap += 700;
+      out = malloc(cap);
+      if (!out) {
+        free(body);
+        send_json_code(c, 500, "{\"ok\":false,\"message\":\"no memory\"}");
+        close(c);
+        continue;
+      }
+      pos = (size_t)snprintf(out, cap, "{\"ok\":true,\"files\":{");
+      {
+        int first = 1;
+        for (line = body; line && *line; line = nl) {
+          char dest[512], sum[65], e[900];
+          struct stat st;
+          int exists = 0;
+          long long sz = 0;
+          nl = strchr(line, '\n');
+          if (nl)
+            *nl++ = 0;
+          if (strlen(line) >= 400 || !line[0] || mirror_disk(line, dest, sizeof(dest)))
+            continue;
+          sum[0] = 0;
+          if (stat(dest, &st) == 0 && S_ISREG(st.st_mode)) {
+            exists = 1;
+            sz = (long long)st.st_size;
+            if (sha_cached(dest, &st, sum, sizeof(sum)) != 0)
+              sum[0] = 0;
+          }
+          json_escape_name(line, e, sizeof(e));
+          if (pos + strlen(e) + 160 >= cap)
+            break;
+          pos += (size_t)snprintf(out + pos, cap - pos,
+                                  "%s\"%s\":{\"exists\":%s,\"size\":%lld,\"checksum\":\"%s\"}",
+                                  first ? "" : ",", e, exists ? "true" : "false", sz, sum);
+          first = 0;
+        }
+      }
+      pos += (size_t)snprintf(out + pos, cap - pos, "}}");
+      send_json(c, 1, out, pos);
+      free(out);
+      free(body);
+      close(c);
+      continue;
+    }
     if (!strcmp(p, "file_meta")) {
       char rel[400], dest[512], json[400], sum[65];
       struct stat st;
@@ -5499,7 +6037,7 @@ static void serve(void) {
       if (stat(dest, &st) == 0 && S_ISREG(st.st_mode)) {
         exists = 1;
         sz = (long long)st.st_size;
-        if (read_sha256_sidecar(dest, sum, sizeof(sum)) != 0)
+        if (sha_cached(dest, &st, sum, sizeof(sum)) != 0)
           sum[0] = 0;
       }
       snprintf(json, sizeof(json),
@@ -5535,139 +6073,20 @@ static void serve(void) {
       close(c);
       continue;
     }
-    if (!strcmp(p, "catalog_fetch")) {
-      char url[1400];
-      uint8_t *buf = 0;
-      size_t blen = 0;
-      int drc;
-      url[0] = 0;
-      if (q)
-        qget(q + 1, "url", url, sizeof(url));
-      if (!url[0] || !url_allowed_for_update(url)) {
-        const char *err = "{\"ok\":false,\"message\":\"url not allowed\"}";
-        send_json(c, 0, err, strlen(err));
-        close(c);
-        continue;
-      }
-      drc = https_download_url(url, &buf, &blen);
-      if (drc || !buf || blen == 0 || blen > 2 * 1024 * 1024) {
-        char err[240];
-        snprintf(err, sizeof(err),
-                 "{\"ok\":false,\"message\":\"%s\"}",
-                 g_upd_err[0] ? g_upd_err : "catalog download failed");
-        send_json(c, 0, err, strlen(err));
-        free(buf);
-        close(c);
-        continue;
-      }
-      /* Serve raw JSON body for the page to parse. */
-      {
-        char hdr[448];
-        int h = snprintf(hdr, sizeof(hdr),
-                         "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
-                         "Content-Length: %zu\r\nCache-Control: no-store\r\n%sConnection: close\r\n\r\n",
-                         blen, g_cors);
-        if (h > 0)
-          send_all(c, hdr, (size_t)h);
-        send_all(c, buf, blen);
-      }
-      free(buf);
-      close(c);
+    if (!strcmp(p, "catalog_fetch") || !strcmp(p, "update")) {
+      start_download_job(c, q ? q + 1 : "", p[0] == 'u');
       continue;
     }
-    if (!strcmp(p, "update")) {
-      char rel[400], dest[512], url[1400], sha_exp[80], size_s[32], got_hex[65];
-      char json[320];
-      uint8_t *buf = 0;
-      size_t blen = 0;
-      long long expect_size = -1;
-      int drc, wrc;
-      rel[0] = url[0] = sha_exp[0] = size_s[0] = 0;
-      if (q) {
-        qget(q + 1, "path", rel, sizeof(rel));
-        qget(q + 1, "url", url, sizeof(url));
-        qget(q + 1, "sha256", sha_exp, sizeof(sha_exp));
-        qget(q + 1, "size", size_s, sizeof(size_s));
-      }
-      if (size_s[0])
-        expect_size = atoll(size_s);
-      if (mirror_disk(rel, dest, sizeof(dest))) {
-        const char *err = "{\"ok\":false,\"message\":\"bad path\"}";
-        send_json(c, 0, err, strlen(err));
-        close(c);
-        continue;
-      }
-      if (!url_allowed_for_update(url)) {
-        const char *err = "{\"ok\":false,\"message\":\"url not allowed\"}";
-        send_json(c, 0, err, strlen(err));
-        close(c);
-        continue;
-      }
-      if (!sha_exp[0] || strlen(sha_exp) != 64) {
-        const char *err = "{\"ok\":false,\"message\":\"sha256 required\"}";
-        send_json(c, 0, err, strlen(err));
-        close(c);
-        continue;
-      }
-      drc = https_download_url(url, &buf, &blen);
-      if (drc || !buf) {
-        evlog("error", "download %s failed: %s", rel, g_upd_err[0] ? g_upd_err : "download failed");
-        snprintf(json, sizeof(json),
-                 "{\"ok\":false,\"message\":\"%s\"}",
-                 g_upd_err[0] ? g_upd_err : "download failed");
-        send_json(c, 0, json, strlen(json));
-        free(buf);
-        close(c);
-        continue;
-      }
-      if (expect_size >= 0 && (long long)blen != expect_size) {
-        snprintf(json, sizeof(json),
-                 "{\"ok\":false,\"message\":\"size mismatch\"}");
-        send_json(c, 0, json, strlen(json));
-        free(buf);
-        close(c);
-        continue;
-      }
-      sha256_hex(buf, blen, got_hex);
-      if (strcasecmp(got_hex, sha_exp)) {
-        evlog("error", "download %s: sha256 mismatch", rel);
-        snprintf(json, sizeof(json),
-                 "{\"ok\":false,\"message\":\"sha256 mismatch got %.12s\"}",
-                 got_hex);
-        send_json(c, 0, json, strlen(json));
-        free(buf);
-        close(c);
-        continue;
-      }
-      wrc = write_atomic_under_data(dest, buf, blen);
-      free(buf);
-      if (wrc) {
-        snprintf(json, sizeof(json),
-                 "{\"ok\":false,\"message\":\"write failed (%d)\"}", wrc);
-        send_json(c, 0, json, strlen(json));
-        close(c);
-        continue;
-      }
-      /* Keep .sha256 sidecar so Update can compare without rehashing. */
-      write_sha256_sidecar(dest, got_hex);
-      evlog("update", "downloaded %s (sha %.12s)", rel, got_hex);
-      snprintf(json, sizeof(json),
-               "{\"ok\":true,\"bytes\":%zu,\"sha256\":\"%s\"}", blen,
-               got_hex);
-      send_json(c, 1, json, strlen(json));
-      close(c);
-      continue;
-    }
-
     if (!strcmp(p, "process_kill")) {
       const char *pid_s = 0;
       int pid = 0;
       int rc;
-      char json_resp[128];
+      char json_resp[128], pbuf[16];
       if (q) {
-        pid_s = strstr(q + 1, "pid=");
-        if (pid_s)
-          pid = atoi(pid_s + 4);
+        if (!qget(q + 1, "pid", pbuf, sizeof(pbuf))) {
+          pid_s = pbuf;
+          pid = atoi(pbuf);
+        }
       }
       if (!pid_s || pid <= 0) {
         const char *err = "{\"ok\":false,\"message\":\"Missing pid\"}";
@@ -5676,7 +6095,7 @@ static void serve(void) {
         continue;
       }
       {
-        char pname[64];
+        char pname[64], kname[64];
         int code = 200;
         const char *m = "Killed";
         if (pid == (int)getpid()) {
@@ -5687,6 +6106,7 @@ static void serve(void) {
           rc = -1; code = 403; m = "Protected process";
         } else {
           int64_t until;
+          snprintf(kname, sizeof(kname), "%s", pname);
           rc = process_kill_pid(pid);
           if (rc) {
             code = 500; m = "Failed to kill";
@@ -5695,7 +6115,7 @@ static void serve(void) {
             until = mono_ms() + 2000;
             while (mono_ms() < until &&
                    !process_name_for_pid(pid, pname, sizeof(pname)) && pname[0])
-              usleep(100000);
+              usleep(20000);
             if (!process_name_for_pid(pid, pname, sizeof(pname)) && pname[0]) {
               rc = -1; code = 500; m = "Still running after kill";
             }
@@ -5705,9 +6125,9 @@ static void serve(void) {
                  "{\"ok\":%s,\"pid\":%d,\"message\":\"%s\"}",
                  rc == 0 ? "true" : "false", pid, m);
         if (rc == 0)
-          evlog("kill", "stopped %s (pid %d)", pname[0] ? pname : "?", pid);
+          evlog("kill", "Stopped %s", kname);
         else
-          evlog("error", "stop pid %d failed: %s", pid, m);
+          evlog("error", "Could not stop pid %d: %s", pid, m);
         send_json_code(c, code, json_resp);
       }
       close(c);
@@ -5833,7 +6253,7 @@ static void serve(void) {
         args[0] = 0;
         if (q)
           qget(q + 1, "args", args, sizeof(args));
-        rc = elfldr_send_path(path, args, emsg, sizeof(emsg), 1500);
+        rc = elfldr_send_path(path, args, emsg, sizeof(emsg), RUN_REPLY_MS);
         send_unlock();
         code = send_http_code(rc);
         if (rc != SEND_OK) {
@@ -5847,7 +6267,7 @@ static void serve(void) {
       continue;
     }
     if (!*p || !strcmp(p, "index.html")) {
-      send_blob(c, "text/html; charset=utf-8", index_html, index_html_size);
+      send_page(c, hdrs, hend);
       close(c);
       on_page_open();
       continue;
@@ -5909,13 +6329,13 @@ int main(void) {
   syscall(SYS_thr_set_name, -1, "elf-launcher");
   make_data_dir();
   ev_started = (long long)time(NULL);
-  evlog("info", "launcher started");
+  evlog("info", "Elf Launcher %s started", self_app_ver());
   {
     char mv[32];
     if (file_app_ver(MIRROR_DIR "/elf-launcher.elf", mv, sizeof(mv)))
-      evlog("info", "Elf Launcher %s: no mirror copy - not persistent until saved (Upload: Save, or /upload?name=elf-launcher.elf&save=1)", self_app_ver());
+      evlog("info", "This version is not saved on the console yet. Save it from Upload so it starts after a reboot");
     else if (ver_cmp(self_app_ver(), mv) > 0)
-      evlog("error", "Elf Launcher %s running but mirror copy is %s - boot loaders will start %s; save this ELF to mirror/elf-launcher.elf", self_app_ver(), mv, mv);
+      evlog("error", "Running %s, but the saved copy is %s. Save this version so it starts after a reboot", self_app_ver(), mv);
   }
   (void)update_http_init(); /* optional; Update uses sceHttp when available */
   serve();

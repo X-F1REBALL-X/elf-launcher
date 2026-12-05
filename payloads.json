@@ -1,15 +1,15 @@
 {
   "name": "X-F1REBALL-X elf-launcher",
-  "app_version": "2.1.6",
+  "app_version": "2.1.7",
   "payloads": [
     {
       "name": "elf-launcher.elf",
       "icon": "https://raw.githubusercontent.com/X-F1REBALL-X/elf-launcher/68a89fcf1399fa162a521839c3720a33acd5a5b1/icons/launcher-home.jpg",
       "filename": "elf-launcher.elf",
       "path": "launcher/elf-launcher.elf",
-      "url": "https://github.com/X-F1REBALL-X/elf-launcher/releases/download/v2.1.6/elf-launcher.elf",
+      "url": "https://github.com/X-F1REBALL-X/elf-launcher/releases/download/v2.1.7/elf-launcher.elf",
       "description": "Installs the home screen tile and serves this page from the console.",
-      "version": "2.1.6",
+      "version": "2.1.7",
       "category": "Loader",
       "author": "X-F1REBALL-X",
       "size": 1457824,
@@ -21,20 +21,20 @@
       "icon": "https://avatars.githubusercontent.com/u/166182419?v=4&s=256",
       "filename": "elfldr-ps5.elf",
       "path": "loader/elfldr-ps5.elf",
-      "url": "https://github.com/ps5-payload-dev/elfldr/releases/download/v0.27/elfldr-ps5.elf",
+      "url": "https://github.com/ps5-payload-dev/elfldr/releases/download/v0.28/elfldr-ps5.elf",
       "description": "Loads ELF payloads sent to port 9021.",
-      "version": "v0.27",
+      "version": "v0.28",
       "category": "Loader",
       "author": "ps5-payload-dev",
       "size": 394568,
-      "checksum": "82f6227610172c98bad6efe68219fc93a10027035991f47eb4b75532d023407d",
-      "source_direct": "https://github.com/ps5-payload-dev/elfldr/releases/download/v0.27/elfldr-ps5.elf",
-      "sha256": "82f6227610172c98bad6efe68219fc93a10027035991f47eb4b75532d023407d",
+      "checksum": "66968bae6159d8fb06125fcd43fb99cf64d6bfdf730c70f37a6f5d056ff63458",
+      "source_direct": "https://github.com/ps5-payload-dev/elfldr/releases/download/v0.28/elfldr-ps5.elf",
+      "sha256": "66968bae6159d8fb06125fcd43fb99cf64d6bfdf730c70f37a6f5d056ff63458",
       "github_latest": {
         "repo": "ps5-payload-dev/elfldr",
         "asset": "^elfldr-ps5\\.elf$"
       },
-      "stars": 179
+      "stars": 207
     },
     {
       "name": "Goldengames-PS5-Jailbreak.elf",
@@ -97,20 +97,20 @@
       "icon": "https://raw.githubusercontent.com/itsPLK/ps5-payload-manager/e4e72dc9d831dd09ee8fabc222ad1e7f5139050e/assets/icon0.png",
       "filename": "payload-manager.elf",
       "path": "apps/payload-manager.elf",
-      "url": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.3/pldmgr_v0.6.3.elf",
+      "url": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.5/pldmgr_v0.6.5.elf",
       "description": "Home screen app that sends payloads to elfldr.",
-      "version": "v0.6.3",
+      "version": "v0.6.5",
       "category": "Loader",
       "author": "itsPLK",
-      "size": 2795992,
-      "checksum": "2a42054fd9725e1d9595ff4add95abc30e5b49446fcdcb96c06775a376a841c4",
-      "source_direct": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.3/pldmgr_v0.6.3.elf",
+      "size": 2861528,
+      "checksum": "f1ae270dd4dfafba1a8f186f8437d0c0821fa4eaf9a91ddd25846a9da498102d",
+      "source_direct": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.5/pldmgr_v0.6.5.elf",
       "github_latest": {
         "repo": "itsPLK/ps5-payload-manager",
         "asset": "^pldmgr(_v[0-9.]+)?\\.elf$"
       },
-      "sha256": "2a42054fd9725e1d9595ff4add95abc30e5b49446fcdcb96c06775a376a841c4",
-      "stars": 788
+      "sha256": "f1ae270dd4dfafba1a8f186f8437d0c0821fa4eaf9a91ddd25846a9da498102d",
+      "stars": 947
     },
     {
       "name": "etaHEN-2.5B.bin",
@@ -151,20 +151,20 @@
       "icon": "https://raw.githubusercontent.com/aydencharles/onionHEN/b23ffe674b2de9f62fe634944c9230ff149d593a/assets/logo.png",
       "filename": "onionHEN.elf",
       "path": "hen/onionHEN.elf",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v0.9.0/OnionHEN.elf",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta2/OnionHEN.elf",
       "description": "HEN stack: ShellUI toolbox, fPKG, plugins, and cheats.",
-      "version": "v0.9.0",
+      "version": "v1.0.0-beta2",
       "category": "HEN",
       "author": "aydencharles",
-      "size": 4676224,
-      "checksum": "1f1f7c883d5d998be1d95d7d80b718f85180f8156f257661b0f445a7c6b7c212",
-      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v0.9.0/OnionHEN.elf",
+      "size": 4369416,
+      "checksum": "1b9d2714729440f52a9e637f626027fa3ccfc8f3ebd56c723095ad4d6b31b922",
+      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta2/OnionHEN.elf",
       "github_latest": {
         "repo": "aydencharles/onionHEN",
         "asset": "^[Oo]nionHEN\\.elf$"
       },
-      "sha256": "1f1f7c883d5d998be1d95d7d80b718f85180f8156f257661b0f445a7c6b7c212",
-      "stars": 538
+      "sha256": "1b9d2714729440f52a9e637f626027fa3ccfc8f3ebd56c723095ad4d6b31b922",
+      "stars": 668
     },
     {
       "name": "kstuff-lite.elf",
@@ -248,7 +248,7 @@
         "asset": "^pkg-manager(_v[0-9.]+)?\\.elf$"
       },
       "sha256": "82e3548edcc41419b644482cccaef65689334fc0315dc20247f48b90bf182dca",
-      "stars": 264
+      "stars": 298
     },
     {
       "name": "pkg_install.elf",
@@ -347,7 +347,7 @@
         "asset": "^shadowmountplus\\.elf$"
       },
       "sha256": "8755172ec9bef1bff5453ea75606e0caf7c41b5963f94f5a1087e7e8c6d9b1bd",
-      "stars": 1434
+      "stars": 1657
     },
     {
       "name": "SMPlusGui.elf",
@@ -372,15 +372,15 @@
       "icon": "https://avatars.githubusercontent.com/u/3332298?v=4&s=256",
       "filename": "garlic-savemgr.elf",
       "path": "storage/garlic-savemgr.elf",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v1.15-beta12/garlic-savemgr.elf",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.4/garlic-savemgr.elf",
       "description": "Game save manager.",
-      "version": "v1.15-beta12",
+      "version": "v2.0.4",
       "category": "Mods & Saves",
       "author": "earthonion",
-      "size": 1743736,
-      "checksum": "ad4b49a58375def0d1d4d3772b369ee5d50dc2ff571bdd4ea0c6294a822fe0fc",
-      "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v1.15-beta12/garlic-savemgr.elf",
-      "sha256": "ad4b49a58375def0d1d4d3772b369ee5d50dc2ff571bdd4ea0c6294a822fe0fc"
+      "size": 1866616,
+      "checksum": "b2044181f43c3a5372796f56e2fffe866374b0523ecc985bc5edb9dcb488caf2",
+      "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.4/garlic-savemgr.elf",
+      "sha256": "b2044181f43c3a5372796f56e2fffe866374b0523ecc985bc5edb9dcb488caf2"
     },
     {
       "name": "mounter.elf",
@@ -440,19 +440,19 @@
       "icon": "https://avatars.githubusercontent.com/u/114869553?v=4&s=256",
       "filename": "Common_FPS_PS5.elf",
       "path": "tools/Common_FPS_PS5.elf",
-      "url": "https://github.com/porhe911/Common-FPS-for-PS5/releases/download/v1.2.3/Common_FPS_PS5_v1.2.3.elf",
+      "url": "https://github.com/porhe911/Common-FPS-for-PS5/releases/download/v1.2.6/Common_FPS_PS5_v1.2.6.elf",
       "description": "Draws an FPS counter over the game.",
-      "version": "v1.2.3",
+      "version": "v1.2.6",
       "category": "Mods & Saves",
       "author": "porhe911",
-      "size": 1322000,
-      "checksum": "bb74aa448952e9af4fb001f256f48b3b15fdedff88c2dec472ee9d16b20dbed5",
+      "size": 1321592,
+      "checksum": "9b647d6f38d395beaf613c1311d41bda72216cfc381fb17ec62ed4b6943eef5a",
       "github_latest": {
         "repo": "porhe911/Common-FPS-for-PS5",
         "asset": "^Common_FPS_PS5(_v[0-9.]+)?\\.elf$"
       },
-      "sha256": "bb74aa448952e9af4fb001f256f48b3b15fdedff88c2dec472ee9d16b20dbed5",
-      "stars": 35
+      "sha256": "9b647d6f38d395beaf613c1311d41bda72216cfc381fb17ec62ed4b6943eef5a",
+      "stars": 45
     },
     {
       "name": "patch-bundle-loader-prospero.elf",
@@ -471,46 +471,27 @@
         "asset": "^patch-bundle-loader-prospero\\.elf$"
       },
       "sha256": "10d8636e1b0f07f3f046aadb5c050a24ed9b0fae3585ec29a1ecabec07035589",
-      "stars": 225
-    },
-    {
-      "name": "kura-loader-ps5.elf",
-      "icon": "https://raw.githubusercontent.com/X-F1REBALL-X/elf-launcher/ddbc4f231d44d2ef98630a656f39a5ddfca4634d/icons/payloads/kura-loader-ps5.png",
-      "filename": "kura-loader-ps5.elf",
-      "path": "apps/kura-loader-ps5.elf",
-      "url": "https://github.com/NookieAI/kura/releases/download/v1.6.51/kura-loader-ps5.elf",
-      "description": "Console side of Kura. Receives installs from the Kura app.",
-      "version": "v1.6.51",
-      "category": "Files",
-      "author": "NookieAI",
-      "size": 11878560,
-      "checksum": "57f96e4ad256a53ca812129d0ed7f3e104afb7088d0d4b24876dff78050a4547",
-      "github_latest": {
-        "repo": "NookieAI/kura",
-        "asset": "^kura-loader-ps5\\.elf$"
-      },
-      "sha256": "57f96e4ad256a53ca812129d0ed7f3e104afb7088d0d4b24876dff78050a4547",
-      "stars": 88
+      "stars": 480
     },
     {
       "name": "ps5upload.elf",
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v12.6.11/ps5upload-12.6.11.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.2/ps5upload-13.1.2.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v12.6.11",
+      "version": "v13.1.2",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12077816,
-      "checksum": "c41ae74fb2cab8c6980b428a115b16d40dfbabde4627131b4fd5afea94a0dd3a",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v12.6.11/ps5upload-12.6.11.elf",
+      "size": 14291496,
+      "checksum": "c41363867c04f2e7e0bc269085c4deb5013f086859381b13fa2eee399e3f6fcc",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.2/ps5upload-13.1.2.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "c41ae74fb2cab8c6980b428a115b16d40dfbabde4627131b4fd5afea94a0dd3a",
-      "stars": 1300
+      "sha256": "c41363867c04f2e7e0bc269085c4deb5013f086859381b13fa2eee399e3f6fcc",
+      "stars": 1649
     },
     {
       "name": "BFpilot.elf",
@@ -576,20 +557,20 @@
       "icon": "https://raw.githubusercontent.com/owendswang/ps5-web-file-manager/3659cbbc40022e32229f9919f045018a988f2ef5/assets/icon0.png",
       "filename": "web-file-mgr.elf",
       "path": "files/web-file-mgr.elf",
-      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.14/web-file-mgr-v1.14.elf",
+      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.15/web-file-mgr-v1.15.elf",
       "description": "File manager with its own web page.",
-      "version": "v1.14",
+      "version": "v1.15",
       "category": "Files",
       "author": "owendswang",
-      "size": 854728,
-      "checksum": "8493c0bd11d77f9cce4b6c93564ffcae7185a5b530ecf856a768519c2514e231",
-      "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.14/web-file-mgr-v1.14.elf",
+      "size": 1019312,
+      "checksum": "a3527dff53bfc783b4321ae42a8a691944f8d7ac4246c2a3c46ea31b6dc1d4ff",
+      "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.15/web-file-mgr-v1.15.elf",
       "github_latest": {
         "repo": "owendswang/ps5-web-file-manager",
         "asset": "^web-file-mgr(-v[0-9.]+)?\\.elf$"
       },
-      "sha256": "8493c0bd11d77f9cce4b6c93564ffcae7185a5b530ecf856a768519c2514e231",
-      "stars": 338
+      "sha256": "a3527dff53bfc783b4321ae42a8a691944f8d7ac4246c2a3c46ea31b6dc1d4ff",
+      "stars": 411
     },
     {
       "name": "wfm-7zip-helper.elf",
@@ -608,7 +589,7 @@
         "asset": "^wfm-7zip-helper\\.elf$"
       },
       "sha256": "6acc2972d358dfc92b5ac66cf8cb9ca8613c096bde56ce790077a6831fb17825",
-      "stars": 338
+      "stars": 411
     },
     {
       "name": "nanodns.elf",
@@ -627,7 +608,7 @@
         "repo": "drakmor/nanoDNS",
         "asset": "^nanodns\\.elf$"
       },
-      "stars": 587
+      "stars": 662
     },
     {
       "name": "websrv-ps5.elf",
@@ -722,7 +703,7 @@
         "repo": "X-F1REBALL-X/HearBridge-PS5",
         "asset": "^HearBridge-(PS5-)?[0-9.]+\\.elf$"
       },
-      "stars": 213
+      "stars": 245
     },
     {
       "name": "HearBridge-Browser.elf",
@@ -1010,19 +991,20 @@
       "icon": "https://avatars.githubusercontent.com/u/5753365?v=4&s=256",
       "filename": "ps5debug-NG.elf",
       "path": "tools/ps5debug-NG.elf",
-      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.2/ps5debug-NG_v1.3.2.elf",
+      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.3/ps5debug-NG_v1.3.3.elf",
       "description": "Debugger that runs inside SceShellCore.",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "category": "Dev Tools",
       "author": "Pharaoh2k",
       "size": 4059688,
-      "checksum": "949b0e6e0fe3f24f4a820319fd76d9ccb92f9770cbb1a64b09a8eca5c1fc9ff3",
-      "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.2/ps5debug-NG_v1.3.2.elf",
+      "checksum": "f1e78d611ac432a495815a7ef7cd88f5dd9bcb60e229974acbf1d6eb4531fb4c",
+      "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.3/ps5debug-NG_v1.3.3.elf",
       "github_latest": {
         "repo": "Pharaoh2k/ps5debug-NG",
         "asset": "^ps5debug-NG(_v[0-9.]+(-revision[0-9]+)?)?\\.elf$"
       },
-      "stars": 132
+      "stars": 212,
+      "sha256": "f1e78d611ac432a495815a7ef7cd88f5dd9bcb60e229974acbf1d6eb4531fb4c"
     },
     {
       "name": "shsrv-ps5.elf",
@@ -1057,10 +1039,6 @@
       "checksum": "32b69c2089bb545abfabd04d5827444698f9c4f1bc4915d72247cb781e8c23d9",
       "sha256": "32b69c2089bb545abfabd04d5827444698f9c4f1bc4915d72247cb781e8c23d9",
       "source_direct": "https://github.com/pegasus-ps5/pegasus-dl/releases/download/v1.11.0/pegasus_dl.elf",
-      "github_latest": {
-        "repo": "pegasus-ps5/pegasus-dl",
-        "asset": "^pegasus_dl\\.elf$"
-      },
       "stars": 474
     },
     {
@@ -1068,15 +1046,15 @@
       "icon": "https://avatars.githubusercontent.com/u/148706913?v=4&s=256",
       "filename": "orbit_store.elf",
       "path": "storage/orbit_store.elf",
-      "url": "https://github.com/saawant12/orbit-store-ps5/releases/download/v1.9.2/orbit_store.elf",
+      "url": "https://github.com/saawant12/orbit-store-ps5/releases/download/v1.9.7/orbit_store.elf",
       "description": "Download manager with resumable downloads and phone control.",
-      "version": "v1.9.2",
+      "version": "v1.9.7",
       "category": "Game Storage",
       "author": "saawant12",
-      "size": 66288488,
-      "checksum": "5fe4892269ebe940731d0236cd1bbca8d827e7690676f7b7af32fb9c5a775f5b",
-      "sha256": "5fe4892269ebe940731d0236cd1bbca8d827e7690676f7b7af32fb9c5a775f5b",
-      "source_direct": "https://github.com/saawant12/orbit-store-ps5/releases/download/v1.9.2/orbit_store.elf",
+      "size": 60174944,
+      "checksum": "4e62fd3f7ab9f81686b22d0f641048ea8a044206fa6a00dc1c87ad7a2ad97f99",
+      "sha256": "4e62fd3f7ab9f81686b22d0f641048ea8a044206fa6a00dc1c87ad7a2ad97f99",
+      "source_direct": "https://github.com/saawant12/orbit-store-ps5/releases/download/v1.9.7/orbit_store.elf",
       "github_latest": {
         "repo": "saawant12/orbit-store-ps5",
         "asset": "^orbit_store\\.elf$"
@@ -1108,15 +1086,15 @@
       "icon": "https://raw.githubusercontent.com/seregonwar/zftpd/8c3302284b73ee13b8d95671588c237c4ac7e334/web/img/zftpd-mark.png",
       "filename": "zftpd-ps5.elf",
       "path": "files/zftpd-ps5.elf",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.7.0/zftpd-ps5-v1.7.0.elf",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.7.1/zftpd-ps5-v1.7.1.elf",
       "description": "Fast FTP and HTTP file server.",
-      "version": "v1.7.0",
+      "version": "v1.7.1",
       "category": "Files",
       "author": "seregonwar",
-      "size": 484136,
-      "checksum": "533ef2ea5f56af392419b6ce6d05112da79428c2fef252a1a2bcf388be617484",
-      "sha256": "533ef2ea5f56af392419b6ce6d05112da79428c2fef252a1a2bcf388be617484",
-      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.7.0/zftpd-ps5-v1.7.0.elf",
+      "size": 485552,
+      "checksum": "5a7cf2ff5d73418ea0109468fa7d77fc99356eaa338d58c35198affe60b96ea1",
+      "sha256": "5a7cf2ff5d73418ea0109468fa7d77fc99356eaa338d58c35198affe60b96ea1",
+      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.7.1/zftpd-ps5-v1.7.1.elf",
       "github_latest": {
         "repo": "seregonwar/zftpd",
         "asset": "^zftpd-ps5(-v[0-9.]+)?\\.elf$"
@@ -1184,20 +1162,20 @@
       "icon": "https://raw.githubusercontent.com/holdmysocks/ps5-tailscale/e4986b4d52af6a63f9be14d9de616d267c566de1/appicon/icon0.png",
       "filename": "tailscale.elf",
       "path": "tools/tailscale.elf",
-      "url": "https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.5/tailscale-0.7.5.elf",
+      "url": "https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.6/tailscale-0.7.6.elf",
       "description": "Tailscale VPN, for Remote Play or Moonlight from anywhere.",
-      "version": "v0.7.5",
+      "version": "v0.7.6",
       "category": "Network",
       "author": "holdmysocks",
       "size": 25196944,
-      "checksum": "4a3ee8758115d16875eecc8b89443746097f55362e9fef2fae9c6392814efb5e",
-      "sha256": "4a3ee8758115d16875eecc8b89443746097f55362e9fef2fae9c6392814efb5e",
-      "source_direct": "https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.5/tailscale-0.7.5.elf",
+      "checksum": "00bfee616f4969ed8dbbb456c43111a3ceac4929148da42130498dbe3de1f66a",
+      "sha256": "00bfee616f4969ed8dbbb456c43111a3ceac4929148da42130498dbe3de1f66a",
+      "source_direct": "https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.6/tailscale-0.7.6.elf",
       "github_latest": {
         "repo": "holdmysocks/ps5-tailscale",
         "asset": "^tailscale(-[0-9.]+)?\\.elf$"
       },
-      "stars": 70
+      "stars": 86
     },
     {
       "name": "ps5_suite_server.elf",
@@ -1224,15 +1202,15 @@
       "icon": "https://raw.githubusercontent.com/s0liton/RommPS/78d0c98a384633dabc6cbb0c320ded9e299b0429/assets/icon0.png",
       "filename": "romm-sync.elf",
       "path": "storage/romm-sync.elf",
-      "url": "https://github.com/s0liton/RommPS/releases/download/v1.4.3/romm-sync.elf",
+      "url": "https://github.com/s0liton/RommPS/releases/download/v1.4.5/romm-sync.elf",
       "description": "RomM client: get games from your RomM server and sync saves both ways.",
-      "version": "v1.4.3",
+      "version": "v1.4.5",
       "category": "Game Storage",
       "author": "s0liton",
-      "size": 9725208,
-      "checksum": "bb91c4e3944ce71e4d552b7c81477e595a6391a7ff1c3bf4d1117a372e1be4a1",
-      "sha256": "bb91c4e3944ce71e4d552b7c81477e595a6391a7ff1c3bf4d1117a372e1be4a1",
-      "source_direct": "https://github.com/s0liton/RommPS/releases/download/v1.4.3/romm-sync.elf",
+      "size": 9846480,
+      "checksum": "f55d3cec2d9e5771962249f30cb953f0f7dd616c438e1e87b35965edee7956d4",
+      "sha256": "f55d3cec2d9e5771962249f30cb953f0f7dd616c438e1e87b35965edee7956d4",
+      "source_direct": "https://github.com/s0liton/RommPS/releases/download/v1.4.5/romm-sync.elf",
       "github_latest": {
         "repo": "s0liton/RommPS",
         "asset": "^romm-sync\\.elf$"
@@ -1257,7 +1235,7 @@
         "repo": "diegobarbosaa/OmniPad-PS5",
         "asset": "^OmniPad-PS5-[0-9][0-9A-Za-z.-]*\\.elf$"
       },
-      "stars": 82
+      "stars": 93
     },
     {
       "name": "AnyPad-PS5.elf",
@@ -1279,39 +1257,40 @@
       "icon": "https://avatars.githubusercontent.com/u/3332298?v=4&s=256",
       "filename": "garlic-worker-ps5.elf",
       "path": "tools/garlic-worker-ps5.elf",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.6.6/garlic-worker-ps5.elf",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.2/garlic-worker-ps5.elf",
       "description": "Helper payload for garlic-savemgr.",
-      "version": "v1.6.6",
+      "version": "v1.7.2",
       "category": "Mods & Saves",
       "author": "earthonion",
-      "size": 227712,
-      "checksum": "91b340fd1ccd05b5ce93ddf5a8f40c13d9fa067e5b7e1bf408dc4bd1e7f17b29",
-      "sha256": "91b340fd1ccd05b5ce93ddf5a8f40c13d9fa067e5b7e1bf408dc4bd1e7f17b29",
-      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.6.6/garlic-worker-ps5.elf",
+      "size": 230488,
+      "checksum": "c46ca845a03822c5c587b5fc0bc013587931d739d8c11bd9db0faf883a7c9381",
+      "sha256": "c46ca845a03822c5c587b5fc0bc013587931d739d8c11bd9db0faf883a7c9381",
+      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.2/garlic-worker-ps5.elf",
       "github_latest": {
         "repo": "earthonion/garlic-worker",
         "asset": "^garlic-worker-ps5\\.elf$"
-      }
+      },
+      "stars": 21
     },
     {
       "name": "ps5-syslang-en-US.elf",
       "icon": "https://avatars.githubusercontent.com/u/9076865?v=4&s=256",
       "filename": "ps5-syslang-en-US.elf",
       "path": "system/ps5-syslang-en-US.elf",
-      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.2.1/ps5-syslang-en-US-v0.2.1.elf",
+      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-en-US-v0.3.elf",
       "description": "Switches the system language to English (US).",
-      "version": "v0.2.1",
+      "version": "v0.3",
       "category": "System",
       "author": "owendswang",
-      "size": 292696,
-      "checksum": "11e8a652b8ef3bb9d374e74e7be30b268e77849e9410d97ab5523fea7a91de16",
-      "sha256": "11e8a652b8ef3bb9d374e74e7be30b268e77849e9410d97ab5523fea7a91de16",
-      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.2.1/ps5-syslang-en-US-v0.2.1.elf",
+      "size": 191840,
+      "checksum": "ad76285422965763a08ff63e000bf7af07eea38baf37f58c4dad99a8c610fec0",
+      "sha256": "ad76285422965763a08ff63e000bf7af07eea38baf37f58c4dad99a8c610fec0",
+      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-en-US-v0.3.elf",
       "github_latest": {
         "repo": "owendswang/ps5-syslang",
-        "asset": "^ps5-syslang-en-US(-v[0-9.]+)?\\.elf$"
+        "asset": "^(ps5-)?syslang-en-US(-v[0-9.]+)?\\.elf$"
       },
-      "stars": 92
+      "stars": 120
     },
     {
       "name": "ps5-date-time-sync.elf",
@@ -1331,7 +1310,7 @@
         "repo": "kerrdec97/ps5-date-time-sync",
         "asset": "^ps5-date-time-sync\\.elf$"
       },
-      "stars": 34
+      "stars": 40
     },
     {
       "name": "unrar_ps5.elf",
@@ -1433,38 +1412,38 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v1.88.1/PS5_Cooling_System_Center_v1.88.1.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.5.3/PS5_Cooling_System_Center_v2.5.3.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v1.88.1",
+      "version": "v2.5.3",
       "category": "System",
       "author": "strongt1me",
-      "size": 15556032,
-      "checksum": "b49782f084c82706539692d27b2a90610d7fcacb235a665842f9251650158a1a",
-      "sha256": "b49782f084c82706539692d27b2a90610d7fcacb235a665842f9251650158a1a",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v1.88.1/PS5_Cooling_System_Center_v1.88.1.elf",
+      "size": 24601488,
+      "checksum": "c361a8a5f618da2d9954ab649dc961d89fdae175806f3f30f770526161e35295",
+      "sha256": "c361a8a5f618da2d9954ab649dc961d89fdae175806f3f30f770526161e35295",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.5.3/PS5_Cooling_System_Center_v2.5.3.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
       },
-      "stars": 9
+      "stars": 24
     },
     {
       "name": "pad2c.elf",
       "icon": "https://avatars.githubusercontent.com/u/338603243?v=4&s=256",
       "filename": "pad2c.elf",
       "path": "system/pad2c.elf",
-      "url": "https://github.com/sub0x00001/pad2c/releases/download/v0.2.1/pad2c-0.2.1.elf",
-      "description": "Use an 8BitDo Ultimate 2C (2.4G dongle) as a second controller.",
-      "version": "v0.2.1",
+      "url": "https://github.com/sub0x00001/octet/releases/download/v2.2.0/octet-2.2.0.elf",
+      "description": "Use an 8BitDo Ultimate 2C dongle or an Xbox 360 wireless receiver (up to four pads) as extra controllers.",
+      "version": "v2.2.0",
       "category": "System",
       "author": "sub0x00001",
-      "size": 156960,
-      "checksum": "da2dae7c005de362c423d11b445725c4927f2ce6e188c1c1951990f1b69494a9",
-      "sha256": "da2dae7c005de362c423d11b445725c4927f2ce6e188c1c1951990f1b69494a9",
-      "source_direct": "https://github.com/sub0x00001/pad2c/releases/download/v0.2.1/pad2c-0.2.1.elf",
+      "size": 176856,
+      "checksum": "0a05fab160a53cc19e7e46e1f365eec55c38ae9f8019159091787b75d7722562",
+      "sha256": "0a05fab160a53cc19e7e46e1f365eec55c38ae9f8019159091787b75d7722562",
+      "source_direct": "https://github.com/sub0x00001/octet/releases/download/v2.2.0/octet-2.2.0.elf",
       "github_latest": {
-        "repo": "sub0x00001/pad2c",
-        "asset": "^pad2c(-[0-9.]+)?\\.elf$"
+        "repo": "sub0x00001/octet",
+        "asset": "^(pad2c|octet)-[0-9.]+\\.elf$"
       },
       "stars": 22
     },
@@ -1486,7 +1465,7 @@
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
       },
-      "stars": 285
+      "stars": 344
     },
     {
       "name": "glm.elf",
@@ -1577,10 +1556,6 @@
       "checksum": "37d571ac23ddb58648a44665f90a5939d06cdda0b71cc77e9d6a5358bb6e1957",
       "sha256": "37d571ac23ddb58648a44665f90a5939d06cdda0b71cc77e9d6a5358bb6e1957",
       "source_direct": "https://github.com/stupiditytries/librespot-ps5/releases/download/v0.1.0/librespot-ps5.elf",
-      "github_latest": {
-        "repo": "stupiditytries/librespot-ps5",
-        "asset": "^librespot-ps5\\.elf$"
-      },
       "stars": 21
     },
     {
@@ -1672,10 +1647,6 @@
       "checksum": "10ee1a913e2d534fc81e1822e5969a6d70740ff88f4eb7c8fe98789d22152126",
       "sha256": "10ee1a913e2d534fc81e1822e5969a6d70740ff88f4eb7c8fe98789d22152126",
       "source_direct": "https://github.com/cobanov/PS5LM/releases/download/v0.1.1/ps5lm.elf",
-      "github_latest": {
-        "repo": "cobanov/PS5LM",
-        "asset": "^ps5lm\\.elf$"
-      },
       "stars": 859
     },
     {
@@ -1696,7 +1667,7 @@
         "repo": "ramalhoboss/PlayBridge",
         "asset": "^PlayBridge\\.elf$"
       },
-      "stars": 38
+      "stars": 43
     },
     {
       "name": "heatline.elf",
@@ -1723,15 +1694,15 @@
       "icon": "https://raw.githubusercontent.com/cedsaill3/Launcher5/main/launcher/assets/fakeapp/icon0.png",
       "filename": "launcher5.elf",
       "path": "apps/launcher5.elf",
-      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.8/launcher5.elf",
+      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.13/launcher5.elf",
       "description": "Game loader with Cover Flow, grid, carousel, themes and payload management.",
-      "version": "v2.5.8",
+      "version": "v2.5.13",
       "category": "Loader",
       "author": "cedsaill",
-      "size": 18024920,
-      "checksum": "97580f95015b0ff5c4ff78fa43e800ece5da009365ba58987a866d3f0c9aa6c5",
-      "sha256": "97580f95015b0ff5c4ff78fa43e800ece5da009365ba58987a866d3f0c9aa6c5",
-      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.8/launcher5.elf",
+      "size": 59183136,
+      "checksum": "d354f822cd23dd74e80d6827718401d3f749336d1d9b783e7567d4751787f478",
+      "sha256": "d354f822cd23dd74e80d6827718401d3f749336d1d9b783e7567d4751787f478",
+      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.13/launcher5.elf",
       "github_latest": {
         "repo": "cedsaill3/Launcher5",
         "asset": "^launcher5\\.elf$"
@@ -1763,55 +1734,55 @@
       "icon": "https://avatars.githubusercontent.com/u/155997454?v=4&s=256",
       "filename": "PrefBar.elf",
       "path": "tools/PrefBar.elf",
-      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.0/Prefbar_V0.3.0.elf",
+      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf",
       "description": "Standalone on-screen performance overlay: FPS, temps, clocks, fan, RAM.",
-      "version": "v0.3.0",
+      "version": "v0.3.1",
       "category": "Mods & Saves",
       "author": "X1NONs",
-      "size": 964272,
-      "checksum": "e4379590115ef87b2f0310b502321d7da30783536d939bfb1c4c0e511972af30",
-      "sha256": "e4379590115ef87b2f0310b502321d7da30783536d939bfb1c4c0e511972af30",
-      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.0/Prefbar_V0.3.0.elf",
+      "size": 1099552,
+      "checksum": "b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134",
+      "sha256": "b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134",
+      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf",
       "github_latest": {
         "repo": "X1NONs/PrefBar",
         "asset": "^Prefbar_V[0-9.]+\\.elf$"
       },
-      "stars": 49
+      "stars": 163
     },
     {
       "name": "ps5cleanup.elf",
       "icon": "https://avatars.githubusercontent.com/u/223144107?v=4&s=256",
       "filename": "ps5cleanup.elf",
       "path": "files/ps5cleanup.elf",
-      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.2/ps5cleanup_v1.2.elf",
+      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.4/ps5cleanup_v1.4.elf",
       "description": "List and delete games, saves and leftover files by name. Starts in test mode.",
-      "version": "v1.2",
+      "version": "v1.4",
       "category": "Files",
       "author": "da_Chris86",
-      "size": 10005976,
-      "checksum": "476aa8c1b14d001108f78efec185347310eda969e0a4d75aeb4c377b07e1584f",
-      "sha256": "476aa8c1b14d001108f78efec185347310eda969e0a4d75aeb4c377b07e1584f",
-      "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.2/ps5cleanup_v1.2.elf",
+      "size": 30505712,
+      "checksum": "b696f850b31dabd63b3942327a58c0ca65056bda8b3fe74c695e1792f80cb114",
+      "sha256": "b696f850b31dabd63b3942327a58c0ca65056bda8b3fe74c695e1792f80cb114",
+      "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.4/ps5cleanup_v1.4.elf",
       "github_latest": {
         "repo": "xXBneutzerNameXx/PS5-Cleanup",
         "asset": "^ps5cleanup_v[0-9.]+\\.elf$"
       },
-      "stars": 117
+      "stars": 161
     },
     {
       "name": "usb_format.elf",
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-usb-formatierer/main/usb_format/app/sce_sys/icon0.png",
       "filename": "usb_format.elf",
       "path": "files/usb_format.elf",
-      "url": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.70/usb_format.elf",
+      "url": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.74/usb_format.elf",
       "description": "Format and test USB drives on the PS5, with exFAT for ShadowMountPlus.",
-      "version": "v2.6.70",
+      "version": "v2.6.74",
       "category": "Files",
       "author": "strongt1me",
-      "size": 4328576,
-      "checksum": "175ae50cfda40d8e9dd06f5f21b5c3db732343a2e825f2ac487bae12c03b38b2",
-      "sha256": "175ae50cfda40d8e9dd06f5f21b5c3db732343a2e825f2ac487bae12c03b38b2",
-      "source_direct": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.70/usb_format.elf",
+      "size": 4378712,
+      "checksum": "996982f49f7320b27b19fb7f93aeedebd084ddb54c31e67fedec06b7f65979fb",
+      "sha256": "996982f49f7320b27b19fb7f93aeedebd084ddb54c31e67fedec06b7f65979fb",
+      "source_direct": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.74/usb_format.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-usb-formatierer",
         "asset": "^usb_format\\.elf$"
@@ -1823,20 +1794,20 @@
       "icon": "https://raw.githubusercontent.com/consolecenterstudio/ps5-backup-center/main/app/package/PPSA99950/sce_sys/icon0.png",
       "filename": "ps5-backup-center.elf",
       "path": "files/ps5-backup-center.elf",
-      "url": "https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.1.0/ps5-backup-center-3.1.0-engine.elf",
+      "url": "https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.2.0/ps5-backup-center-3.2.0-engine.elf",
       "description": "Back up, compare and restore games, saves and apps across USB, NAS and another PS5.",
-      "version": "v3.1.0",
+      "version": "v3.2.0",
       "category": "Files",
       "author": "Console Center Studio",
-      "size": 14862856,
-      "checksum": "d83f6e318b5999df303e9e05f9eb82a731045e2c2fdc3369bbd24f688788ab1b",
-      "sha256": "d83f6e318b5999df303e9e05f9eb82a731045e2c2fdc3369bbd24f688788ab1b",
-      "source_direct": "https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.1.0/ps5-backup-center-3.1.0-engine.elf",
+      "size": 28585576,
+      "checksum": "390fcc5c75aecf96ccf8e20aa0c39adb03a55c2a6341cdda1f35b243f07b9d2a",
+      "sha256": "390fcc5c75aecf96ccf8e20aa0c39adb03a55c2a6341cdda1f35b243f07b9d2a",
+      "source_direct": "https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.2.0/ps5-backup-center-3.2.0-engine.elf",
       "github_latest": {
         "repo": "consolecenterstudio/ps5-backup-center",
         "asset": "^ps5-backup-center-[0-9.]+-engine\\.elf$"
       },
-      "stars": 3
+      "stars": 8
     },
     {
       "name": "DualSense_Turbo.elf",

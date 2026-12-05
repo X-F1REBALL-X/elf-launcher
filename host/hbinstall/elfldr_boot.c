@@ -4,7 +4,6 @@
 #include <unistd.h>
 
 #include "elfldr.h"
-#include "notify.h"
 #include "pt.h"
 
 #define INCASSET(name, file)                                                   \

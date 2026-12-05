@@ -1,7 +1,7 @@
 {
     "titleId": "ELFL00001",
-    "applicationCategoryType": 0,
-    "contentBadgeType": 1,
+    "applicationCategoryType": 65536,
+    "contentBadgeType": 2,
     "deeplinkUri": "http://127.0.0.1:1000/",
     "localizedParameters": {
         "defaultLanguage": "en-US",

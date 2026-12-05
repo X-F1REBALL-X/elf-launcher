@@ -37,16 +37,17 @@ UPSTREAM = {
     "actremotelink_agent.elf": {"host": "github", "repo": "francoataffarel/ActRemoteLink", "asset": r"^ActRemoteLink\.zip$", "member": r"(^|/)actremotelink_agent\.elf$"},
     "LinkDev.elf":             {"host": "github", "repo": "ps5-payload-dev/linkdev",  "asset": r"^LinkDev\.zip$", "member": r"(^|/)LinkDev\.elf$"},
     "OffAct.elf":              {"host": "github", "repo": "ps5-payload-dev/offact",   "asset": r"^OffAct\.zip$", "member": r"(^|/)OffAct\.elf$"},
-    # off GitHub (no digests, so the app can't auto-update these itself)
-    "garlic-savemgr-v1.13.1.elf": {"host": "github", "repo": "earthonion/garlic-savemgr", "asset": r"^garlic-savemgr\.elf$"},
-    "garlic-worker-ps5.elf":   {"host": "https://git.etawen.dev", "repo": "earthonion/garlic-worker", "asset": r"^garlic-worker-ps5\.elf$"},
     # author ships the ELF committed in the repo, no releases: url points at the raw
     # file pinned to the commit that last changed it (no mirror upload)
     "Lapy-JB-Daemon.elf":      {"host": "github-raw", "repo": "ArkSama/PS5-Lapy-JB-Daemon", "path": "lapy_jb_daemon.elf"},
+    # off GitHub (Codeberg/Forgejo: no sha256 digests, so only TLS protects the
+    # download here, and the app can't auto-update it itself)
     "AnyPad-PS5.elf":          {"host": "https://codeberg.org", "repo": "elmonomalva0/Any-Pad-ps5", "asset": r"^AnyPad-PS5-[0-9][0-9A-Za-z.-]*\.elf$"},
 }
 # Built by us, no upstream.
 OWN_BUILT = {"reboot.elf", "suspend.elf"}
+# Kept on payload-mirror by hand, no script upstream.
+MANUAL = {"kstuff1.13-fpkg-dr-test8-rest-fast.elf", "a53_ppr_install_fast.elf", "ELF Linux", "nuvio-ps5.elf"}
 # nuvio upstream is theghostonline.dev (not console-allowlisted); keep on payload-mirror manually.
 
 
@@ -115,11 +116,14 @@ def main():
     changed, problems = [], []
     print("mode: %s" % ("APPLY" if args.apply else "dry run (nothing uploaded or written)"))
     for p in cat["payloads"]:
-        if "payload-mirror" in p.get("url", "") and p["name"] not in UPSTREAM and p["name"] not in OWN_BUILT:
+        if "payload-mirror" in p.get("url", "") and p["name"] not in UPSTREAM and p["name"] not in OWN_BUILT and p["name"] not in MANUAL:
             problems.append((p["name"], "on payload-mirror but no upstream in UPSTREAM map"))
     for name in sorted(OWN_BUILT):
         if name in byname:
             print("  %-28s skip (own-built)" % name)
+    for name in sorted(MANUAL):
+        if name in byname:
+            print("  %-28s skip (manual)" % name)
     tmp = tempfile.mkdtemp(prefix="mirror_sync_")
     for name, up in UPSTREAM.items():
         if args.only and name not in args.only:
@@ -152,8 +156,9 @@ def main():
         if e.get("url") != new_url:
             print("  %-28s         url %s -> %s" % ("", e.get("url"), new_url))
         if args.apply:
-            f = os.path.join(tmp, e["filename"])
-            open(f, "wb").write(data)
+            f = os.path.join(tmp, os.path.basename(e["filename"]))
+            with open(f, "wb") as fh:
+                fh.write(data)
             try:
                 if not direct:
                     sh("gh", "release", "upload", MIRROR_TAG, f, "--clobber", "-R", OWNER_REPO)
@@ -169,7 +174,8 @@ def main():
                 e["source_direct"] = upurl
         changed.append(name)
     if args.apply and changed:
-        open(CATALOG, "w", encoding="utf-8").write(json.dumps(cat, indent=2, ensure_ascii=False) + "\n")
+        with open(CATALOG, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(cat, indent=2, ensure_ascii=False) + "\n")
         print("payloads.json updated (%d)" % len(changed))
     print("%d would change%s" % (len(changed), "" if not args.apply else " (applied)"))
     if args.names_out:

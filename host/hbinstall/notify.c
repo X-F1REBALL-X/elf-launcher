@@ -18,6 +18,8 @@ along with this program; see the file COPYING. If not, see
 #include <string.h>
 #include <stdarg.h>
 
+#include "notify.h"
+
 typedef struct notify_request {
   char useless1[45];
   char message[3075];

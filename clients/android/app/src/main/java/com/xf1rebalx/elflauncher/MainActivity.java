@@ -15,6 +15,7 @@ import android.webkit.WebViewClient;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
@@ -48,7 +49,13 @@ public class MainActivity extends Activity {
                 if (r.isForMainFrame() && !consoleBase.isEmpty() && r.getUrl().toString().startsWith(consoleBase)) goOffline();
             }
         });
-        web.setOnLongClickListener(v -> { askIp(); return true; });
+        /* Long-press on empty page space changes the IP; on text, links,
+           images and inputs the WebView keeps its own long-press. */
+        web.setOnLongClickListener(v -> {
+            if (web.getHitTestResult().getType() != WebView.HitTestResult.UNKNOWN_TYPE) return false;
+            askIp();
+            return true;
+        });
         String ip = prefs.getString("ip", "");
         if (ip.isEmpty()) askIp(); else connect(ip);
     }
@@ -90,10 +97,24 @@ public class MainActivity extends Activity {
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(consoleBase + "version").openConnection();
                 c.setConnectTimeout(3000); c.setReadTimeout(3000);
-                ok = c.getResponseCode() > 0; c.disconnect();
+                /* Must be Elf Launcher's /version JSON, not any web server. */
+                ok = false;
+                if (c.getResponseCode() == 200) {
+                    byte[] buf = new byte[1024];
+                    int n = 0, r;
+                    try (InputStream in = c.getInputStream()) {
+                        while (n < buf.length && (r = in.read(buf, n, buf.length - n)) > 0) n += r;
+                    }
+                    String body = new String(buf, 0, n, "UTF-8");
+                    ok = body.contains("\"ok\":true") && body.contains("\"app\":");
+                }
+                c.disconnect();
             } catch (Exception e) { ok = false; }
             final boolean up = ok;
-            runOnUiThread(() -> { if (up) web.loadUrl(consoleBase); else goOffline(); });
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return; // closed while probing
+                if (up) web.loadUrl(consoleBase); else goOffline();
+            });
         }).start();
     }
 

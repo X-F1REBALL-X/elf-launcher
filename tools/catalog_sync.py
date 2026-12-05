@@ -18,6 +18,15 @@ CATALOG = os.path.join(HERE, "..", "payloads.json")
 NEVER = {"elf-launcher.elf"}
 
 
+def stars_moved(old, new):
+    """Only rewrite stars on a real move, so a 1-star wobble does not make a
+    daily commit on its own: at least 5 stars and 10%."""
+    if not isinstance(old, int):
+        return True
+    d = abs(new - old)
+    return d >= 5 and d * 10 >= old
+
+
 def token():
     t = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if t:
@@ -64,6 +73,7 @@ def main():
 
     tok = token()
     changed, problems, ok = [], [], 0
+    stars_only = set()  # written to the file, not listed in the commit message
     print("mode: %s, %d items in %d repos" % ("APPLY" if args.apply else "dry run",
                                                sum(len(v) for v in repos.values()), len(repos)))
     for repo in sorted(repos):
@@ -74,10 +84,9 @@ def main():
                 stars = None
             if stars is not None:
                 for p in repos[repo]:
-                    if p.get("stars") != stars:
+                    if p.get("stars") != stars and stars_moved(p.get("stars"), stars):
                         p["stars"] = stars
-                        if p["name"] not in changed:
-                            changed.append(p["name"])
+                        stars_only.add(p["name"])
             rel = latest(repo, tok)
         except urllib.error.HTTPError as e:
             problems.append("%s: HTTP %d" % (repo, e.code))
@@ -87,7 +96,11 @@ def main():
             continue
         tag = rel.get("tag_name") or ""
         for p in repos[repo]:
-            rx = re.compile(p["github_latest"]["asset"])
+            try:
+                rx = re.compile(p["github_latest"]["asset"])
+            except re.error as e:
+                problems.append("%s: bad asset regex: %s" % (p["name"], e))
+                continue
             hits = [a for a in rel.get("assets", []) if rx.search(a.get("name") or "")]
             if len(hits) != 1:
                 problems.append("%s: regex matched %d assets in %s %s" % (p["name"], len(hits), repo, tag))
@@ -118,7 +131,7 @@ def main():
     warn = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "  problem: "
     for x in problems:
         print(warn + x)
-    if args.apply and changed:
+    if args.apply and (changed or stars_only):
         with open(CATALOG, "w", encoding="utf-8") as f:
             f.write(json.dumps(cat, indent=2, ensure_ascii=False) + "\n")
     if args.names_out:

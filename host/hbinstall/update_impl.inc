@@ -278,7 +278,9 @@ static int qget(const char *q, const char *key, char *out, size_t outsz) {
     return -1;
   if (snprintf(pat, sizeof(pat), "%s=", key) >= (int)sizeof(pat))
     return -1;
-  s = strstr(q, pat);
+  /* Whole key only: "pid=" must not match inside "xpid=". */
+  for (s = strstr(q, pat); s && s != q && s[-1] != '&'; s = strstr(s + 1, pat))
+    ;
   if (!s)
     return -1;
   s += strlen(pat);
@@ -377,7 +379,28 @@ static int g_upd_net = -1, g_upd_ssl = -1, g_upd_http = -1, g_upd_tmpl = -1;
 static pthread_mutex_t g_upd_mu = PTHREAD_MUTEX_INITIALIZER;
 static int g_upd_http_inited;
 
-static int upd_ssl_cb(void) { return 0; }
+/* Called by sceHttps with the certificate verify result. Old code returned 0
+ * for everything, so any certificate (MITM) was accepted while the catalog
+ * carries the url + sha256 that decide what runs. Now any verify error fails
+ * the request. Build with -DEL_TLS_INSECURE to get the old behaviour back if
+ * the console's CA store turns out not to cover a catalog host. */
+static int upd_ssl_cb(int ssl_ctx, unsigned int verify_err, void *const certs[],
+                      int ncerts, void *arg) {
+  (void)ssl_ctx;
+  (void)certs;
+  (void)ncerts;
+  (void)arg;
+#ifdef EL_TLS_INSECURE
+  (void)verify_err;
+  return 0;
+#else
+  if (verify_err) {
+    snprintf(g_upd_err, sizeof(g_upd_err), "TLS certificate rejected (0x%x)", verify_err);
+    return -1;
+  }
+  return 0;
+#endif
+}
 
 static int update_http_init(void) {
   int err;
@@ -552,7 +575,8 @@ static int https_download_once(const char *url, char *next_url, size_t next_sz,
   }
   if (sceHttpSendRequest(req, 0, 0) < 0) {
     sceHttpGetLastErrno(req, &errn);
-    snprintf(g_upd_err, sizeof(g_upd_err), "send failed errno %d", errn);
+    if (!g_upd_err[0]) /* keep "TLS certificate rejected" from the callback */
+      snprintf(g_upd_err, sizeof(g_upd_err), "send failed errno %d", errn);
     sceHttpDeleteRequest(req);
     sceHttpDeleteConnection(conn);
     return -4;
@@ -683,6 +707,8 @@ static int https_download_url(const char *url, uint8_t **out, size_t *outlen) {
   }
   memcpy(cur, url, strlen(url) + 1);
   pthread_mutex_lock(&g_upd_mu);
+  g_upd_err[0] = 0;
+  g_upd_status = 0;
   for (;;) {
     rc = https_download_once(cur, next, URL_CAP, out, outlen);
     if (rc == 0) {
@@ -694,6 +720,14 @@ static int https_download_url(const char *url, uint8_t **out, size_t *outlen) {
     }
     if (rc == 1) {
       hops++;
+      /* Same rules for every hop: https only, allowlisted hosts only. */
+      if (next[0] && !url_allowed_for_update(next)) {
+        pthread_mutex_unlock(&g_upd_mu);
+        free(cur);
+        free(next);
+        upd_set_err("redirect to a host that is not allowed");
+        return -21;
+      }
       if (hops > 6 || !next[0]) {
         pthread_mutex_unlock(&g_upd_mu);
         free(cur);

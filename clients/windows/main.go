@@ -1,4 +1,4 @@
-﻿//go:build windows
+//go:build windows
 
 // Elf Launcher for Windows: a native window hosting Edge WebView2 that loads
 // the Elf Launcher page served by the console at http://<console-ip>:1000/.
@@ -6,9 +6,12 @@
 package main
 
 import (
+	"crypto/rand"
 	_ "embed"
+	"encoding/hex"
 	"encoding/json"
 	"html"
+	"io"
 	"net"
 	"net/http"
 	"os"
@@ -21,7 +24,7 @@ import (
 
 const (
 	appName     = "Elf Launcher"
-	appVersion = "2.0.6"
+	appVersion = "2.1.7"
 	defaultIP   = ""
 	defaultPort = "1000"
 )
@@ -75,16 +78,39 @@ func normalize(in string) string {
 	return s
 }
 
-// probe returns nil if Elf Launcher answers at hostport.
+// probe returns nil if Elf Launcher answers at hostport (its /version JSON,
+// not just any web server on that address).
 func probe(hostport string) error {
 	c := &http.Client{Timeout: 4 * time.Second}
 	resp, err := c.Get("http://" + hostport + "/version")
 	if err != nil {
 		return err
 	}
-	resp.Body.Close()
+	defer resp.Body.Close()
+	var v struct {
+		OK  bool   `json:"ok"`
+		App string `json:"app"`
+	}
+	if json.NewDecoder(io.LimitReader(resp.Body, 4096)).Decode(&v) != nil || !v.OK {
+		return errNotLauncher
+	}
 	return nil
 }
+
+type probeErr string
+
+func (e probeErr) Error() string { return string(e) }
+
+const errNotLauncher = probeErr("something answered, but it is not Elf Launcher")
+
+// bindToken guards the Go bindings: they exist on every page the WebView
+// loads (the console page too), so only our own pages, which embed the
+// token, may call them.
+var bindToken = func() string {
+	b := make([]byte, 16)
+	_, _ = rand.Read(b)
+	return hex.EncodeToString(b)
+}()
 
 const pageStyle = `<style>
 html,body{margin:0;height:100%;background:#14161c;color:#e6f0ff;font-family:"Segoe UI",system-ui,sans-serif}
@@ -103,13 +129,13 @@ button:disabled{opacity:.6;cursor:default}
 
 func connectingPage(hostport string) string {
 	return `<!doctype html><html><head><meta charset="utf-8">` + pageStyle + `</head><body><div class="wrap"><div class="card">
-<h1>Elf Launcher</h1><div class="sub">FOR PS5 &middot; 2.0.4</div>
+<h1>Elf Launcher</h1><div class="sub">FOR PS5 &middot; ` + appVersion + `</div>
 <p><span class="spin"></span>Connecting to ` + html.EscapeString(hostport) + ` ...</p></div></div></body></html>`
 }
 
 func errorPage(ip string, hostport string, errMsg string) string {
 	return `<!doctype html><html><head><meta charset="utf-8">` + pageStyle + `</head><body><div class="wrap"><div class="card">
-<h1>Elf Launcher</h1><div class="sub">FOR PS5 &middot; 2.0.4</div>
+<h1>Elf Launcher</h1><div class="sub">FOR PS5 &middot; ` + appVersion + `</div>
 <p>Can't reach Elf Launcher at <b>http://` + html.EscapeString(hostport) + `/</b>.</p>
 <p>Make sure the PS5 is on, Elf Launcher is running and this PC is on the same network. You can also open the offline page.</p>
 <div class="err">` + html.EscapeString(errMsg) + `</div>
@@ -119,9 +145,10 @@ func errorPage(ip string, hostport string, errMsg string) string {
 <p><button id="off" style="background:#3a4660">Open offline page</button></p></div></div>
 <script>
 const b=document.getElementById('retry'),i=document.getElementById('ip');
-function go(){b.disabled=true;b.textContent='Connecting...';window.hbConnect(i.value);}
+const tok='` + bindToken + `';
+function go(){b.disabled=true;b.textContent='Connecting...';window.hbConnect(tok,i.value);}
 b.onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
-document.getElementById('off').onclick=()=>window.elfOffline();
+document.getElementById('off').onclick=()=>window.elfOffline(tok);
 i.focus();i.select();
 </script></body></html>`
 }
@@ -196,12 +223,18 @@ func main() {
 
 	// Called from the error page's Connect button. Returns at once; the probe
 	// runs in the background so the window stays responsive.
-	_ = w.Bind("hbConnect", func(ip string) {
+	_ = w.Bind("hbConnect", func(tok, ip string) {
+		if tok != bindToken {
+			return
+		}
 		w.Dispatch(func() { connect(ip) })
 	})
 
 	offURL := ""
-	_ = w.Bind("elfOffline", func() {
+	_ = w.Bind("elfOffline", func(tok string) {
+		if tok != bindToken {
+			return
+		}
 		w.Dispatch(func() {
 			if offURL == "" {
 				offURL = serveOffline()
