@@ -67,7 +67,7 @@ Every version has notes on the [releases page](https://github.com/X-F1REBALL-X/e
 ## More
 
 - The catalog is `payloads.json`. A daily workflow updates release URLs and a [payload mirror](https://github.com/X-F1REBALL-X/elf-launcher/releases/tag/payload-mirror) for files that cannot be followed directly.
-- Windows and Android companion apps are attached to the [latest release](https://github.com/X-F1REBALL-X/elf-launcher/releases/latest). They open the console page in a native window.
+- Windows and Android companion apps are attached to the [latest release](https://github.com/X-F1REBALL-X/elf-launcher/releases/latest). They open the console page in a native window. The first time, enter the console IP. In the Android app, long-press an empty spot on the page to change it later.
 - Build files for the console payload and the companion apps are in the repository. The released files are the supported way to install.
 
 ## Security
