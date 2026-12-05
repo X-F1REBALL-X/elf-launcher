@@ -43,7 +43,9 @@ jobs:
           python3 -c "import json; json.load(open('payloads.json'))"
           names=$(cat "$RUNNER_TEMP"/gh-names.txt "$RUNNER_TEMP"/mirror-names.txt 2>/dev/null | sed -E 's/\.(elf|bin)$//' | sort -u)
           n=$(printf '%s\n' "$names" | grep -c .)
-          if [ "$n" -gt 5 ]; then
+          if [ "$n" -eq 0 ]; then
+            msg="catalog: update star counts"
+          elif [ "$n" -gt 5 ]; then
             msg="catalog: sync $(printf '%s\n' "$names" | head -4 | paste -sd, - | sed 's/,/, /g') and $((n-4)) more"
           else
             msg="catalog: sync $(printf '%s\n' "$names" | paste -sd, - | sed 's/,/, /g')"
