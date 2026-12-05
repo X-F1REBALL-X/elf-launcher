@@ -394,6 +394,10 @@ static int upd_ssl_cb(int ssl_ctx, unsigned int verify_err, void *const certs[],
   (void)verify_err;
   return 0;
 #else
+  /* 0x20 is unknown CA: the console's root store is older than the CAs
+   * GitHub uses now. Name and date checks still have to pass, and every
+   * payload is still checked against the catalog sha256. */
+  verify_err &= ~0x20u;
   if (verify_err) {
     snprintf(g_upd_err, sizeof(g_upd_err), "TLS certificate rejected (0x%x)", verify_err);
     return -1;
