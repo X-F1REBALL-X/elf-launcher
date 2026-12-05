@@ -20,6 +20,14 @@ The full [guide](https://x-f1reball-x.github.io/elf-launcher/docs/guide/) has mo
 - Load an ELF from your phone or PC, from USB, or from a path on the console.
 - Backup and Restore. Made for the DualSense. Ten languages. Works on phones and tablets.
 
+## Controller
+
+- D-pad: move between tiles, buttons and the sidebar
+- Cross: press the selected item
+- Triangle: load the selected payload
+- Circle: go back
+- Square: open the Quick menu
+
 ## Gallery
 
 Home, with Quick launch, Running, power and AutoPayload:
@@ -30,6 +38,10 @@ All payloads:
 
 ![All payloads](docs/guide/img/all-payloads.png)
 
+Downloaded, with Update for payloads that have a newer version:
+
+![Downloaded](docs/guide/img/downloaded.png)
+
 AutoPayload with profiles:
 
 ![AutoPayload](docs/guide/img/autopayload.png)
@@ -38,11 +50,17 @@ PS5 Files, including Root:
 
 ![PS5 Files](docs/guide/img/ps5-files.png)
 
-## What's new in 2.1.6
+Load file, with the address and QR code to send an ELF from your phone or PC:
 
-- Cleaner top bar and Library, with the console IP at the bottom and status messages shown in full.
-- PS5 Files: Root lists all folders and files, text files can be edited, and write or delete work where the console allows it.
-- Clear log also clears Recent in Load file. Popular is sorted by GitHub stars, and the old WK Autoloader entry is gone.
+![Load file](docs/guide/img/load-file.png)
+
+## What's new in 2.1.7
+
+- New look: dark theme by default, a theme picker, one tile design on every page, and better layouts for TV, phone and tablet.
+- Faster pages. Tiles and icons show up right away, and icons are shrunk on the console.
+- DualSense: clearer focus, Cross runs the framed tile, smoother D-pad scrolling.
+- Safer: the page only answers on the console's own address, and updates check the certificate.
+- The event log is written in plain words, without debug lines.
 
 Every version has notes on the [releases page](https://github.com/X-F1REBALL-X/elf-launcher/releases).
 
@@ -51,6 +69,12 @@ Every version has notes on the [releases page](https://github.com/X-F1REBALL-X/e
 - The catalog is `payloads.json`. A daily workflow updates release URLs and a [payload mirror](https://github.com/X-F1REBALL-X/elf-launcher/releases/tag/payload-mirror) for files that cannot be followed directly.
 - Windows and Android companion apps are attached to the [latest release](https://github.com/X-F1REBALL-X/elf-launcher/releases/latest). They open the console page in a native window.
 - Build files for the console payload and the companion apps are in the repository. The released files are the supported way to install.
+
+## Security
+
+The launcher on port 1000 has no password. Anyone on your local network who can reach the console can run payloads, browse and change files anywhere on the console, and turn it off. Use it on a home network you trust, and close the launcher (Quit) when you do not need it.
+
+Pages from other sites cannot use it: the launcher only answers requests addressed to the console's own IP or 127.0.0.1, and changes need the launcher's own page.
 
 ## License
 
