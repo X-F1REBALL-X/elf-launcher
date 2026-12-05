@@ -7,6 +7,9 @@ Home screen and browser ELF payload launcher for a jailbroken PS5.
 1. Jailbreak and start elfldr on port `9021`.
 2. Send `elf-launcher.elf` from the [latest release](https://github.com/X-F1REBALL-X/elf-launcher/releases/latest). It installs the home screen tile.
 3. Open the tile, or `http://<PS5 IP>:1000` from your phone or PC.
+4. Optional: install the app for your PC or phone. Enter the console IP the first time.
+   - Windows: [`ElfLauncher.exe`](https://github.com/X-F1REBALL-X/elf-launcher/releases/latest/download/ElfLauncher.exe)
+   - Android: [`ElfLauncher.apk`](https://github.com/X-F1REBALL-X/elf-launcher/releases/latest/download/ElfLauncher.apk)
 
 The full [guide](https://x-f1reball-x.github.io/elf-launcher/docs/guide/) has more detail.
 
