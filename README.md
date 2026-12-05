@@ -35,27 +35,27 @@ The full [guide](https://x-f1reball-x.github.io/elf-launcher/docs/guide/) has mo
 
 Home, with Quick launch, Running, power and AutoPayload:
 
-![Home](docs/guide/img/home.png)
+![Home](docs/guide/img/shot-home.png)
 
 All payloads:
 
-![All payloads](docs/guide/img/all-payloads.png)
+![All payloads](docs/guide/img/shot-all-payloads.png)
 
 Downloaded, with Update for payloads that have a newer version:
 
-![Downloaded](docs/guide/img/downloaded.png)
+![Downloaded](docs/guide/img/shot-downloaded.png)
 
 AutoPayload with profiles:
 
-![AutoPayload](docs/guide/img/autopayload.png)
+![AutoPayload](docs/guide/img/shot-autopayload.png)
 
 PS5 Files, including Root:
 
-![PS5 Files](docs/guide/img/ps5-files.png)
+![PS5 Files](docs/guide/img/shot-ps5-files.png)
 
 Load file, with the address and QR code to send an ELF from your phone or PC:
 
-![Load file](docs/guide/img/load-file.png)
+![Load file](docs/guide/img/shot-load-file.png)
 
 ## What's new in 2.1.7
 
