@@ -151,19 +151,19 @@
       "icon": "https://raw.githubusercontent.com/aydencharles/onionHEN/b23ffe674b2de9f62fe634944c9230ff149d593a/assets/logo.png",
       "filename": "onionHEN.elf",
       "path": "hen/onionHEN.elf",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta4/OnionHEN.elf",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf",
       "description": "HEN stack: ShellUI toolbox, fPKG, plugins, and cheats.",
-      "version": "v1.0.0-beta4",
+      "version": "v1.0.0-beta5",
       "category": "HEN",
       "author": "aydencharles",
-      "size": 1687880,
-      "checksum": "3bc848afabb262ad35220dbe482bd5de16fbbf04c13369c1c5bfe1f3dffa68f0",
-      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta4/OnionHEN.elf",
+      "size": 1714744,
+      "checksum": "ee7335fc41cffdcd7702f0db141aaaba7c51fab96a1e485f6ec4f063e8bfa051",
+      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf",
       "github_latest": {
         "repo": "aydencharles/onionHEN",
         "asset": "^[Oo]nionHEN\\.elf$"
       },
-      "sha256": "3bc848afabb262ad35220dbe482bd5de16fbbf04c13369c1c5bfe1f3dffa68f0",
+      "sha256": "ee7335fc41cffdcd7702f0db141aaaba7c51fab96a1e485f6ec4f063e8bfa051",
       "stars": 668
     },
     {
@@ -478,19 +478,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.20/ps5upload-13.1.20.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.25/ps5upload-13.1.25.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v13.1.20",
+      "version": "v13.1.25",
       "category": "Files",
       "author": "phantomptr",
-      "size": 14788056,
-      "checksum": "082574651a2e67444c0d45eb13d51d1c688d58545ca37a01ac71619fa8d1daea",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.20/ps5upload-13.1.20.elf",
+      "size": 14936272,
+      "checksum": "61a89b9a8a93bf949062a31f5335499f92cd8343807b190db3177a2dad022a53",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.25/ps5upload-13.1.25.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "082574651a2e67444c0d45eb13d51d1c688d58545ca37a01ac71619fa8d1daea",
+      "sha256": "61a89b9a8a93bf949062a31f5335499f92cd8343807b190db3177a2dad022a53",
       "stars": 1649
     },
     {
@@ -1079,7 +1079,7 @@
         "repo": "notmaj0r/ProsperoMgr",
         "asset": "^ProsperoMgr\\.elf$"
       },
-      "stars": 379
+      "stars": 417
     },
     {
       "name": "zftpd-ps5.elf",
@@ -1270,22 +1270,22 @@
         "repo": "earthonion/garlic-worker",
         "asset": "^garlic-worker-ps5\\.elf$"
       },
-      "stars": 21
+      "stars": 26
     },
     {
       "name": "ps5-syslang-en-US.elf",
       "icon": "https://avatars.githubusercontent.com/u/9076865?v=4&s=256",
       "filename": "ps5-syslang-en-US.elf",
       "path": "system/ps5-syslang-en-US.elf",
-      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-en-US-v0.3.elf",
+      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-en-US-v0.4.elf",
       "description": "Switches the system language to English (US).",
-      "version": "v0.3",
+      "version": "v0.4",
       "category": "System",
       "author": "owendswang",
-      "size": 191840,
-      "checksum": "ad76285422965763a08ff63e000bf7af07eea38baf37f58c4dad99a8c610fec0",
-      "sha256": "ad76285422965763a08ff63e000bf7af07eea38baf37f58c4dad99a8c610fec0",
-      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-en-US-v0.3.elf",
+      "size": 192912,
+      "checksum": "99fdc0606d9835d3c6b2fb9824717c880b0b49e4a79f6279d1a9d10fe6db2d09",
+      "sha256": "99fdc0606d9835d3c6b2fb9824717c880b0b49e4a79f6279d1a9d10fe6db2d09",
+      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-en-US-v0.4.elf",
       "github_latest": {
         "repo": "owendswang/ps5-syslang",
         "asset": "^(ps5-)?syslang-en-US(-v[0-9.]+)?\\.elf$"
@@ -1412,15 +1412,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.8.0/PS5_Cooling_System_Center_v2.8.0.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.10.0/PS5_Cooling_System_Center_v2.10.0.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.8.0",
+      "version": "v2.10.0",
       "category": "System",
       "author": "strongt1me",
-      "size": 25027520,
-      "checksum": "9f75cae02fa7cc7bd481d18151eaae02775c379abc7558b5df87b4ffde697ef7",
-      "sha256": "9f75cae02fa7cc7bd481d18151eaae02775c379abc7558b5df87b4ffde697ef7",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.8.0/PS5_Cooling_System_Center_v2.8.0.elf",
+      "size": 25207808,
+      "checksum": "774682623312604802e216c122abe7916a5c20290bd85c8bfd6f33de2da05488",
+      "sha256": "774682623312604802e216c122abe7916a5c20290bd85c8bfd6f33de2da05488",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.10.0/PS5_Cooling_System_Center_v2.10.0.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
@@ -1452,15 +1452,15 @@
       "icon": "https://raw.githubusercontent.com/knutwurst/ps5-patchdl/cb7a86551b5daed2916518ccb2b5af957501f155/assets/icon0.png",
       "filename": "patchdl.elf",
       "path": "storage/patchdl.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.14/patchdl_0.3.14.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf",
       "description": "Finds and downloads official game updates from your browser.",
-      "version": "v0.3.14",
+      "version": "v0.3.15",
       "category": "Game Storage",
       "author": "knutwurst",
       "size": 10478696,
-      "checksum": "9fad5acfb60be984da6f401f559669153102fbb072f7f27de67ebed5161c1f10",
-      "sha256": "9fad5acfb60be984da6f401f559669153102fbb072f7f27de67ebed5161c1f10",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.14/patchdl_0.3.14.elf",
+      "checksum": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed",
+      "sha256": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf",
       "github_latest": {
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
