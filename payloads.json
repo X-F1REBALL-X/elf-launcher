@@ -151,20 +151,20 @@
       "icon": "https://raw.githubusercontent.com/aydencharles/onionHEN/b23ffe674b2de9f62fe634944c9230ff149d593a/assets/logo.png",
       "filename": "onionHEN.elf",
       "path": "hen/onionHEN.elf",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf",
       "description": "HEN stack: ShellUI toolbox, fPKG, plugins, and cheats.",
-      "version": "v1.0.0-beta5",
+      "version": "v1.0.0-beta6",
       "category": "HEN",
       "author": "aydencharles",
-      "size": 1714744,
-      "checksum": "ee7335fc41cffdcd7702f0db141aaaba7c51fab96a1e485f6ec4f063e8bfa051",
-      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf",
+      "size": 1724456,
+      "checksum": "59df71ea09c878cd881c64ab727c57894ae02f50ca1dab1652df52c8dde0c4b8",
+      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf",
       "github_latest": {
         "repo": "aydencharles/onionHEN",
         "asset": "^[Oo]nionHEN\\.elf$"
       },
-      "sha256": "ee7335fc41cffdcd7702f0db141aaaba7c51fab96a1e485f6ec4f063e8bfa051",
-      "stars": 668
+      "sha256": "59df71ea09c878cd881c64ab727c57894ae02f50ca1dab1652df52c8dde0c4b8",
+      "stars": 738
     },
     {
       "name": "kstuff-lite.elf",
@@ -478,19 +478,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.25/ps5upload-13.1.25.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.30/ps5upload-13.1.30.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v13.1.25",
+      "version": "v13.1.30",
       "category": "Files",
       "author": "phantomptr",
-      "size": 14936272,
-      "checksum": "61a89b9a8a93bf949062a31f5335499f92cd8343807b190db3177a2dad022a53",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.25/ps5upload-13.1.25.elf",
+      "size": 15013176,
+      "checksum": "5d2c72b9836bdceb65e86429e10a50d2b416b1f2d1fb65ae54cc04dd2451dc41",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.30/ps5upload-13.1.30.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "61a89b9a8a93bf949062a31f5335499f92cd8343807b190db3177a2dad022a53",
+      "sha256": "5d2c72b9836bdceb65e86429e10a50d2b416b1f2d1fb65ae54cc04dd2451dc41",
       "stars": 1649
     },
     {
@@ -1290,7 +1290,7 @@
         "repo": "owendswang/ps5-syslang",
         "asset": "^(ps5-)?syslang-en-US(-v[0-9.]+)?\\.elf$"
       },
-      "stars": 120
+      "stars": 138
     },
     {
       "name": "ps5-date-time-sync.elf",
@@ -1412,15 +1412,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.10.0/PS5_Cooling_System_Center_v2.10.0.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.11.0/PS5_Cooling_System_Center_v2.11.0.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.10.0",
+      "version": "v2.11.0",
       "category": "System",
       "author": "strongt1me",
-      "size": 25207808,
-      "checksum": "774682623312604802e216c122abe7916a5c20290bd85c8bfd6f33de2da05488",
-      "sha256": "774682623312604802e216c122abe7916a5c20290bd85c8bfd6f33de2da05488",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.10.0/PS5_Cooling_System_Center_v2.10.0.elf",
+      "size": 25224192,
+      "checksum": "e73ea130ad1026b4564f1d323e9623fe5498a8216b2b655edb089de253b5fc7e",
+      "sha256": "e73ea130ad1026b4564f1d323e9623fe5498a8216b2b655edb089de253b5fc7e",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.11.0/PS5_Cooling_System_Center_v2.11.0.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
@@ -1465,7 +1465,7 @@
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
       },
-      "stars": 344
+      "stars": 380
     },
     {
       "name": "glm.elf",
