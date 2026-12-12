@@ -690,15 +690,15 @@
       "icon": "https://raw.githubusercontent.com/X-F1REBALL-X/HearBridge-PS5/6fff4b33cd92e82d65bfcabf6cde456fb0cc6138/assets/icon0.png",
       "filename": "HearBridge-PS5.elf",
       "path": "apps/HearBridge-PS5.elf",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.6/HearBridge-1.4.6.elf",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.0/HearBridge-1.5.0.elf",
       "description": "Bluetooth headphones for a jailbroken PS5: game and system audio, no dongle. Page on port 8090.",
-      "version": "1.4.6",
+      "version": "1.5.0",
       "category": "Media",
       "author": "X-F1REBALL-X",
-      "size": 1092496,
-      "checksum": "8b10ac0826037d8f68ec4fca3cb7fdaec63a5c4689bf2897dbc6185b50007e16",
-      "sha256": "8b10ac0826037d8f68ec4fca3cb7fdaec63a5c4689bf2897dbc6185b50007e16",
-      "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.6/HearBridge-1.4.6.elf",
+      "size": 1110128,
+      "checksum": "a99c94b742378e0abb6d432b7f73adb661d5d0a3e0d8b99b6f39411f7435dccf",
+      "sha256": "a99c94b742378e0abb6d432b7f73adb661d5d0a3e0d8b99b6f39411f7435dccf",
+      "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.0/HearBridge-1.5.0.elf",
       "github_latest": {
         "repo": "X-F1REBALL-X/HearBridge-PS5",
         "asset": "^HearBridge-(PS5-)?[0-9.]+\\.elf$"
@@ -1747,7 +1747,7 @@
         "repo": "X1NONs/PrefBar",
         "asset": "^Prefbar_V[0-9.]+\\.elf$"
       },
-      "stars": 163
+      "stars": 180
     },
     {
       "name": "ps5cleanup.elf",
