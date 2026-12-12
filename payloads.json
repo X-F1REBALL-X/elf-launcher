@@ -183,7 +183,7 @@
         "repo": "EchoStretch/kstuff-lite",
         "asset": "^kstuff\\.elf$"
       },
-      "stars": 974
+      "stars": 1072
     },
     {
       "name": "kstuff1.13-fpkg-dr-test8-rest-fast.elf",
@@ -478,19 +478,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.30/ps5upload-13.1.30.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.32/ps5upload-13.1.32.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v13.1.30",
+      "version": "v13.1.32",
       "category": "Files",
       "author": "phantomptr",
-      "size": 15013176,
-      "checksum": "5d2c72b9836bdceb65e86429e10a50d2b416b1f2d1fb65ae54cc04dd2451dc41",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.30/ps5upload-13.1.30.elf",
+      "size": 15045944,
+      "checksum": "efcd80b3fc799fafa6bea7a96969e843a08c37db096bad4feb2352f4e5f46956",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.32/ps5upload-13.1.32.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "5d2c72b9836bdceb65e86429e10a50d2b416b1f2d1fb65ae54cc04dd2451dc41",
+      "sha256": "efcd80b3fc799fafa6bea7a96969e843a08c37db096bad4feb2352f4e5f46956",
       "stars": 1649
     },
     {
@@ -530,7 +530,7 @@
         "asset": "^ftpsrv-ps5-install\\.elf$"
       },
       "sha256": "5e845b93dac8906f15f72dbe5b3ee07d3a4c47474a3afd4126d8ba4a280b106d",
-      "stars": 237
+      "stars": 261
     },
     {
       "name": "ftpsrv-ps5.elf",
@@ -550,7 +550,7 @@
         "asset": "^ftpsrv-ps5\\.elf$"
       },
       "sha256": "41148c2c1cad1ea9e7cfde03e389fa918e3338e896d06167346de09adbdc8757",
-      "stars": 237
+      "stars": 261
     },
     {
       "name": "web-file-mgr.elf",
@@ -570,7 +570,7 @@
         "asset": "^web-file-mgr(-v[0-9.]+)?\\.elf$"
       },
       "sha256": "ffbcb33767ff746a6a756b2b2835b27b08e58678b054cab6f46fcb0769f15471",
-      "stars": 411
+      "stars": 454
     },
     {
       "name": "wfm-7zip-helper.elf",
@@ -589,7 +589,7 @@
         "asset": "^wfm-7zip-helper\\.elf$"
       },
       "sha256": "61d75c566a6dfa9e61f1bcbc3992a5ea19d00e52f2477772d46612e85b44573d",
-      "stars": 411
+      "stars": 454
     },
     {
       "name": "nanodns.elf",
@@ -1412,15 +1412,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.12.0/PS5_Cooling_System_Center_v2.12.0.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.13.0/PS5_Cooling_System_Center_v2.13.0.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.12.0",
+      "version": "v2.13.0",
       "category": "System",
       "author": "strongt1me",
-      "size": 25240576,
-      "checksum": "919c284aa9973578d3fc2e59231af1d94e5417f1c1b67f4a1da96bc6ff51219f",
-      "sha256": "919c284aa9973578d3fc2e59231af1d94e5417f1c1b67f4a1da96bc6ff51219f",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.12.0/PS5_Cooling_System_Center_v2.12.0.elf",
+      "size": 25256976,
+      "checksum": "1911b07223f2e2c2366b566165b82b5563e2c4966ef490dd041cae088b7183c1",
+      "sha256": "1911b07223f2e2c2366b566165b82b5563e2c4966ef490dd041cae088b7183c1",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.13.0/PS5_Cooling_System_Center_v2.13.0.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
@@ -1452,15 +1452,15 @@
       "icon": "https://raw.githubusercontent.com/knutwurst/ps5-patchdl/cb7a86551b5daed2916518ccb2b5af957501f155/assets/icon0.png",
       "filename": "patchdl.elf",
       "path": "storage/patchdl.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
       "description": "Finds and downloads official game updates from your browser.",
-      "version": "v0.3.15",
+      "version": "v0.3.16",
       "category": "Game Storage",
       "author": "knutwurst",
-      "size": 10478696,
-      "checksum": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed",
-      "sha256": "c992687dab04802df887213a745aa52035e62f31fa78f99b1b0dda1ac141c8ed",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.15/patchdl_0.3.15.elf",
+      "size": 10481128,
+      "checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
+      "sha256": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
       "github_latest": {
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
