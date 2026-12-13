@@ -151,19 +151,19 @@
       "icon": "https://raw.githubusercontent.com/aydencharles/onionHEN/b23ffe674b2de9f62fe634944c9230ff149d593a/assets/logo.png",
       "filename": "onionHEN.elf",
       "path": "hen/onionHEN.elf",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta7/OnionHEN.elf",
       "description": "HEN stack: ShellUI toolbox, fPKG, plugins, and cheats.",
-      "version": "v1.0.0-beta6",
+      "version": "v1.0.0-beta7",
       "category": "HEN",
       "author": "aydencharles",
-      "size": 1724456,
-      "checksum": "59df71ea09c878cd881c64ab727c57894ae02f50ca1dab1652df52c8dde0c4b8",
-      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf",
+      "size": 1735800,
+      "checksum": "7a3dcbaef129e78a1bac3a5b7044ba8ff1fcb03a1e762a00ef32ab5a638e993b",
+      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta7/OnionHEN.elf",
       "github_latest": {
         "repo": "aydencharles/onionHEN",
         "asset": "^[Oo]nionHEN\\.elf$"
       },
-      "sha256": "59df71ea09c878cd881c64ab727c57894ae02f50ca1dab1652df52c8dde0c4b8",
+      "sha256": "7a3dcbaef129e78a1bac3a5b7044ba8ff1fcb03a1e762a00ef32ab5a638e993b",
       "stars": 738
     },
     {
@@ -478,19 +478,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.32/ps5upload-13.1.32.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/ps5upload-13.1.35.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v13.1.32",
+      "version": "v13.1.35",
       "category": "Files",
       "author": "phantomptr",
       "size": 15045944,
-      "checksum": "efcd80b3fc799fafa6bea7a96969e843a08c37db096bad4feb2352f4e5f46956",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.32/ps5upload-13.1.32.elf",
+      "checksum": "768636f80de90a17d496cd41ad0af71a670cec03127b46718d4e841498d98976",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/ps5upload-13.1.35.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "efcd80b3fc799fafa6bea7a96969e843a08c37db096bad4feb2352f4e5f46956",
+      "sha256": "768636f80de90a17d496cd41ad0af71a670cec03127b46718d4e841498d98976",
       "stars": 1649
     },
     {
@@ -608,7 +608,7 @@
         "repo": "drakmor/nanoDNS",
         "asset": "^nanodns\\.elf$"
       },
-      "stars": 662
+      "stars": 733
     },
     {
       "name": "websrv-ps5.elf",
@@ -1694,15 +1694,15 @@
       "icon": "https://raw.githubusercontent.com/cedsaill3/Launcher5/main/launcher/assets/fakeapp/icon0.png",
       "filename": "launcher5.elf",
       "path": "apps/launcher5.elf",
-      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.14/launcher5.elf",
+      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.15/launcher5.elf",
       "description": "Game loader with Cover Flow, grid, carousel, themes and payload management.",
-      "version": "v2.5.14",
+      "version": "v2.5.15",
       "category": "Loader",
       "author": "cedsaill",
-      "size": 59183136,
-      "checksum": "691aa0b273cd070a46168a3f6c0c5a1198466d2c669ee647a5a8c75fe468733f",
-      "sha256": "691aa0b273cd070a46168a3f6c0c5a1198466d2c669ee647a5a8c75fe468733f",
-      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.14/launcher5.elf",
+      "size": 59183176,
+      "checksum": "c37793937357139b3f2253198fe6ec861ff4d25025062a834141792bfc6727a2",
+      "sha256": "c37793937357139b3f2253198fe6ec861ff4d25025062a834141792bfc6727a2",
+      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.15/launcher5.elf",
       "github_latest": {
         "repo": "cedsaill3/Launcher5",
         "asset": "^launcher5\\.elf$"
@@ -1754,15 +1754,15 @@
       "icon": "https://avatars.githubusercontent.com/u/223144107?v=4&s=256",
       "filename": "ps5cleanup.elf",
       "path": "files/ps5cleanup.elf",
-      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.7/ps5cleanup_v1.7.elf",
+      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.8/ps5cleanup_v1.8.elf",
       "description": "List and delete games, saves and leftover files by name. Starts in test mode.",
-      "version": "v1.7",
+      "version": "v1.8",
       "category": "Files",
       "author": "da_Chris86",
-      "size": 34962992,
-      "checksum": "95805443e3a1bd5e4187dcdd4b30d6edab26e865b7d05590b9d98e1759cb0a3e",
-      "sha256": "95805443e3a1bd5e4187dcdd4b30d6edab26e865b7d05590b9d98e1759cb0a3e",
-      "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.7/ps5cleanup_v1.7.elf",
+      "size": 24821808,
+      "checksum": "38d0424a4ca88fe922e97a3816e2fd07a57afe7e53b996df1fd88c8f484df0ad",
+      "sha256": "38d0424a4ca88fe922e97a3816e2fd07a57afe7e53b996df1fd88c8f484df0ad",
+      "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.8/ps5cleanup_v1.8.elf",
       "github_latest": {
         "repo": "xXBneutzerNameXx/PS5-Cleanup",
         "asset": "^ps5cleanup_v[0-9.]+\\.elf$"
