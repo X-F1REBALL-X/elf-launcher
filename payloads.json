@@ -151,19 +151,19 @@
       "icon": "https://raw.githubusercontent.com/aydencharles/onionHEN/b23ffe674b2de9f62fe634944c9230ff149d593a/assets/logo.png",
       "filename": "onionHEN.elf",
       "path": "hen/onionHEN.elf",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta7/OnionHEN.elf",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta8/OnionHEN.elf",
       "description": "HEN stack: ShellUI toolbox, fPKG, plugins, and cheats.",
-      "version": "v1.0.0-beta7",
+      "version": "v1.0.0-beta8",
       "category": "HEN",
       "author": "aydencharles",
-      "size": 1735800,
-      "checksum": "7a3dcbaef129e78a1bac3a5b7044ba8ff1fcb03a1e762a00ef32ab5a638e993b",
-      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta7/OnionHEN.elf",
+      "size": 1741208,
+      "checksum": "599f722ddceb07c9d7f926d9676f3bbddb8846c17adf51969d36e97f2cce8705",
+      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta8/OnionHEN.elf",
       "github_latest": {
         "repo": "aydencharles/onionHEN",
         "asset": "^[Oo]nionHEN\\.elf$"
       },
-      "sha256": "7a3dcbaef129e78a1bac3a5b7044ba8ff1fcb03a1e762a00ef32ab5a638e993b",
+      "sha256": "599f722ddceb07c9d7f926d9676f3bbddb8846c17adf51969d36e97f2cce8705",
       "stars": 738
     },
     {
@@ -478,19 +478,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/ps5upload-13.1.35.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.38/ps5upload-13.1.38.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v13.1.35",
+      "version": "v13.1.38",
       "category": "Files",
       "author": "phantomptr",
-      "size": 15045944,
-      "checksum": "768636f80de90a17d496cd41ad0af71a670cec03127b46718d4e841498d98976",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/ps5upload-13.1.35.elf",
+      "size": 15058336,
+      "checksum": "5db9d90a1a1e9fdcd681dc5aee755ccd72cca87ca2e36a8818b7727f078b0720",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.38/ps5upload-13.1.38.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "768636f80de90a17d496cd41ad0af71a670cec03127b46718d4e841498d98976",
+      "sha256": "5db9d90a1a1e9fdcd681dc5aee755ccd72cca87ca2e36a8818b7727f078b0720",
       "stars": 1649
     },
     {
@@ -703,7 +703,7 @@
         "repo": "X-F1REBALL-X/HearBridge-PS5",
         "asset": "^HearBridge-(PS5-)?[0-9.]+\\.elf$"
       },
-      "stars": 245
+      "stars": 276
     },
     {
       "name": "HearBridge-Browser.elf",
@@ -1412,15 +1412,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.13.0/PS5_Cooling_System_Center_v2.13.0.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.14.0/PS5_Cooling_System_Center_v2.14.0.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.13.0",
+      "version": "v2.14.0",
       "category": "System",
       "author": "strongt1me",
-      "size": 25256976,
-      "checksum": "1911b07223f2e2c2366b566165b82b5563e2c4966ef490dd041cae088b7183c1",
-      "sha256": "1911b07223f2e2c2366b566165b82b5563e2c4966ef490dd041cae088b7183c1",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.13.0/PS5_Cooling_System_Center_v2.13.0.elf",
+      "size": 25412576,
+      "checksum": "8c87ef8eaade2df5c5e3f8304fc672d846715c9e0d1fdf24c101465a20133a78",
+      "sha256": "8c87ef8eaade2df5c5e3f8304fc672d846715c9e0d1fdf24c101465a20133a78",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.14.0/PS5_Cooling_System_Center_v2.14.0.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
@@ -1694,15 +1694,15 @@
       "icon": "https://raw.githubusercontent.com/cedsaill3/Launcher5/main/launcher/assets/fakeapp/icon0.png",
       "filename": "launcher5.elf",
       "path": "apps/launcher5.elf",
-      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.15/launcher5.elf",
+      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.21/launcher5.elf",
       "description": "Game loader with Cover Flow, grid, carousel, themes and payload management.",
-      "version": "v2.5.15",
+      "version": "v2.5.21",
       "category": "Loader",
       "author": "cedsaill",
-      "size": 59183176,
-      "checksum": "c37793937357139b3f2253198fe6ec861ff4d25025062a834141792bfc6727a2",
-      "sha256": "c37793937357139b3f2253198fe6ec861ff4d25025062a834141792bfc6727a2",
-      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.15/launcher5.elf",
+      "size": 61594544,
+      "checksum": "a96f365ce9c89fb4c8f1d67c5ebec5e44796498f8c9c818915bc44c07d199abd",
+      "sha256": "a96f365ce9c89fb4c8f1d67c5ebec5e44796498f8c9c818915bc44c07d199abd",
+      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.21/launcher5.elf",
       "github_latest": {
         "repo": "cedsaill3/Launcher5",
         "asset": "^launcher5\\.elf$"
