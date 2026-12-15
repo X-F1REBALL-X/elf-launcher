@@ -1277,20 +1277,20 @@
       "icon": "https://avatars.githubusercontent.com/u/9076865?v=4&s=256",
       "filename": "ps5-syslang-en-US.elf",
       "path": "system/ps5-syslang-en-US.elf",
-      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-en-US-v0.4.elf",
+      "url": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-en-US-v0.3.elf",
       "description": "Switches the system language to English (US).",
-      "version": "v0.4",
+      "version": "v0.3",
       "category": "System",
       "author": "owendswang",
-      "size": 192912,
-      "checksum": "99fdc0606d9835d3c6b2fb9824717c880b0b49e4a79f6279d1a9d10fe6db2d09",
-      "sha256": "99fdc0606d9835d3c6b2fb9824717c880b0b49e4a79f6279d1a9d10fe6db2d09",
-      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.4/syslang-en-US-v0.4.elf",
+      "size": 191840,
+      "checksum": "ad76285422965763a08ff63e000bf7af07eea38baf37f58c4dad99a8c610fec0",
+      "sha256": "ad76285422965763a08ff63e000bf7af07eea38baf37f58c4dad99a8c610fec0",
+      "source_direct": "https://github.com/owendswang/ps5-syslang/releases/download/v0.3/syslang-en-US-v0.3.elf",
       "github_latest": {
         "repo": "owendswang/ps5-syslang",
         "asset": "^(ps5-)?syslang-en-US(-v[0-9.]+)?\\.elf$"
       },
-      "stars": 138
+      "stars": 153
     },
     {
       "name": "ps5-date-time-sync.elf",
@@ -1452,20 +1452,20 @@
       "icon": "https://raw.githubusercontent.com/knutwurst/ps5-patchdl/cb7a86551b5daed2916518ccb2b5af957501f155/assets/icon0.png",
       "filename": "patchdl.elf",
       "path": "storage/patchdl.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
       "description": "Finds and downloads official game updates from your browser.",
-      "version": "v0.3.16",
+      "version": "v0.3.17",
       "category": "Game Storage",
       "author": "knutwurst",
-      "size": 10481128,
-      "checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
-      "sha256": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
+      "size": 10482440,
+      "checksum": "d231fe2efc0564de7ecc75c0da55c7354ae609b78f862ae1c4d875606b103106",
+      "sha256": "d231fe2efc0564de7ecc75c0da55c7354ae609b78f862ae1c4d875606b103106",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
       "github_latest": {
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
       },
-      "stars": 380
+      "stars": 421
     },
     {
       "name": "glm.elf",
