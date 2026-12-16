@@ -703,7 +703,7 @@
         "repo": "X-F1REBALL-X/HearBridge-PS5",
         "asset": "^HearBridge-(PS5-)?[0-9.]+\\.elf$"
       },
-      "stars": 276
+      "stars": 307
     },
     {
       "name": "HearBridge-Browser.elf",
@@ -1734,15 +1734,15 @@
       "icon": "https://avatars.githubusercontent.com/u/155997454?v=4&s=256",
       "filename": "PrefBar.elf",
       "path": "tools/PrefBar.elf",
-      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf",
+      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf",
       "description": "Standalone on-screen performance overlay: FPS, temps, clocks, fan, RAM.",
-      "version": "v0.3.1",
+      "version": "v0.4.0",
       "category": "Mods & Saves",
       "author": "X1NONs",
-      "size": 1099552,
-      "checksum": "b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134",
-      "sha256": "b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134",
-      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf",
+      "size": 1201200,
+      "checksum": "908113b94f2411b258e691b66094ab8e5678021f998f459a5f24498285a4efd4",
+      "sha256": "908113b94f2411b258e691b66094ab8e5678021f998f459a5f24498285a4efd4",
+      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf",
       "github_latest": {
         "repo": "X1NONs/PrefBar",
         "asset": "^Prefbar_V[0-9.]+\\.elf$"
@@ -1767,7 +1767,7 @@
         "repo": "xXBneutzerNameXx/PS5-Cleanup",
         "asset": "^ps5cleanup_v[0-9.]+\\.elf$"
       },
-      "stars": 178
+      "stars": 196
     },
     {
       "name": "usb_format.elf",
