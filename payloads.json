@@ -478,19 +478,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.39/ps5upload-13.1.39.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.41/ps5upload-13.1.41.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v13.1.39",
+      "version": "v13.1.41",
       "category": "Files",
       "author": "phantomptr",
-      "size": 15087952,
-      "checksum": "6579c7f0d39c33751804cc71378ae682ab18b04349ce471f19efd8e524a17b94",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.39/ps5upload-13.1.39.elf",
+      "size": 12531224,
+      "checksum": "e668e3c27509ed3d42d0434c9d88089ece54c20a22ebc6e70079f79ae0d68c4c",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.41/ps5upload-13.1.41.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "6579c7f0d39c33751804cc71378ae682ab18b04349ce471f19efd8e524a17b94",
+      "sha256": "e668e3c27509ed3d42d0434c9d88089ece54c20a22ebc6e70079f79ae0d68c4c",
       "stars": 1649
     },
     {
@@ -1774,15 +1774,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-usb-formatierer/main/usb_format/app/sce_sys/icon0.png",
       "filename": "usb_format.elf",
       "path": "files/usb_format.elf",
-      "url": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.81/usb_format.elf",
+      "url": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.83/usb_format.elf",
       "description": "Format and test USB drives on the PS5, with exFAT for ShadowMountPlus.",
-      "version": "v2.6.81",
+      "version": "v2.6.83",
       "category": "Files",
       "author": "strongt1me",
-      "size": 4562368,
-      "checksum": "4a0b01c5aff0f04602c4cbf8777e4e9be809f79127a6cfdf61eee41d8e751fe9",
-      "sha256": "4a0b01c5aff0f04602c4cbf8777e4e9be809f79127a6cfdf61eee41d8e751fe9",
-      "source_direct": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.81/usb_format.elf",
+      "size": 4597648,
+      "checksum": "01487649c45253546bb2b048a882666e8d2a11df6f06dd736360b21fa2bacbc4",
+      "sha256": "01487649c45253546bb2b048a882666e8d2a11df6f06dd736360b21fa2bacbc4",
+      "source_direct": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.83/usb_format.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-usb-formatierer",
         "asset": "^usb_format\\.elf$"
@@ -1807,7 +1807,7 @@
         "repo": "consolecenterstudio/ps5-backup-center",
         "asset": "^ps5-backup-center-[0-9.]+-engine\\.elf$"
       },
-      "stars": 8
+      "stars": 14
     },
     {
       "name": "DualSense_Turbo.elf",
