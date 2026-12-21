@@ -478,19 +478,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.48/ps5upload-13.1.48.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.52/ps5upload-13.1.52.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v13.1.48",
+      "version": "v13.1.52",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12531704,
-      "checksum": "9f245e8e4cbccb9ee4fa89b6567a95e4fd739779dba3d1e4da7db0795b50af9c",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.48/ps5upload-13.1.48.elf",
+      "size": 12531776,
+      "checksum": "b74b1db8ea0a1e552be121f445d06a8a377c1fd7f2afd6572154e17b28893d0f",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.52/ps5upload-13.1.52.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "9f245e8e4cbccb9ee4fa89b6567a95e4fd739779dba3d1e4da7db0795b50af9c",
+      "sha256": "b74b1db8ea0a1e552be121f445d06a8a377c1fd7f2afd6572154e17b28893d0f",
       "stars": 1822
     },
     {
@@ -1003,7 +1003,7 @@
         "repo": "Pharaoh2k/ps5debug-NG",
         "asset": "^ps5debug-NG(_v[0-9.]+(-revision[0-9]+)?)?\\.elf$"
       },
-      "stars": 235,
+      "stars": 266,
       "sha256": "f1e78d611ac432a495815a7ef7cd88f5dd9bcb60e229974acbf1d6eb4531fb4c"
     },
     {
@@ -1452,15 +1452,15 @@
       "icon": "https://raw.githubusercontent.com/knutwurst/ps5-patchdl/cb7a86551b5daed2916518ccb2b5af957501f155/assets/icon0.png",
       "filename": "patchdl.elf",
       "path": "storage/patchdl.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf",
       "description": "Finds and downloads official game updates from your browser.",
-      "version": "v0.3.17",
+      "version": "v0.3.18",
       "category": "Game Storage",
       "author": "knutwurst",
-      "size": 10482440,
-      "checksum": "d231fe2efc0564de7ecc75c0da55c7354ae609b78f862ae1c4d875606b103106",
-      "sha256": "d231fe2efc0564de7ecc75c0da55c7354ae609b78f862ae1c4d875606b103106",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
+      "size": 10483128,
+      "checksum": "e991d715f24ea23949d9684c8de7f08157b9addfe65fdf2725341f41f69eb560",
+      "sha256": "e991d715f24ea23949d9684c8de7f08157b9addfe65fdf2725341f41f69eb560",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf",
       "github_latest": {
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
@@ -1694,20 +1694,20 @@
       "icon": "https://raw.githubusercontent.com/cedsaill3/Launcher5/main/launcher/assets/fakeapp/icon0.png",
       "filename": "launcher5.elf",
       "path": "apps/launcher5.elf",
-      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.22/launcher5.elf",
+      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.25/launcher5.elf",
       "description": "Game loader with Cover Flow, grid, carousel, themes and payload management.",
-      "version": "v2.5.22",
+      "version": "v2.5.25",
       "category": "Loader",
       "author": "cedsaill",
-      "size": 61751592,
-      "checksum": "6d7253ce043d293c4466a227d5dac52eea0fbded6f44426675a414715bd78672",
-      "sha256": "6d7253ce043d293c4466a227d5dac52eea0fbded6f44426675a414715bd78672",
-      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.22/launcher5.elf",
+      "size": 59655744,
+      "checksum": "39d77426aff8a2fc2c1761ba6a94558baad683241fb16714472fe7bf9c826253",
+      "sha256": "39d77426aff8a2fc2c1761ba6a94558baad683241fb16714472fe7bf9c826253",
+      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.25/launcher5.elf",
       "github_latest": {
         "repo": "cedsaill3/Launcher5",
         "asset": "^launcher5\\.elf$"
       },
-      "stars": 30
+      "stars": 36
     },
     {
       "name": "TabShifter.elf",
