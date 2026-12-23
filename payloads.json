@@ -347,7 +347,7 @@
         "asset": "^shadowmountplus\\.elf$"
       },
       "sha256": "8755172ec9bef1bff5453ea75606e0caf7c41b5963f94f5a1087e7e8c6d9b1bd",
-      "stars": 1657
+      "stars": 1823
     },
     {
       "name": "SMPlusGui.elf",
@@ -478,19 +478,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.53/ps5upload-13.1.53.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.56/ps5upload-13.1.56.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v13.1.53",
+      "version": "v13.1.56",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12531840,
-      "checksum": "3a8f2df82aaac969b897247846355c56414fd952f1295b057d70edff28409972",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.53/ps5upload-13.1.53.elf",
+      "size": 12617944,
+      "checksum": "5ae0d798f855227233213d6eade4592f2c466d2173e7b0fcc07e877fd88255e7",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.56/ps5upload-13.1.56.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "3a8f2df82aaac969b897247846355c56414fd952f1295b057d70edff28409972",
+      "sha256": "5ae0d798f855227233213d6eade4592f2c466d2173e7b0fcc07e877fd88255e7",
       "stars": 1822
     },
     {
@@ -511,7 +511,7 @@
         "asset": "^bfpilot\\.elf$"
       },
       "sha256": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
-      "stars": 68
+      "stars": 79
     },
     {
       "name": "ftpsrv-ps5-install.elf",
@@ -557,19 +557,19 @@
       "icon": "https://raw.githubusercontent.com/owendswang/ps5-web-file-manager/3659cbbc40022e32229f9919f045018a988f2ef5/assets/icon0.png",
       "filename": "web-file-mgr.elf",
       "path": "files/web-file-mgr.elf",
-      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.17/web-file-mgr-v1.17.elf",
+      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.18/web-file-mgr-v1.18.elf",
       "description": "File manager with its own web page.",
-      "version": "v1.17",
+      "version": "v1.18",
       "category": "Files",
       "author": "owendswang",
-      "size": 1035760,
-      "checksum": "0f15a7c4599b95f9e587ed72453b05dec117187dd6f2724c913d58050f2b0b06",
-      "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.17/web-file-mgr-v1.17.elf",
+      "size": 1084968,
+      "checksum": "256cea35bffa7e3135561af3dab61e6aa258e91ecd6b6b41348e9a5f382cd9f8",
+      "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.18/web-file-mgr-v1.18.elf",
       "github_latest": {
         "repo": "owendswang/ps5-web-file-manager",
         "asset": "^web-file-mgr(-v[0-9.]+)?\\.elf$"
       },
-      "sha256": "0f15a7c4599b95f9e587ed72453b05dec117187dd6f2724c913d58050f2b0b06",
+      "sha256": "256cea35bffa7e3135561af3dab61e6aa258e91ecd6b6b41348e9a5f382cd9f8",
       "stars": 454
     },
     {
@@ -577,18 +577,18 @@
       "icon": "https://raw.githubusercontent.com/owendswang/ps5-web-file-manager/3659cbbc40022e32229f9919f045018a988f2ef5/assets/icon0.png",
       "filename": "wfm-7zip-helper.elf",
       "path": "files/wfm-7zip-helper.elf",
-      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.15b/wfm-7zip-helper.elf",
+      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.18/wfm-7zip-helper.elf",
       "description": "Packs and unpacks archives for the web file manager.",
-      "version": "v1.15b",
+      "version": "v1.18",
       "category": "Files",
       "author": "owendswang",
       "size": 1181448,
-      "checksum": "61d75c566a6dfa9e61f1bcbc3992a5ea19d00e52f2477772d46612e85b44573d",
+      "checksum": "d9ed8bfba5d674cb23ccbf51ac5c68248bc4e8439093ab68c33544b31115d03e",
       "github_latest": {
         "repo": "owendswang/ps5-web-file-manager",
         "asset": "^wfm-7zip-helper\\.elf$"
       },
-      "sha256": "61d75c566a6dfa9e61f1bcbc3992a5ea19d00e52f2477772d46612e85b44573d",
+      "sha256": "d9ed8bfba5d674cb23ccbf51ac5c68248bc4e8439093ab68c33544b31115d03e",
       "stars": 454
     },
     {
@@ -602,13 +602,14 @@
       "category": "Network",
       "author": "Drakmor",
       "size": 132352,
-      "checksum": "fcfb7d47c3b295560ea1603dc015f7c4950353ef0faca16428bd425680ef1fc5",
+      "checksum": "fea649cea7546eab716b571226fb3f7038f60087cf1fca24c33aa843c4761ab1",
       "source_direct": "https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf",
       "github_latest": {
         "repo": "drakmor/nanoDNS",
         "asset": "^nanodns\\.elf$"
       },
-      "stars": 733
+      "stars": 733,
+      "sha256": "fea649cea7546eab716b571226fb3f7038f60087cf1fca24c33aa843c4761ab1"
     },
     {
       "name": "websrv-ps5.elf",
@@ -1257,20 +1258,20 @@
       "icon": "https://avatars.githubusercontent.com/u/3332298?v=4&s=256",
       "filename": "garlic-worker-ps5.elf",
       "path": "tools/garlic-worker-ps5.elf",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.10/garlic-worker-ps5.elf",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf",
       "description": "Helper payload for garlic-savemgr.",
-      "version": "v1.7.10",
+      "version": "v1.7.11",
       "category": "Mods & Saves",
       "author": "earthonion",
       "size": 264128,
-      "checksum": "53fcd1aa5ae7bb259ef6966fed5a33a9ededed0545471451c772d61ecb387b19",
-      "sha256": "53fcd1aa5ae7bb259ef6966fed5a33a9ededed0545471451c772d61ecb387b19",
-      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.10/garlic-worker-ps5.elf",
+      "checksum": "b9bb5c393af4af7575a6291e9bf34745f04e83fc2c0c8fc9717beff8005d868f",
+      "sha256": "b9bb5c393af4af7575a6291e9bf34745f04e83fc2c0c8fc9717beff8005d868f",
+      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf",
       "github_latest": {
         "repo": "earthonion/garlic-worker",
         "asset": "^garlic-worker-ps5\\.elf$"
       },
-      "stars": 31
+      "stars": 37
     },
     {
       "name": "ps5-syslang-en-US.elf",
@@ -1412,15 +1413,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.15.2/PS5_Cooling_System_Center_v2.15.2.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.16.0/PS5_Cooling_System_Center_v2.16.0.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.15.2",
+      "version": "v2.16.0",
       "category": "System",
       "author": "strongt1me",
-      "size": 26903584,
-      "checksum": "5d39358b46468dd1b7a84134bcc6b00f28dddb7feae0f111ac9384bf2d8565fe",
-      "sha256": "5d39358b46468dd1b7a84134bcc6b00f28dddb7feae0f111ac9384bf2d8565fe",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.15.2/PS5_Cooling_System_Center_v2.15.2.elf",
+      "size": 27477384,
+      "checksum": "cca44c702dcf94423e9c4f6e4c3b6362f609ab67e6210189c31568713dcdb139",
+      "sha256": "cca44c702dcf94423e9c4f6e4c3b6362f609ab67e6210189c31568713dcdb139",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.16.0/PS5_Cooling_System_Center_v2.16.0.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
