@@ -59,19 +59,19 @@
       "icon": "icons/wk-store.png?v=2.1.1",
       "filename": "wk-store.elf",
       "path": "hen/wk-store.elf",
-      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.5/WK_Store_V1.2.5.elf",
+      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.6/WK_Store_V1.2.6.elf",
       "description": "WK Store store installer (X-F1REBALL-X)",
-      "version": "v1.2.5",
+      "version": "v1.2.6",
       "category": "Loader",
       "author": "X-F1REBALL-X",
       "size": 4978120,
-      "checksum": "03f22f5cdd24be0a4c915e46303d7fae6f732b7c57d130f09e8eaa7e94c561bd",
+      "checksum": "de74b744641abb0b9ced48f23e8cdac92a60ba60eac6dcfec960d71f4ce2e94c",
       "github_latest": {
         "repo": "X-F1REBALL-X/wk-store",
         "asset": "^WK_Store_V[0-9.]+\\.elf$"
       },
-      "sha256": "03f22f5cdd24be0a4c915e46303d7fae6f732b7c57d130f09e8eaa7e94c561bd",
-      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.5/WK_Store_V1.2.5.elf",
+      "sha256": "de74b744641abb0b9ced48f23e8cdac92a60ba60eac6dcfec960d71f4ce2e94c",
+      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.6/WK_Store_V1.2.6.elf",
       "stars": 47
     },
     {
