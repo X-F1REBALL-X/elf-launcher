@@ -64,33 +64,33 @@
       "version": "v1.2.7",
       "category": "Loader",
       "author": "X-F1REBALL-X",
-      "size": 5174728,
-      "checksum": "b4ac1db51a354ec1e3b192d4069f9abcc6dc2f7e7aeb9342e41c8de4ce904501",
+      "size": 5191112,
+      "checksum": "1b783d4eb795690d571d79de547cebcf87d8c30e7fb536c3522f8d775ed98116",
       "github_latest": {
         "repo": "X-F1REBALL-X/wk-store",
         "asset": "^WK_Store_V[0-9.]+\\.elf$"
       },
-      "sha256": "b4ac1db51a354ec1e3b192d4069f9abcc6dc2f7e7aeb9342e41c8de4ce904501",
+      "sha256": "1b783d4eb795690d571d79de547cebcf87d8c30e7fb536c3522f8d775ed98116",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_V1.2.7.elf",
       "stars": 47
     },
     {
-      "name": "wk-autoloader.elf",
+      "name": "wk-media.elf",
       "icon": "icons/wk-store.png?v=2.1.1",
-      "filename": "wk-autoloader.elf",
-      "path": "hen/wk-autoloader.elf",
+      "filename": "wk-media.elf",
+      "path": "hen/wk-media.elf",
       "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Autoloader_V1.2.7.elf",
       "description": "Installs the standalone WK Autoloader tile in the PS5 Media tab.",
       "version": "v1.2.7",
       "category": "Loader",
       "author": "X-F1REBALL-X",
       "size": 4015360,
-      "checksum": "8411f3802c066fecf52ee152b61f5e8ddf64172df8217f531541d94d3ef5530f",
+      "checksum": "06b5e447f0835f7724b7cd4b28cfb41529fc50c1b498276c49091b5f13b5d7ea",
       "github_latest": {
         "repo": "X-F1REBALL-X/wk-store",
         "asset": "^WK_Autoloader_V[0-9.]+\\.elf$"
       },
-      "sha256": "8411f3802c066fecf52ee152b61f5e8ddf64172df8217f531541d94d3ef5530f",
+      "sha256": "06b5e447f0835f7724b7cd4b28cfb41529fc50c1b498276c49091b5f13b5d7ea",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Autoloader_V1.2.7.elf",
       "stars": 47
     },
