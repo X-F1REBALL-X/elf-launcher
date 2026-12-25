@@ -24,7 +24,7 @@ import (
 
 const (
 	appName     = "Elf Launcher"
-	appVersion = "2.1.7"
+	appVersion = "2.1.8"
 	defaultIP   = ""
 	defaultPort = "1000"
 )

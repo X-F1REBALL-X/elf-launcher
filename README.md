@@ -57,6 +57,12 @@ Load file, with the address and QR code to send an ELF from your phone or PC:
 
 ![Load file](docs/guide/img/shot-load-file.png)
 
+## What's new in 2.1.8
+
+- Built with PS5 Payload SDK 14.42 support.
+- Fixed Media tab tile installation on PS5 14.42 (`sceAppInstUtilAppInstallAll` fallback).
+- Added WK Autoloader and WK Store Restore to the payload catalog.
+
 ## What's new in 2.1.7
 
 - New look: dark theme by default, a theme picker, one tile design on every page, and better layouts for TV, phone and tablet.

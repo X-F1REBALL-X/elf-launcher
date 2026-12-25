@@ -35,7 +35,7 @@ int sceSystemServiceLaunchWebBrowser(const char *uri, void *);
 #ifndef PORT
 #define PORT EL_HTTP_PORT
 #endif
-#define HOME_ICON_VERSION "1.0.25"
+#define HOME_ICON_VERSION "1.0.26"
 #define HOME_ICON_VER_PATH "/data/elf-launcher/home-icon.ver"
 
 #define INCASSET(name, file)                                                   \
@@ -215,6 +215,7 @@ static int tile_dirs_and_files(void) {
 #define NID_AppInstInit "540lotO7oHE"
 #define NID_AppInstTerm "kLLazhNh6d4"
 #define NID_InstallTitleDir "Wudg3Xe3heE"
+#define NID_InstallAll "+scQA5stvjs"
 #define NID_AppUnInstall "U0R69uEHte4"
 
 static void elevate_for_appinst(void) {
@@ -310,6 +311,7 @@ static int install_home_icon(void) {
   int (*Init)(void) = 0;
   int (*Term)(void) = 0;
   int (*InstallDir)(const char *, const char *, void *) = 0;
+  int (*InstallAll)(void *) = 0;
   int (*UnInstall)(const char *) = 0;
   struct stat st;
 
@@ -326,8 +328,9 @@ static int install_home_icon(void) {
   Init = (void *)kernel_dynlib_resolve(-1, ah, NID_AppInstInit);
   Term = (void *)kernel_dynlib_resolve(-1, ah, NID_AppInstTerm);
   InstallDir = (void *)kernel_dynlib_resolve(-1, ah, NID_InstallTitleDir);
+  InstallAll = (void *)kernel_dynlib_resolve(-1, ah, NID_InstallAll);
   UnInstall = (void *)kernel_dynlib_resolve(-1, ah, NID_AppUnInstall);
-  if (!Init || !InstallDir) {
+  if (!Init || (!InstallDir && !InstallAll)) {
     TILE_FAIL("AppInstUtil functions not found");
     return -3;
   }
@@ -336,7 +339,7 @@ static int install_home_icon(void) {
     TILE_FAIL("sceAppInstUtilInitialize returned 0x%08X", (unsigned)err);
     return err;
   }
-  if (UnInstall) {
+  if (UnInstall && stat("/user/app/" TITLE_ID "/sce_sys/param.json", &st) == 0) {
     UnInstall(TITLE_ID);
     sleep(2);
   }
@@ -345,9 +348,15 @@ static int install_home_icon(void) {
     err = -1;
     goto out;
   }
-  err = InstallDir(TITLE_ID, "/user/app/", 0);
+  if (InstallDir) {
+    err = InstallDir(TITLE_ID, "/user/app/", 0);
+    if (err && InstallAll)
+      err = InstallAll(0);
+  } else {
+    err = InstallAll(0);
+  }
   if (err)
-    TILE_FAIL("sceAppInstUtilAppInstallTitleDir returned 0x%08X", (unsigned)err);
+    TILE_FAIL("AppInstUtil install returned 0x%08X", (unsigned)err);
   else if (stat("/user/app/" TITLE_ID "/sce_sys/param.json", &st)) {
     err = -4;
     TILE_FAIL("installed, but /user/app/" TITLE_ID "/sce_sys/param.json is missing");

@@ -18,8 +18,8 @@ android {
         applicationId = "com.xf1rebalx.elflauncher"
         minSdk = 24
         targetSdk = 35
-        versionCode = 217
-        versionName = "2.1.7"
+        versionCode = 218
+        versionName = "2.1.8"
     }
 
     signingConfigs {
