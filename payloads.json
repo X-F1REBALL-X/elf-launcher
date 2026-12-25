@@ -12,9 +12,9 @@
       "version": "2.1.8",
       "category": "Loader",
       "author": "X-F1REBALL-X",
-      "size": 1647376,
-      "checksum": "2120da04f48751e5f4c0c09d62999354f675cd1d2093d89c5db8fc5372444fc1",
-      "sha256": "2120da04f48751e5f4c0c09d62999354f675cd1d2093d89c5db8fc5372444fc1"
+      "size": 1630992,
+      "checksum": "ff8baba9c4015418a365c8bef34c3ffd59a4102275a960b3744ee730ef418c61",
+      "sha256": "ff8baba9c4015418a365c8bef34c3ffd59a4102275a960b3744ee730ef418c61"
     },
     {
       "name": "elfldr-ps5.elf",
@@ -75,10 +75,10 @@
       "stars": 47
     },
     {
-      "name": "wk-media.elf",
+      "name": "wk-autoloader.elf",
       "icon": "icons/wk-store.png?v=2.1.1",
-      "filename": "wk-media.elf",
-      "path": "hen/wk-media.elf",
+      "filename": "wk-autoloader.elf",
+      "path": "hen/wk-autoloader.elf",
       "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Autoloader_V1.2.7.elf",
       "description": "Installs the standalone WK Autoloader tile in the PS5 Media tab.",
       "version": "v1.2.7",

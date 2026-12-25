@@ -3807,8 +3807,6 @@ function mapRemotePayload(item, srcName){
   var url=pickPayloadUrl(item);
   var sum=item.checksum||item.sha256||'';
   if(!fn || !url || !sum || String(sum).length!==64) return null;
-  /* Old WK Autoloader is retired. WK Store is the current installer. */
-  if(/webkit[-_ ]?autoloader|wk[-_ ]?autoloader/i.test(fn) || /webkit[-_ ]?autoloader|wk[-_ ]?autoloader/i.test(item.name||'')) return null;
   /* Keep author hint from source page / author field. Download URL prefers the author repo. */
   var by=item.author||srcName||'upstream';
   if(item.source){
@@ -3952,7 +3950,7 @@ function prodKey(s){
        .replace(/[\s_-]+ps5$/,'').replace(/^ps5[\s_-]+/,'');
   } while(b!==prev);
   b=b.replace(/[^a-z0-9]+/g,'');
-  if(b==='webkitautoloaderinstaller' || b==='wkautoloader' || b==='wkautoloaderstore' || b==='autoloaderstore') return 'wkstore';
+  if(b==='webkitautoloaderinstaller' || b==='wkautoloaderstore' || b==='autoloaderstore') return 'wkstore';
   return b;
 }
 function dedupePayloads(list){
