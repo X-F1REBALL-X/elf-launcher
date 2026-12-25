@@ -186,6 +186,27 @@
       "stars": 1072
     },
     {
+      "name": "ElKerninoStuff.elf",
+      "title": "ElKerninoStuff (PS5 14.00-14.42)",
+      "icon": "https://avatars.githubusercontent.com/u/9498332?v=4&s=256",
+      "filename": "ElKerninoStuff.elf",
+      "path": "hen/ElKerninoStuff.elf",
+      "url": "https://github.com/Fenix46/kstuff-ng-14.23/releases/download/v0.1.3/kstuff.elf",
+      "description": "kstuff-ng for PS5 14.00-14.42 with PS4/PS5 fPKG support (Fenix46)",
+      "version": "v0.1.3",
+      "category": "HEN",
+      "author": "Fenix46",
+      "size": 2031528,
+      "checksum": "c84ffeb09eb91c861d4a9ea523dd4c4c8237e04781242c1ec89237f33dd8b6b5",
+      "sha256": "c84ffeb09eb91c861d4a9ea523dd4c4c8237e04781242c1ec89237f33dd8b6b5",
+      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.23/releases/download/v0.1.3/kstuff.elf",
+      "github_latest": {
+        "repo": "Fenix46/kstuff-ng-14.23",
+        "asset": "^kstuff\\.elf$"
+      },
+      "stars": 183
+    },
+    {
       "name": "kstuff1.13-fpkg-dr-test8-rest-fast.elf",
       "icon": "https://raw.githubusercontent.com/X-F1REBALL-X/elf-launcher/5c3fa0ea5b856595bfc849c7b11822edf96708af/icons/categories/hen.png",
       "filename": "kstuff1.13-fpkg-dr-test8-rest-fast.elf",
