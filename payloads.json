@@ -65,12 +65,12 @@
       "category": "Loader",
       "author": "X-F1REBALL-X",
       "size": 5191112,
-      "checksum": "1b783d4eb795690d571d79de547cebcf87d8c30e7fb536c3522f8d775ed98116",
+      "checksum": "c92b61ec4a4ce8fcab7d282fb0dba3dbcfe870bca6ede0f4dba94a136368267f",
       "github_latest": {
         "repo": "X-F1REBALL-X/wk-store",
         "asset": "^WK_Store_V[0-9.]+\\.elf$"
       },
-      "sha256": "1b783d4eb795690d571d79de547cebcf87d8c30e7fb536c3522f8d775ed98116",
+      "sha256": "c92b61ec4a4ce8fcab7d282fb0dba3dbcfe870bca6ede0f4dba94a136368267f",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_V1.2.7.elf",
       "stars": 47
     },
@@ -85,12 +85,12 @@
       "category": "Loader",
       "author": "X-F1REBALL-X",
       "size": 4015360,
-      "checksum": "06b5e447f0835f7724b7cd4b28cfb41529fc50c1b498276c49091b5f13b5d7ea",
+      "checksum": "596b16ac765ae61410aeb26d9e129ad0f857b91b24f77f6053aacec86e65ff9a",
       "github_latest": {
         "repo": "X-F1REBALL-X/wk-store",
         "asset": "^WK_Autoloader_V[0-9.]+\\.elf$"
       },
-      "sha256": "06b5e447f0835f7724b7cd4b28cfb41529fc50c1b498276c49091b5f13b5d7ea",
+      "sha256": "596b16ac765ae61410aeb26d9e129ad0f857b91b24f77f6053aacec86e65ff9a",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Autoloader_V1.2.7.elf",
       "stars": 47
     },
@@ -244,7 +244,7 @@
         "repo": "Fenix46/kstuff-ng-14.23",
         "asset": "^kstuff\\.elf$"
       },
-      "stars": 222
+      "stars": 247
     },
     {
       "name": "kstuff1.13-fpkg-dr-test8-rest-fast.elf",
