@@ -60,7 +60,7 @@
       "filename": "wk-store.elf",
       "path": "hen/wk-store.elf",
       "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_V1.2.7.elf",
-      "description": "WK Store store installer (X-F1REBALL-X)",
+      "description": "Installs WK Store on the PS5 Store tile.",
       "version": "v1.2.7",
       "category": "Loader",
       "author": "X-F1REBALL-X",
@@ -72,6 +72,46 @@
       },
       "sha256": "b4ac1db51a354ec1e3b192d4069f9abcc6dc2f7e7aeb9342e41c8de4ce904501",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_V1.2.7.elf",
+      "stars": 47
+    },
+    {
+      "name": "wk-autoloader.elf",
+      "icon": "icons/wk-store.png?v=2.1.1",
+      "filename": "wk-autoloader.elf",
+      "path": "hen/wk-autoloader.elf",
+      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Autoloader_V1.2.7.elf",
+      "description": "Installs the standalone WK Autoloader tile in the PS5 Media tab.",
+      "version": "v1.2.7",
+      "category": "Loader",
+      "author": "X-F1REBALL-X",
+      "size": 4015360,
+      "checksum": "8411f3802c066fecf52ee152b61f5e8ddf64172df8217f531541d94d3ef5530f",
+      "github_latest": {
+        "repo": "X-F1REBALL-X/wk-store",
+        "asset": "^WK_Autoloader_V[0-9.]+\\.elf$"
+      },
+      "sha256": "8411f3802c066fecf52ee152b61f5e8ddf64172df8217f531541d94d3ef5530f",
+      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Autoloader_V1.2.7.elf",
+      "stars": 47
+    },
+    {
+      "name": "wk-store-restore.elf",
+      "icon": "icons/wk-store.png?v=2.1.1",
+      "filename": "wk-store-restore.elf",
+      "path": "hen/wk-store-restore.elf",
+      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_Restore_V1.2.7.elf",
+      "description": "Restores the original PS5 Store tile.",
+      "version": "v1.2.7",
+      "category": "Loader",
+      "author": "X-F1REBALL-X",
+      "size": 898496,
+      "checksum": "0acead7b00b1b66df2c0de684c84a8d74ac096fd4033b388067eb0042c9bc172",
+      "github_latest": {
+        "repo": "X-F1REBALL-X/wk-store",
+        "asset": "^WK_Store_Restore_V[0-9.]+\\.elf$"
+      },
+      "sha256": "0acead7b00b1b66df2c0de684c84a8d74ac096fd4033b388067eb0042c9bc172",
+      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_Restore_V1.2.7.elf",
       "stars": 47
     },
     {
