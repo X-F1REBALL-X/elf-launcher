@@ -59,40 +59,40 @@
       "icon": "icons/wk-store.png?v=2.1.1",
       "filename": "wk-store.elf",
       "path": "hen/wk-store.elf",
-      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_V1.2.7.elf",
+      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.8/WK_Store_V1.2.8.elf",
       "description": "Installs WK Store on the PS5 Store tile.",
-      "version": "v1.2.7",
+      "version": "v1.2.8",
       "category": "Loader",
       "author": "X-F1REBALL-X",
-      "size": 5191112,
-      "checksum": "c92b61ec4a4ce8fcab7d282fb0dba3dbcfe870bca6ede0f4dba94a136368267f",
+      "size": 5436872,
+      "checksum": "23bf9d4840b1fd84ad5af77ed988e6107dfcfb07d391737476885f20d7cf87b0",
       "github_latest": {
         "repo": "X-F1REBALL-X/wk-store",
         "asset": "^WK_Store_V[0-9.]+\\.elf$"
       },
-      "sha256": "c92b61ec4a4ce8fcab7d282fb0dba3dbcfe870bca6ede0f4dba94a136368267f",
-      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_V1.2.7.elf",
-      "stars": 47
+      "sha256": "23bf9d4840b1fd84ad5af77ed988e6107dfcfb07d391737476885f20d7cf87b0",
+      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.8/WK_Store_V1.2.8.elf",
+      "stars": 53
     },
     {
       "name": "wk-autoloader.elf",
       "icon": "icons/wk-store.png?v=2.1.1",
       "filename": "wk-autoloader.elf",
       "path": "hen/wk-autoloader.elf",
-      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Autoloader_V1.2.7.elf",
+      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.8/WK_Autoloader_V1.2.8.elf",
       "description": "Installs the standalone WK Autoloader tile in the PS5 Media tab.",
-      "version": "v1.2.7",
+      "version": "v1.2.8",
       "category": "Loader",
       "author": "X-F1REBALL-X",
-      "size": 4228352,
-      "checksum": "b747a05b7a94ba531e7cad6637f7f117c8fa48403a7125b1aa0422be7a91eb77",
+      "size": 4261120,
+      "checksum": "609bfaeeab4185ddd430e18400df4f2291f257b3ca7a49ec1587d63eda82b5a7",
       "github_latest": {
         "repo": "X-F1REBALL-X/wk-store",
         "asset": "^WK_Autoloader_V[0-9.]+\\.elf$"
       },
-      "sha256": "b747a05b7a94ba531e7cad6637f7f117c8fa48403a7125b1aa0422be7a91eb77",
-      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Autoloader_V1.2.7.elf",
-      "stars": 47
+      "sha256": "609bfaeeab4185ddd430e18400df4f2291f257b3ca7a49ec1587d63eda82b5a7",
+      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.8/WK_Autoloader_V1.2.8.elf",
+      "stars": 53
     },
     {
       "name": "wk-store-restore.elf",
@@ -112,7 +112,7 @@
       },
       "sha256": "0acead7b00b1b66df2c0de684c84a8d74ac096fd4033b388067eb0042c9bc172",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_Restore_V1.2.7.elf",
-      "stars": 47
+      "stars": 53
     },
     {
       "name": "launchpad-install.elf",
@@ -244,7 +244,7 @@
         "repo": "Fenix46/kstuff-ng-14.23",
         "asset": "^kstuff\\.elf$"
       },
-      "stars": 247
+      "stars": 316
     },
     {
       "name": "kstuff1.13-fpkg-dr-test8-rest-fast.elf",
@@ -539,19 +539,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.3/ps5upload-14.0.3.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.4/ps5upload-14.0.4.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.3",
+      "version": "v14.0.4",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12691768,
-      "checksum": "1f6d1dfd397e630b9cd92cd0bccad23bac290b509482651b93f513bf435871ee",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.3/ps5upload-14.0.3.elf",
+      "size": 12692008,
+      "checksum": "33ee581e70d5c66420b87cdd4cd9a20df0e2a7106e25e5201e390e0bd0047c27",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.4/ps5upload-14.0.4.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "1f6d1dfd397e630b9cd92cd0bccad23bac290b509482651b93f513bf435871ee",
+      "sha256": "33ee581e70d5c66420b87cdd4cd9a20df0e2a7106e25e5201e390e0bd0047c27",
       "stars": 1822
     },
     {
@@ -669,7 +669,7 @@
         "repo": "drakmor/nanoDNS",
         "asset": "^nanodns\\.elf$"
       },
-      "stars": 733,
+      "stars": 809,
       "sha256": "9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464"
     },
     {
@@ -1053,20 +1053,20 @@
       "icon": "https://avatars.githubusercontent.com/u/5753365?v=4&s=256",
       "filename": "ps5debug-NG.elf",
       "path": "tools/ps5debug-NG.elf",
-      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.3/ps5debug-NG_v1.3.3.elf",
+      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.4/ps5debug-NG_v1.3.4.elf",
       "description": "Debugger that runs inside SceShellCore.",
-      "version": "1.3.3",
+      "version": "1.3.4",
       "category": "Dev Tools",
       "author": "Pharaoh2k",
-      "size": 4059688,
-      "checksum": "f1e78d611ac432a495815a7ef7cd88f5dd9bcb60e229974acbf1d6eb4531fb4c",
-      "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.3/ps5debug-NG_v1.3.3.elf",
+      "size": 4076072,
+      "checksum": "befc55b6209ebb3b51b820fe251a6ac6f7fb60f93ec20b3bda9c63a2b37cdc9d",
+      "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.4/ps5debug-NG_v1.3.4.elf",
       "github_latest": {
         "repo": "Pharaoh2k/ps5debug-NG",
         "asset": "^ps5debug-NG(_v[0-9.]+(-revision[0-9]+)?)?\\.elf$"
       },
-      "stars": 266,
-      "sha256": "f1e78d611ac432a495815a7ef7cd88f5dd9bcb60e229974acbf1d6eb4531fb4c"
+      "stars": 305,
+      "sha256": "befc55b6209ebb3b51b820fe251a6ac6f7fb60f93ec20b3bda9c63a2b37cdc9d"
     },
     {
       "name": "shsrv-ps5.elf",
@@ -1277,7 +1277,7 @@
         "repo": "s0liton/RommPS",
         "asset": "^romm-sync\\.elf$"
       },
-      "stars": 140
+      "stars": 154
     },
     {
       "name": "OmniPad-PS5.elf",
@@ -1474,20 +1474,20 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.3/PS5_Cooling_System_Center_v2.17.3.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.4/PS5_Cooling_System_Center_v2.17.4.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.17.3",
+      "version": "v2.17.4",
       "category": "System",
       "author": "strongt1me",
       "size": 27510152,
-      "checksum": "3b7b6d171885296fab5e08abd5ecfe6294f521956683fdd27fca09aeaea3e64b",
-      "sha256": "3b7b6d171885296fab5e08abd5ecfe6294f521956683fdd27fca09aeaea3e64b",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.3/PS5_Cooling_System_Center_v2.17.3.elf",
+      "checksum": "4904b7285d538f49f458cb71327423f0141be769f4bc3e2b7ea09cf2a55ebaf3",
+      "sha256": "4904b7285d538f49f458cb71327423f0141be769f4bc3e2b7ea09cf2a55ebaf3",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.4/PS5_Cooling_System_Center_v2.17.4.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
       },
-      "stars": 24
+      "stars": 29
     },
     {
       "name": "pad2c.elf",
@@ -1836,15 +1836,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-usb-formatierer/main/usb_format/app/sce_sys/icon0.png",
       "filename": "usb_format.elf",
       "path": "files/usb_format.elf",
-      "url": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.86/usb_format.elf",
+      "url": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.87/usb_format.elf",
       "description": "Format and test USB drives on the PS5, with exFAT for ShadowMountPlus.",
-      "version": "v2.6.86",
+      "version": "v2.6.87",
       "category": "Files",
       "author": "strongt1me",
       "size": 4598080,
-      "checksum": "627d40cbf0eff773978e191b3dcaedd1f61da1fde9a96047487131f12237fc7a",
-      "sha256": "627d40cbf0eff773978e191b3dcaedd1f61da1fde9a96047487131f12237fc7a",
-      "source_direct": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.86/usb_format.elf",
+      "checksum": "c2e8e4a83eb39c642d662bbc571819600e1f0433e816b4be8def603738e5d9c5",
+      "sha256": "c2e8e4a83eb39c642d662bbc571819600e1f0433e816b4be8def603738e5d9c5",
+      "source_direct": "https://github.com/strongt1me/ps5-usb-formatierer/releases/download/v2.6.87/usb_format.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-usb-formatierer",
         "asset": "^usb_format\\.elf$"
