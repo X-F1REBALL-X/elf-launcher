@@ -84,13 +84,13 @@
       "version": "v1.2.7",
       "category": "Loader",
       "author": "X-F1REBALL-X",
-      "size": 4015360,
-      "checksum": "596b16ac765ae61410aeb26d9e129ad0f857b91b24f77f6053aacec86e65ff9a",
+      "size": 4228352,
+      "checksum": "b747a05b7a94ba531e7cad6637f7f117c8fa48403a7125b1aa0422be7a91eb77",
       "github_latest": {
         "repo": "X-F1REBALL-X/wk-store",
         "asset": "^WK_Autoloader_V[0-9.]+\\.elf$"
       },
-      "sha256": "596b16ac765ae61410aeb26d9e129ad0f857b91b24f77f6053aacec86e65ff9a",
+      "sha256": "b747a05b7a94ba531e7cad6637f7f117c8fa48403a7125b1aa0422be7a91eb77",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Autoloader_V1.2.7.elf",
       "stars": 47
     },
