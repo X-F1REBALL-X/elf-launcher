@@ -34,7 +34,7 @@
         "repo": "ps5-payload-dev/elfldr",
         "asset": "^elfldr-ps5\\.elf$"
       },
-      "stars": 207
+      "stars": 228
     },
     {
       "name": "Goldengames-PS5-Jailbreak.elf",
@@ -204,7 +204,7 @@
         "repo": "Fenix46/kstuff-ng-14.23",
         "asset": "^kstuff\\.elf$"
       },
-      "stars": 183
+      "stars": 222
     },
     {
       "name": "kstuff1.13-fpkg-dr-test8-rest-fast.elf",
@@ -499,19 +499,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.1/ps5upload-14.0.1.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.2/ps5upload-14.0.2.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.1",
+      "version": "v14.0.2",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12656384,
-      "checksum": "25f2c252198eebcd713c2d23c0a9b4ae771e9567c79091ff0fa9872d0fdb5a28",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.1/ps5upload-14.0.1.elf",
+      "size": 12656672,
+      "checksum": "4af4aea29b8d954b2c0244ba437ecb967dddf89c42184b4bae6b94ebe74a6ef2",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.2/ps5upload-14.0.2.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "25f2c252198eebcd713c2d23c0a9b4ae771e9567c79091ff0fa9872d0fdb5a28",
+      "sha256": "4af4aea29b8d954b2c0244ba437ecb967dddf89c42184b4bae6b94ebe74a6ef2",
       "stars": 1822
     },
     {
@@ -617,20 +617,20 @@
       "icon": "https://avatars.githubusercontent.com/u/1344732?v=4&s=256",
       "filename": "nanodns.elf",
       "path": "files/nanodns.elf",
-      "url": "https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf",
+      "url": "https://github.com/drakmor/nanoDNS/releases/download/0.4a/nanodns.elf",
       "description": "DNS proxy. Can block Sony update servers.",
-      "version": "0.4",
+      "version": "0.4a",
       "category": "Network",
       "author": "Drakmor",
-      "size": 132352,
-      "checksum": "fea649cea7546eab716b571226fb3f7038f60087cf1fca24c33aa843c4761ab1",
-      "source_direct": "https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf",
+      "size": 132360,
+      "checksum": "9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464",
+      "source_direct": "https://github.com/drakmor/nanoDNS/releases/download/0.4a/nanodns.elf",
       "github_latest": {
         "repo": "drakmor/nanoDNS",
         "asset": "^nanodns\\.elf$"
       },
       "stars": 733,
-      "sha256": "fea649cea7546eab716b571226fb3f7038f60087cf1fca24c33aa843c4761ab1"
+      "sha256": "9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464"
     },
     {
       "name": "websrv-ps5.elf",
@@ -712,15 +712,15 @@
       "icon": "https://raw.githubusercontent.com/X-F1REBALL-X/HearBridge-PS5/6fff4b33cd92e82d65bfcabf6cde456fb0cc6138/assets/icon0.png",
       "filename": "HearBridge-PS5.elf",
       "path": "apps/HearBridge-PS5.elf",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.3/HearBridge-1.5.3.elf",
       "description": "Bluetooth headphones for a jailbroken PS5: game and system audio, no dongle. Page on port 8090.",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "category": "Media",
       "author": "X-F1REBALL-X",
-      "size": 1408408,
-      "checksum": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340",
-      "sha256": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340",
-      "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf",
+      "size": 1408216,
+      "checksum": "a78bb8f5b4d761309f01bafff4c3a65382fa79f99984306bcd143f2a492cff0d",
+      "sha256": "a78bb8f5b4d761309f01bafff4c3a65382fa79f99984306bcd143f2a492cff0d",
+      "source_direct": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.3/HearBridge-1.5.3.elf",
       "github_latest": {
         "repo": "X-F1REBALL-X/HearBridge-PS5",
         "asset": "^HearBridge-(PS5-)?[0-9.]+\\.elf$"
@@ -1108,15 +1108,15 @@
       "icon": "https://raw.githubusercontent.com/seregonwar/zftpd/8c3302284b73ee13b8d95671588c237c4ac7e334/web/img/zftpd-mark.png",
       "filename": "zftpd-ps5.elf",
       "path": "files/zftpd-ps5.elf",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.7.1/zftpd-ps5-v1.7.1.elf",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/1.7.2/zftpd-ps5-v1.7.2.elf",
       "description": "Fast FTP and HTTP file server.",
-      "version": "v1.7.1",
+      "version": "1.7.2",
       "category": "Files",
       "author": "seregonwar",
-      "size": 485552,
-      "checksum": "5a7cf2ff5d73418ea0109468fa7d77fc99356eaa338d58c35198affe60b96ea1",
-      "sha256": "5a7cf2ff5d73418ea0109468fa7d77fc99356eaa338d58c35198affe60b96ea1",
-      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.7.1/zftpd-ps5-v1.7.1.elf",
+      "size": 486000,
+      "checksum": "5a7d51e6a0d4b825321db577787762c4f8835e84d4ee5c2931566356f77de39b",
+      "sha256": "5a7d51e6a0d4b825321db577787762c4f8835e84d4ee5c2931566356f77de39b",
+      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/1.7.2/zftpd-ps5-v1.7.2.elf",
       "github_latest": {
         "repo": "seregonwar/zftpd",
         "asset": "^zftpd-ps5(-v[0-9.]+)?\\.elf$"
@@ -1279,15 +1279,15 @@
       "icon": "https://avatars.githubusercontent.com/u/3332298?v=4&s=256",
       "filename": "garlic-worker-ps5.elf",
       "path": "tools/garlic-worker-ps5.elf",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf",
       "description": "Helper payload for garlic-savemgr.",
-      "version": "v1.7.11",
+      "version": "v1.7.13",
       "category": "Mods & Saves",
       "author": "earthonion",
-      "size": 264128,
-      "checksum": "b9bb5c393af4af7575a6291e9bf34745f04e83fc2c0c8fc9717beff8005d868f",
-      "sha256": "b9bb5c393af4af7575a6291e9bf34745f04e83fc2c0c8fc9717beff8005d868f",
-      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.11/garlic-worker-ps5.elf",
+      "size": 263936,
+      "checksum": "c3f4c3f4a29ddfa9dbb93cd6e925becfa2ee9d69ab606f790e673e7424c928a1",
+      "sha256": "c3f4c3f4a29ddfa9dbb93cd6e925becfa2ee9d69ab606f790e673e7424c928a1",
+      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf",
       "github_latest": {
         "repo": "earthonion/garlic-worker",
         "asset": "^garlic-worker-ps5\\.elf$"
@@ -1756,15 +1756,15 @@
       "icon": "https://avatars.githubusercontent.com/u/155997454?v=4&s=256",
       "filename": "PrefBar.elf",
       "path": "tools/PrefBar.elf",
-      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf",
+      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.1/Prefbar_V0.4.1.elf",
       "description": "Standalone on-screen performance overlay: FPS, temps, clocks, fan, RAM.",
-      "version": "v0.4.0",
+      "version": "v0.4.1",
       "category": "Mods & Saves",
       "author": "X1NONs",
       "size": 1201200,
-      "checksum": "908113b94f2411b258e691b66094ab8e5678021f998f459a5f24498285a4efd4",
-      "sha256": "908113b94f2411b258e691b66094ab8e5678021f998f459a5f24498285a4efd4",
-      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf",
+      "checksum": "a6e53f7d6143bb22941ef72d3e808058bf42e5e9f10b48f4f6d78526f9fa4fcf",
+      "sha256": "a6e53f7d6143bb22941ef72d3e808058bf42e5e9f10b48f4f6d78526f9fa4fcf",
+      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.1/Prefbar_V0.4.1.elf",
       "github_latest": {
         "repo": "X1NONs/PrefBar",
         "asset": "^Prefbar_V[0-9.]+\\.elf$"
