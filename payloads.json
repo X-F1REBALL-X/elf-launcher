@@ -59,19 +59,19 @@
       "icon": "icons/wk-store.png?v=2.1.1",
       "filename": "wk-store.elf",
       "path": "hen/wk-store.elf",
-      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.6/WK_Store_V1.2.6.elf",
+      "url": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_V1.2.7.elf",
       "description": "WK Store store installer (X-F1REBALL-X)",
-      "version": "v1.2.6",
+      "version": "v1.2.7",
       "category": "Loader",
       "author": "X-F1REBALL-X",
-      "size": 4978120,
-      "checksum": "de74b744641abb0b9ced48f23e8cdac92a60ba60eac6dcfec960d71f4ce2e94c",
+      "size": 5174728,
+      "checksum": "b4ac1db51a354ec1e3b192d4069f9abcc6dc2f7e7aeb9342e41c8de4ce904501",
       "github_latest": {
         "repo": "X-F1REBALL-X/wk-store",
         "asset": "^WK_Store_V[0-9.]+\\.elf$"
       },
-      "sha256": "de74b744641abb0b9ced48f23e8cdac92a60ba60eac6dcfec960d71f4ce2e94c",
-      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.6/WK_Store_V1.2.6.elf",
+      "sha256": "b4ac1db51a354ec1e3b192d4069f9abcc6dc2f7e7aeb9342e41c8de4ce904501",
+      "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_V1.2.7.elf",
       "stars": 47
     },
     {
@@ -191,15 +191,15 @@
       "icon": "https://avatars.githubusercontent.com/u/9498332?v=4&s=256",
       "filename": "ElKerninoStuff.elf",
       "path": "hen/ElKerninoStuff.elf",
-      "url": "https://github.com/Fenix46/kstuff-ng-14.23/releases/download/v0.1.3/kstuff.elf",
+      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.4/kstuff.elf",
       "description": "kstuff-ng for PS5 14.00-14.42 with PS4/PS5 fPKG support (Fenix46)",
-      "version": "v0.1.3",
+      "version": "v0.1.4",
       "category": "HEN",
       "author": "Fenix46",
       "size": 2031528,
-      "checksum": "c84ffeb09eb91c861d4a9ea523dd4c4c8237e04781242c1ec89237f33dd8b6b5",
-      "sha256": "c84ffeb09eb91c861d4a9ea523dd4c4c8237e04781242c1ec89237f33dd8b6b5",
-      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.23/releases/download/v0.1.3/kstuff.elf",
+      "checksum": "f8bcdcb34d06631cdc307df6a4b5aab83c09bb1fc6eb839470f4ddfbea02f4d9",
+      "sha256": "f8bcdcb34d06631cdc307df6a4b5aab83c09bb1fc6eb839470f4ddfbea02f4d9",
+      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.4/kstuff.elf",
       "github_latest": {
         "repo": "Fenix46/kstuff-ng-14.23",
         "asset": "^kstuff\\.elf$"
@@ -499,19 +499,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.2/ps5upload-14.0.2.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.3/ps5upload-14.0.3.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.2",
+      "version": "v14.0.3",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12656672,
-      "checksum": "4af4aea29b8d954b2c0244ba437ecb967dddf89c42184b4bae6b94ebe74a6ef2",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.2/ps5upload-14.0.2.elf",
+      "size": 12691768,
+      "checksum": "1f6d1dfd397e630b9cd92cd0bccad23bac290b509482651b93f513bf435871ee",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.3/ps5upload-14.0.3.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "4af4aea29b8d954b2c0244ba437ecb967dddf89c42184b4bae6b94ebe74a6ef2",
+      "sha256": "1f6d1dfd397e630b9cd92cd0bccad23bac290b509482651b93f513bf435871ee",
       "stars": 1822
     },
     {
@@ -1749,7 +1749,7 @@
         "repo": "xvvulcanvx/PS5-TabShifter",
         "asset": "^TabShifter\\.elf$"
       },
-      "stars": 111
+      "stars": 123
     },
     {
       "name": "PrefBar.elf",
