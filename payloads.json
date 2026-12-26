@@ -72,7 +72,7 @@
       },
       "sha256": "23bf9d4840b1fd84ad5af77ed988e6107dfcfb07d391737476885f20d7cf87b0",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.8/WK_Store_V1.2.8.elf",
-      "stars": 53
+      "stars": 59
     },
     {
       "name": "wk-autoloader.elf",
@@ -92,7 +92,7 @@
       },
       "sha256": "609bfaeeab4185ddd430e18400df4f2291f257b3ca7a49ec1587d63eda82b5a7",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.8/WK_Autoloader_V1.2.8.elf",
-      "stars": 53
+      "stars": 59
     },
     {
       "name": "wk-store-restore.elf",
@@ -112,7 +112,7 @@
       },
       "sha256": "0acead7b00b1b66df2c0de684c84a8d74ac096fd4033b388067eb0042c9bc172",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_Restore_V1.2.7.elf",
-      "stars": 53
+      "stars": 59
     },
     {
       "name": "launchpad-install.elf",
@@ -244,7 +244,7 @@
         "repo": "Fenix46/kstuff-ng-14.23",
         "asset": "^kstuff\\.elf$"
       },
-      "stars": 316
+      "stars": 406
     },
     {
       "name": "kstuff1.13-fpkg-dr-test8-rest-fast.elf",
@@ -474,7 +474,7 @@
         "repo": "BestPig/BackPork",
         "asset": "^ps5-backpork\\.elf$"
       },
-      "stars": 282
+      "stars": 311
     },
     {
       "name": "CheatRunner.elf",
@@ -539,19 +539,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.4/ps5upload-14.0.4.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.8/ps5upload-14.0.8.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.4",
+      "version": "v14.0.8",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12692008,
-      "checksum": "33ee581e70d5c66420b87cdd4cd9a20df0e2a7106e25e5201e390e0bd0047c27",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.4/ps5upload-14.0.4.elf",
+      "size": 12708568,
+      "checksum": "352eb6e6d003a365ccead2773c7a8f71da9d47f72b91ff3a8ccbe300a7ca6a4d",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.8/ps5upload-14.0.8.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "33ee581e70d5c66420b87cdd4cd9a20df0e2a7106e25e5201e390e0bd0047c27",
+      "sha256": "352eb6e6d003a365ccead2773c7a8f71da9d47f72b91ff3a8ccbe300a7ca6a4d",
       "stars": 1822
     },
     {
@@ -591,7 +591,7 @@
         "asset": "^ftpsrv-ps5-install\\.elf$"
       },
       "sha256": "50f413e2b5f35958fefec315a210fa39ee6f64bcc3f82f2c7568fd82fc889888",
-      "stars": 261
+      "stars": 292
     },
     {
       "name": "ftpsrv-ps5.elf",
@@ -611,7 +611,7 @@
         "asset": "^ftpsrv-ps5\\.elf$"
       },
       "sha256": "93a20d6279e41af4a3d7c5d19edfa7954711a30e6dee921f7a33f3e447ef2ab9",
-      "stars": 261
+      "stars": 292
     },
     {
       "name": "web-file-mgr.elf",
@@ -631,7 +631,7 @@
         "asset": "^web-file-mgr(-v[0-9.]+)?\\.elf$"
       },
       "sha256": "256cea35bffa7e3135561af3dab61e6aa258e91ecd6b6b41348e9a5f382cd9f8",
-      "stars": 454
+      "stars": 502
     },
     {
       "name": "wfm-7zip-helper.elf",
@@ -650,7 +650,7 @@
         "asset": "^wfm-7zip-helper\\.elf$"
       },
       "sha256": "d9ed8bfba5d674cb23ccbf51ac5c68248bc4e8439093ab68c33544b31115d03e",
-      "stars": 454
+      "stars": 502
     },
     {
       "name": "nanodns.elf",
@@ -765,7 +765,7 @@
         "repo": "X-F1REBALL-X/HearBridge-PS5",
         "asset": "^HearBridge-(PS5-)?[0-9.]+\\.elf$"
       },
-      "stars": 307
+      "stars": 341
     },
     {
       "name": "HearBridge-Browser.elf",
@@ -1148,15 +1148,15 @@
       "icon": "https://raw.githubusercontent.com/seregonwar/zftpd/8c3302284b73ee13b8d95671588c237c4ac7e334/web/img/zftpd-mark.png",
       "filename": "zftpd-ps5.elf",
       "path": "files/zftpd-ps5.elf",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/1.7.2/zftpd-ps5-v1.7.2.elf",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.8.0/zftpd-ps5-v1.8.0.elf",
       "description": "Fast FTP and HTTP file server.",
-      "version": "1.7.2",
+      "version": "1.8.0",
       "category": "Files",
       "author": "seregonwar",
-      "size": 486000,
-      "checksum": "5a7d51e6a0d4b825321db577787762c4f8835e84d4ee5c2931566356f77de39b",
-      "sha256": "5a7d51e6a0d4b825321db577787762c4f8835e84d4ee5c2931566356f77de39b",
-      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/1.7.2/zftpd-ps5-v1.7.2.elf",
+      "size": 486928,
+      "checksum": "797c5a62140e56abb2fd2ed8062a101d58cc3d4da4785eb8617093762eefdeac",
+      "sha256": "797c5a62140e56abb2fd2ed8062a101d58cc3d4da4785eb8617093762eefdeac",
+      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.0/zftpd-ps5-v1.8.0.elf",
       "github_latest": {
         "repo": "seregonwar/zftpd",
         "asset": "^zftpd-ps5(-v[0-9.]+)?\\.elf$"
@@ -1264,15 +1264,15 @@
       "icon": "https://raw.githubusercontent.com/s0liton/RommPS/78d0c98a384633dabc6cbb0c320ded9e299b0429/assets/icon0.png",
       "filename": "romm-sync.elf",
       "path": "storage/romm-sync.elf",
-      "url": "https://github.com/s0liton/RommPS/releases/download/v1.4.5/romm-sync.elf",
+      "url": "https://github.com/s0liton/RommPS/releases/download/v1.5.1/romm-sync.elf",
       "description": "RomM client: get games from your RomM server and sync saves both ways.",
-      "version": "v1.4.5",
+      "version": "v1.5.1",
       "category": "Game Storage",
       "author": "s0liton",
-      "size": 9846480,
-      "checksum": "f55d3cec2d9e5771962249f30cb953f0f7dd616c438e1e87b35965edee7956d4",
-      "sha256": "f55d3cec2d9e5771962249f30cb953f0f7dd616c438e1e87b35965edee7956d4",
-      "source_direct": "https://github.com/s0liton/RommPS/releases/download/v1.4.5/romm-sync.elf",
+      "size": 10038176,
+      "checksum": "1a37e8e80080f229e6ecc09223c694360a8e50e42466163a49452486105d3108",
+      "sha256": "1a37e8e80080f229e6ecc09223c694360a8e50e42466163a49452486105d3108",
+      "source_direct": "https://github.com/s0liton/RommPS/releases/download/v1.5.1/romm-sync.elf",
       "github_latest": {
         "repo": "s0liton/RommPS",
         "asset": "^romm-sync\\.elf$"
@@ -1474,15 +1474,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.4/PS5_Cooling_System_Center_v2.17.4.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.5/PS5_Cooling_System_Center_v2.17.5.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.17.4",
+      "version": "v2.17.5",
       "category": "System",
       "author": "strongt1me",
-      "size": 27510152,
-      "checksum": "4904b7285d538f49f458cb71327423f0141be769f4bc3e2b7ea09cf2a55ebaf3",
-      "sha256": "4904b7285d538f49f458cb71327423f0141be769f4bc3e2b7ea09cf2a55ebaf3",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.4/PS5_Cooling_System_Center_v2.17.4.elf",
+      "size": 27526536,
+      "checksum": "b0013cf1623edf717b60ceda86843268a5b570c2a84f39d088d08663c76d46af",
+      "sha256": "b0013cf1623edf717b60ceda86843268a5b570c2a84f39d088d08663c76d46af",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.5/PS5_Cooling_System_Center_v2.17.5.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
@@ -1514,15 +1514,15 @@
       "icon": "https://raw.githubusercontent.com/knutwurst/ps5-patchdl/cb7a86551b5daed2916518ccb2b5af957501f155/assets/icon0.png",
       "filename": "patchdl.elf",
       "path": "storage/patchdl.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf",
       "description": "Finds and downloads official game updates from your browser.",
-      "version": "v0.3.18",
+      "version": "v0.3.19",
       "category": "Game Storage",
       "author": "knutwurst",
       "size": 10483128,
-      "checksum": "e991d715f24ea23949d9684c8de7f08157b9addfe65fdf2725341f41f69eb560",
-      "sha256": "e991d715f24ea23949d9684c8de7f08157b9addfe65fdf2725341f41f69eb560",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf",
+      "checksum": "66b894fadfc2a9c29827b03a1121c2c552c60827f9dd2eaa6ede8a1af27d8c17",
+      "sha256": "66b894fadfc2a9c29827b03a1121c2c552c60827f9dd2eaa6ede8a1af27d8c17",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf",
       "github_latest": {
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
