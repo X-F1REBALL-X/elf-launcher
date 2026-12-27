@@ -231,20 +231,20 @@
       "icon": "https://avatars.githubusercontent.com/u/9498332?v=4&s=256",
       "filename": "ElKerninoStuff.elf",
       "path": "hen/ElKerninoStuff.elf",
-      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.4/kstuff.elf",
+      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.5/kstuff.elf",
       "description": "kstuff-ng for PS5 14.00-14.42 with PS4/PS5 fPKG support (Fenix46)",
-      "version": "v0.1.4",
+      "version": "v0.1.5",
       "category": "HEN",
       "author": "Fenix46",
       "size": 2031528,
-      "checksum": "f8bcdcb34d06631cdc307df6a4b5aab83c09bb1fc6eb839470f4ddfbea02f4d9",
-      "sha256": "f8bcdcb34d06631cdc307df6a4b5aab83c09bb1fc6eb839470f4ddfbea02f4d9",
-      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.4/kstuff.elf",
+      "checksum": "0c6c39e512a52aba6f5075dbb699a60aa76f9848e13e4f323e7f4115c577a7c2",
+      "sha256": "0c6c39e512a52aba6f5075dbb699a60aa76f9848e13e4f323e7f4115c577a7c2",
+      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.5/kstuff.elf",
       "github_latest": {
         "repo": "Fenix46/kstuff-ng-14.23",
         "asset": "^kstuff\\.elf$"
       },
-      "stars": 406
+      "stars": 506
     },
     {
       "name": "kstuff1.13-fpkg-dr-test8-rest-fast.elf",
@@ -481,19 +481,19 @@
       "icon": "https://raw.githubusercontent.com/notmaj0r/CheatRunner/ad582ab34f575be66e39a6d4dbc47cc7d284d135/CheatRunner.png",
       "filename": "CheatRunner.elf",
       "path": "tools/CheatRunner.elf",
-      "url": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.1/CheatRunner.elf",
+      "url": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.2/CheatRunner.elf",
       "description": "Loads cheats into a running game.",
-      "version": "v0.18.1",
+      "version": "v0.18.2",
       "category": "Mods & Saves",
       "author": "notmaj0r",
       "size": 8289200,
-      "checksum": "80535260027983f09fc9d131e11e13591de61ef5eeea458825598263862d2ce8",
-      "source_direct": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.1/CheatRunner.elf",
+      "checksum": "48876a10625637390b1a6cdb0849b97a67c363de1bb2de798b16b82f830c30f3",
+      "source_direct": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.2/CheatRunner.elf",
       "github_latest": {
         "repo": "notmaj0r/CheatRunner",
         "asset": "^CheatRunner\\.elf$"
       },
-      "sha256": "80535260027983f09fc9d131e11e13591de61ef5eeea458825598263862d2ce8",
+      "sha256": "48876a10625637390b1a6cdb0849b97a67c363de1bb2de798b16b82f830c30f3",
       "stars": 349
     },
     {
@@ -539,39 +539,39 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.8/ps5upload-14.0.8.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.8",
+      "version": "v14.0.10",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12708568,
-      "checksum": "352eb6e6d003a365ccead2773c7a8f71da9d47f72b91ff3a8ccbe300a7ca6a4d",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.8/ps5upload-14.0.8.elf",
+      "size": 12708576,
+      "checksum": "9d3048c8c164bdda3e18fc3e1d776f8ed5da17512f422fa9e91d1ab6f71ec08b",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "352eb6e6d003a365ccead2773c7a8f71da9d47f72b91ff3a8ccbe300a7ca6a4d",
-      "stars": 1822
+      "sha256": "9d3048c8c164bdda3e18fc3e1d776f8ed5da17512f422fa9e91d1ab6f71ec08b",
+      "stars": 2070
     },
     {
       "name": "BFpilot.elf",
       "icon": "https://raw.githubusercontent.com/ItsBlurf/BFpilot/93acd4b9486ba7d11208a26ff2db7dbb7386666f/assets-app/icon0.png",
       "filename": "BFpilot.elf",
       "path": "files/BFpilot.elf",
-      "url": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.1/bfpilot.elf",
+      "url": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.2/bfpilot.elf",
       "description": "File manager that opens in the browser.",
-      "version": "v0.5.1",
+      "version": "v0.5.2",
       "category": "Files",
       "author": "ItsBlurf",
       "size": 4536472,
-      "checksum": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
-      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.1/bfpilot.elf",
+      "checksum": "de742a41ce2ead97e3648345e77fcffe9860aeb9b28e6cd1102eabd5513058cf",
+      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.2/bfpilot.elf",
       "github_latest": {
         "repo": "ItsBlurf/BFpilot",
         "asset": "^bfpilot\\.elf$"
       },
-      "sha256": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
+      "sha256": "de742a41ce2ead97e3648345e77fcffe9860aeb9b28e6cd1102eabd5513058cf",
       "stars": 79
     },
     {
@@ -956,7 +956,7 @@
         "repo": "ps5-payload-dev/klogsrv",
         "asset": "^klogsrv-ps5\\.elf$"
       },
-      "stars": 34
+      "stars": 39
     },
     {
       "name": "notify_test.elf",
@@ -1065,7 +1065,7 @@
         "repo": "Pharaoh2k/ps5debug-NG",
         "asset": "^ps5debug-NG(_v[0-9.]+(-revision[0-9]+)?)?\\.elf$"
       },
-      "stars": 305,
+      "stars": 338,
       "sha256": "befc55b6209ebb3b51b820fe251a6ac6f7fb60f93ec20b3bda9c63a2b37cdc9d"
     },
     {
@@ -1128,35 +1128,35 @@
       "icon": "https://raw.githubusercontent.com/notmaj0r/ProsperoMgr/9dd11c5efc7f36bb85b3319348434e071ac99b21/source/frontend/public/icon-180.png",
       "filename": "ProsperoMgr.elf",
       "path": "files/ProsperoMgr.elf",
-      "url": "https://github.com/notmaj0r/ProsperoMgr/releases/download/v1.2.1/ProsperoMgr.elf",
+      "url": "https://github.com/notmaj0r/ProsperoMgr/releases/download/v1.2.2/ProsperoMgr.elf",
       "description": "Web file manager: browse, unpack ZIP/RAR, upload and download.",
-      "version": "v1.2.1",
+      "version": "v1.2.2",
       "category": "Files",
       "author": "notmaj0r",
-      "size": 9717896,
-      "checksum": "f9240e53ac5f035b36fb6eca2845dd49827eddfb133d1bbb2810b1a025db9c5b",
-      "sha256": "f9240e53ac5f035b36fb6eca2845dd49827eddfb133d1bbb2810b1a025db9c5b",
-      "source_direct": "https://github.com/notmaj0r/ProsperoMgr/releases/download/v1.2.1/ProsperoMgr.elf",
+      "size": 9566288,
+      "checksum": "642e132dbd4323a259a42278d32fd4f6ff8d3d74058b339ac689b5df998fb1b1",
+      "sha256": "642e132dbd4323a259a42278d32fd4f6ff8d3d74058b339ac689b5df998fb1b1",
+      "source_direct": "https://github.com/notmaj0r/ProsperoMgr/releases/download/v1.2.2/ProsperoMgr.elf",
       "github_latest": {
         "repo": "notmaj0r/ProsperoMgr",
         "asset": "^ProsperoMgr\\.elf$"
       },
-      "stars": 417
+      "stars": 459
     },
     {
       "name": "zftpd-ps5.elf",
       "icon": "https://raw.githubusercontent.com/seregonwar/zftpd/8c3302284b73ee13b8d95671588c237c4ac7e334/web/img/zftpd-mark.png",
       "filename": "zftpd-ps5.elf",
       "path": "files/zftpd-ps5.elf",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.8.0/zftpd-ps5-v1.8.0.elf",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-v1.8.1.elf",
       "description": "Fast FTP and HTTP file server.",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "category": "Files",
       "author": "seregonwar",
       "size": 486928,
-      "checksum": "797c5a62140e56abb2fd2ed8062a101d58cc3d4da4785eb8617093762eefdeac",
-      "sha256": "797c5a62140e56abb2fd2ed8062a101d58cc3d4da4785eb8617093762eefdeac",
-      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.0/zftpd-ps5-v1.8.0.elf",
+      "checksum": "9765b248051c3a4a73f895cf651f8e71032b9ed1514ba3b1415e4b8b9b2d6418",
+      "sha256": "9765b248051c3a4a73f895cf651f8e71032b9ed1514ba3b1415e4b8b9b2d6418",
+      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-v1.8.1.elf",
       "github_latest": {
         "repo": "seregonwar/zftpd",
         "asset": "^zftpd-ps5(-v[0-9.]+)?\\.elf$"
@@ -1244,15 +1244,15 @@
       "icon": "https://raw.githubusercontent.com/manos555555/PS5-Suite/650145210358642163acc9742b77c0effb6fb2f8/payload/ps5_icon.png",
       "filename": "ps5_suite_server.elf",
       "path": "files/ps5_suite_server.elf",
-      "url": "https://github.com/manos555555/PS5-Suite/releases/download/v8.2.0/ps5_suite_server.elf",
+      "url": "https://github.com/manos555555/PS5-Suite/releases/download/v8.2.2/ps5_suite_server.elf",
       "description": "Server for the PS5-Suite PC/Android app: transfers, mounting, PKG installs.",
-      "version": "v8.2.0",
+      "version": "v8.2.2",
       "category": "Files",
       "author": "manos555555",
-      "size": 1901104,
-      "checksum": "045a97f209ffc65bff1f8bea7f42d0e8d98fa1d574b894ec7a614a676f9a91a2",
-      "sha256": "045a97f209ffc65bff1f8bea7f42d0e8d98fa1d574b894ec7a614a676f9a91a2",
-      "source_direct": "https://github.com/manos555555/PS5-Suite/releases/download/v8.2.0/ps5_suite_server.elf",
+      "size": 1933920,
+      "checksum": "6b6611e9d3c7cbee3e970d413962e83567609d3bdbdcc5ba786f473c31e72afa",
+      "sha256": "6b6611e9d3c7cbee3e970d413962e83567609d3bdbdcc5ba786f473c31e72afa",
+      "source_direct": "https://github.com/manos555555/PS5-Suite/releases/download/v8.2.2/ps5_suite_server.elf",
       "github_latest": {
         "repo": "manos555555/PS5-Suite",
         "asset": "^ps5_suite_server\\.elf$"
@@ -1297,7 +1297,7 @@
         "repo": "diegobarbosaa/OmniPad-PS5",
         "asset": "^OmniPad-PS5-[0-9][0-9A-Za-z.-]*\\.elf$"
       },
-      "stars": 93
+      "stars": 103
     },
     {
       "name": "AnyPad-PS5.elf",
@@ -1474,15 +1474,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.5/PS5_Cooling_System_Center_v2.17.5.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.6/PS5_Cooling_System_Center_v2.17.6.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.17.5",
+      "version": "v2.17.6",
       "category": "System",
       "author": "strongt1me",
       "size": 27526536,
-      "checksum": "b0013cf1623edf717b60ceda86843268a5b570c2a84f39d088d08663c76d46af",
-      "sha256": "b0013cf1623edf717b60ceda86843268a5b570c2a84f39d088d08663c76d46af",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.5/PS5_Cooling_System_Center_v2.17.5.elf",
+      "checksum": "a2d6e736e3577c72bcd9c1cddf4d27783bbbb81cd29f4d979aaaaf3b45c02c09",
+      "sha256": "a2d6e736e3577c72bcd9c1cddf4d27783bbbb81cd29f4d979aaaaf3b45c02c09",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.6/PS5_Cooling_System_Center_v2.17.6.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
@@ -1796,20 +1796,20 @@
       "icon": "https://avatars.githubusercontent.com/u/155997454?v=4&s=256",
       "filename": "PrefBar.elf",
       "path": "tools/PrefBar.elf",
-      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.1/Prefbar_V0.4.1.elf",
+      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.2/Prefbar_V0.4.2.elf",
       "description": "Standalone on-screen performance overlay: FPS, temps, clocks, fan, RAM.",
-      "version": "v0.4.1",
+      "version": "v0.4.2",
       "category": "Mods & Saves",
       "author": "X1NONs",
       "size": 1201200,
-      "checksum": "a6e53f7d6143bb22941ef72d3e808058bf42e5e9f10b48f4f6d78526f9fa4fcf",
-      "sha256": "a6e53f7d6143bb22941ef72d3e808058bf42e5e9f10b48f4f6d78526f9fa4fcf",
-      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.1/Prefbar_V0.4.1.elf",
+      "checksum": "14e47720dd657506027e1fc629c6e49107d18dfb5f28d94ee1238106ae6e8b53",
+      "sha256": "14e47720dd657506027e1fc629c6e49107d18dfb5f28d94ee1238106ae6e8b53",
+      "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.2/Prefbar_V0.4.2.elf",
       "github_latest": {
         "repo": "X1NONs/PrefBar",
         "asset": "^Prefbar_V[0-9.]+\\.elf$"
       },
-      "stars": 180
+      "stars": 199
     },
     {
       "name": "ps5cleanup.elf",
