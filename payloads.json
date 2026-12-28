@@ -231,15 +231,15 @@
       "icon": "https://avatars.githubusercontent.com/u/9498332?v=4&s=256",
       "filename": "ElKerninoStuff.elf",
       "path": "hen/ElKerninoStuff.elf",
-      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.5/kstuff.elf",
+      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.6/kstuff.elf",
       "description": "kstuff-ng for PS5 14.00-14.42 with PS4/PS5 fPKG support (Fenix46)",
-      "version": "v0.1.5",
+      "version": "v0.1.6",
       "category": "HEN",
       "author": "Fenix46",
-      "size": 2031528,
-      "checksum": "0c6c39e512a52aba6f5075dbb699a60aa76f9848e13e4f323e7f4115c577a7c2",
-      "sha256": "0c6c39e512a52aba6f5075dbb699a60aa76f9848e13e4f323e7f4115c577a7c2",
-      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.5/kstuff.elf",
+      "size": 2101912,
+      "checksum": "d9fed3a5a854c1b8a4dc24e5ad69e7fe4b33e60bda374d710b49d60f53dc74b9",
+      "sha256": "d9fed3a5a854c1b8a4dc24e5ad69e7fe4b33e60bda374d710b49d60f53dc74b9",
+      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.6/kstuff.elf",
       "github_latest": {
         "repo": "Fenix46/kstuff-ng-14.23",
         "asset": "^kstuff\\.elf$"
@@ -388,7 +388,7 @@
         "repo": "EchoStretch/ps5-app-dumper",
         "asset": "^ps5-app-dumper(_v[0-9.]+)?\\.elf$"
       },
-      "stars": 223
+      "stars": 250
     },
     {
       "name": "shadowmountplus.elf",
@@ -408,7 +408,7 @@
         "asset": "^shadowmountplus\\.elf$"
       },
       "sha256": "ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e",
-      "stars": 1823
+      "stars": 2006
     },
     {
       "name": "SMPlusGui.elf",
@@ -539,19 +539,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.14/ps5upload-14.0.14.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.10",
+      "version": "v14.0.14",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12708576,
-      "checksum": "9d3048c8c164bdda3e18fc3e1d776f8ed5da17512f422fa9e91d1ab6f71ec08b",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
+      "size": 12920440,
+      "checksum": "2427be05dea27187101cb068672e4329243a5bdb6f74814577e0cd1ba2b13e7f",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.14/ps5upload-14.0.14.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "9d3048c8c164bdda3e18fc3e1d776f8ed5da17512f422fa9e91d1ab6f71ec08b",
+      "sha256": "2427be05dea27187101cb068672e4329243a5bdb6f74814577e0cd1ba2b13e7f",
       "stars": 2070
     },
     {
@@ -669,7 +669,7 @@
         "repo": "drakmor/nanoDNS",
         "asset": "^nanodns\\.elf$"
       },
-      "stars": 809,
+      "stars": 899,
       "sha256": "9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464"
     },
     {
@@ -1053,20 +1053,20 @@
       "icon": "https://avatars.githubusercontent.com/u/5753365?v=4&s=256",
       "filename": "ps5debug-NG.elf",
       "path": "tools/ps5debug-NG.elf",
-      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.4/ps5debug-NG_v1.3.4.elf",
+      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.5/ps5debug-NG_v1.3.5.elf",
       "description": "Debugger that runs inside SceShellCore.",
-      "version": "1.3.4",
+      "version": "1.3.5",
       "category": "Dev Tools",
       "author": "Pharaoh2k",
       "size": 4076072,
-      "checksum": "befc55b6209ebb3b51b820fe251a6ac6f7fb60f93ec20b3bda9c63a2b37cdc9d",
-      "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.4/ps5debug-NG_v1.3.4.elf",
+      "checksum": "a71392faca9a02439973f82daac72180f22a1bae1054b6f3d8dae81af22bddf1",
+      "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.5/ps5debug-NG_v1.3.5.elf",
       "github_latest": {
         "repo": "Pharaoh2k/ps5debug-NG",
         "asset": "^ps5debug-NG(_v[0-9.]+(-revision[0-9]+)?)?\\.elf$"
       },
       "stars": 338,
-      "sha256": "befc55b6209ebb3b51b820fe251a6ac6f7fb60f93ec20b3bda9c63a2b37cdc9d"
+      "sha256": "a71392faca9a02439973f82daac72180f22a1bae1054b6f3d8dae81af22bddf1"
     },
     {
       "name": "shsrv-ps5.elf",
@@ -1319,15 +1319,15 @@
       "icon": "https://avatars.githubusercontent.com/u/3332298?v=4&s=256",
       "filename": "garlic-worker-ps5.elf",
       "path": "tools/garlic-worker-ps5.elf",
-      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf",
+      "url": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.15/garlic-worker-ps5.elf",
       "description": "Helper payload for garlic-savemgr.",
-      "version": "v1.7.13",
+      "version": "v1.7.15",
       "category": "Mods & Saves",
       "author": "earthonion",
-      "size": 263936,
-      "checksum": "c3f4c3f4a29ddfa9dbb93cd6e925becfa2ee9d69ab606f790e673e7424c928a1",
-      "sha256": "c3f4c3f4a29ddfa9dbb93cd6e925becfa2ee9d69ab606f790e673e7424c928a1",
-      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf",
+      "size": 264024,
+      "checksum": "a59ec19b23f0812ff7b4b444e3206c2f1f9686ac8fb2766138f49cae4f32887a",
+      "sha256": "a59ec19b23f0812ff7b4b444e3206c2f1f9686ac8fb2766138f49cae4f32887a",
+      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.15/garlic-worker-ps5.elf",
       "github_latest": {
         "repo": "earthonion/garlic-worker",
         "asset": "^garlic-worker-ps5\\.elf$"
@@ -1352,7 +1352,7 @@
         "repo": "owendswang/ps5-syslang",
         "asset": "^(ps5-)?syslang-en-US(-v[0-9.]+)?\\.elf$"
       },
-      "stars": 153
+      "stars": 172
     },
     {
       "name": "ps5-date-time-sync.elf",
@@ -1514,15 +1514,15 @@
       "icon": "https://raw.githubusercontent.com/knutwurst/ps5-patchdl/cb7a86551b5daed2916518ccb2b5af957501f155/assets/icon0.png",
       "filename": "patchdl.elf",
       "path": "storage/patchdl.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf",
       "description": "Finds and downloads official game updates from your browser.",
-      "version": "v0.3.19",
+      "version": "v0.3.20",
       "category": "Game Storage",
       "author": "knutwurst",
-      "size": 10483128,
-      "checksum": "66b894fadfc2a9c29827b03a1121c2c552c60827f9dd2eaa6ede8a1af27d8c17",
-      "sha256": "66b894fadfc2a9c29827b03a1121c2c552c60827f9dd2eaa6ede8a1af27d8c17",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf",
+      "size": 10501616,
+      "checksum": "8489503dbc0f66b966c6083bcec1803e66071834101c80d895334605ddb30cae",
+      "sha256": "8489503dbc0f66b966c6083bcec1803e66071834101c80d895334605ddb30cae",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf",
       "github_latest": {
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
@@ -1756,15 +1756,15 @@
       "icon": "https://raw.githubusercontent.com/cedsaill3/Launcher5/main/launcher/assets/fakeapp/icon0.png",
       "filename": "launcher5.elf",
       "path": "apps/launcher5.elf",
-      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.25/launcher5.elf",
+      "url": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.27/launcher5.elf",
       "description": "Game loader with Cover Flow, grid, carousel, themes and payload management.",
-      "version": "v2.5.25",
+      "version": "v2.5.27",
       "category": "Loader",
       "author": "cedsaill",
-      "size": 59655744,
-      "checksum": "39d77426aff8a2fc2c1761ba6a94558baad683241fb16714472fe7bf9c826253",
-      "sha256": "39d77426aff8a2fc2c1761ba6a94558baad683241fb16714472fe7bf9c826253",
-      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.25/launcher5.elf",
+      "size": 59688888,
+      "checksum": "768da7388d9ab272a7b91dd293768049d97fc244a35466129239c37d01690359",
+      "sha256": "768da7388d9ab272a7b91dd293768049d97fc244a35466129239c37d01690359",
+      "source_direct": "https://github.com/cedsaill3/Launcher5/releases/download/v2.5.27/launcher5.elf",
       "github_latest": {
         "repo": "cedsaill3/Launcher5",
         "asset": "^launcher5\\.elf$"
@@ -1829,7 +1829,7 @@
         "repo": "xXBneutzerNameXx/PS5-Cleanup",
         "asset": "^ps5cleanup_v[0-9.]+\\.elf$"
       },
-      "stars": 196
+      "stars": 223
     },
     {
       "name": "usb_format.elf",
