@@ -191,19 +191,19 @@
       "icon": "https://raw.githubusercontent.com/aydencharles/onionHEN/b23ffe674b2de9f62fe634944c9230ff149d593a/assets/logo.png",
       "filename": "onionHEN.elf",
       "path": "hen/onionHEN.elf",
-      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta10/OnionHEN.elf",
+      "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.1.0/OnionHEN.elf",
       "description": "HEN stack: ShellUI toolbox, fPKG, plugins, and cheats.",
-      "version": "v1.0.0-beta10",
+      "version": "v1.1.0",
       "category": "HEN",
       "author": "aydencharles",
-      "size": 1771344,
-      "checksum": "5da49a32c9b555e075834224e10ef788bf6b8fb0978ddb7dac501795b2b0f44b",
-      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta10/OnionHEN.elf",
+      "size": 1773536,
+      "checksum": "a88f144b6b4b9c034ed54589be2193dcfa05c913f7391f5071ed78d5b5c36b67",
+      "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.1.0/OnionHEN.elf",
       "github_latest": {
         "repo": "aydencharles/onionHEN",
         "asset": "^[Oo]nionHEN\\.elf$"
       },
-      "sha256": "5da49a32c9b555e075834224e10ef788bf6b8fb0978ddb7dac501795b2b0f44b",
+      "sha256": "a88f144b6b4b9c034ed54589be2193dcfa05c913f7391f5071ed78d5b5c36b67",
       "stars": 738
     },
     {
@@ -231,15 +231,15 @@
       "icon": "https://avatars.githubusercontent.com/u/9498332?v=4&s=256",
       "filename": "ElKerninoStuff.elf",
       "path": "hen/ElKerninoStuff.elf",
-      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.7/kstuff.elf",
+      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.9/kstuff.elf",
       "description": "kstuff-ng for PS5 14.00-14.42 with PS4/PS5 fPKG support (Fenix46)",
-      "version": "v0.1.7",
+      "version": "v0.1.9",
       "category": "HEN",
       "author": "Fenix46",
-      "size": 2093736,
-      "checksum": "f5d7b79fa77aea4f26bdd1396c2c3013f3316b9737ade499bba3ec4a121429da",
-      "sha256": "f5d7b79fa77aea4f26bdd1396c2c3013f3316b9737ade499bba3ec4a121429da",
-      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.7/kstuff.elf",
+      "size": 2110408,
+      "checksum": "c5bcd8141fb73ff896644a597ef502380f4c5a3631ca7032f7b27b13a111117b",
+      "sha256": "c5bcd8141fb73ff896644a597ef502380f4c5a3631ca7032f7b27b13a111117b",
+      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.9/kstuff.elf",
       "github_latest": {
         "repo": "Fenix46/kstuff-ng-14.23",
         "asset": "^kstuff\\.elf$"
@@ -309,7 +309,7 @@
         "asset": "^pkg-manager(_v[0-9.]+)?\\.elf$"
       },
       "sha256": "ca0917b574e5ddf9bfc9569e4bbda982486bcb143dd3a0574daa859b555e67d4",
-      "stars": 298
+      "stars": 330
     },
     {
       "name": "pkg_install.elf",
@@ -539,19 +539,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.15/ps5upload-14.0.15.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.19/ps5upload-14.0.19.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.15",
+      "version": "v14.0.19",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12921552,
-      "checksum": "2a550b9f2e798525a274ae69b7d5d6712d7688ff3fa2bcf2d84b14b83502ad0f",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.15/ps5upload-14.0.15.elf",
+      "size": 12922344,
+      "checksum": "154a8affe006526d4b8ecfbfee31b4ab8e5030c3c8257ba7a1cf07b70de99fd7",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.19/ps5upload-14.0.19.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "2a550b9f2e798525a274ae69b7d5d6712d7688ff3fa2bcf2d84b14b83502ad0f",
+      "sha256": "154a8affe006526d4b8ecfbfee31b4ab8e5030c3c8257ba7a1cf07b70de99fd7",
       "stars": 2070
     },
     {
@@ -1065,7 +1065,7 @@
         "repo": "Pharaoh2k/ps5debug-NG",
         "asset": "^ps5debug-NG(_v[0-9.]+(-revision[0-9]+)?)?\\.elf$"
       },
-      "stars": 338,
+      "stars": 373,
       "sha256": "a71392faca9a02439973f82daac72180f22a1bae1054b6f3d8dae81af22bddf1"
     },
     {
@@ -1148,15 +1148,15 @@
       "icon": "https://raw.githubusercontent.com/seregonwar/zftpd/8c3302284b73ee13b8d95671588c237c4ac7e334/web/img/zftpd-mark.png",
       "filename": "zftpd-ps5.elf",
       "path": "files/zftpd-ps5.elf",
-      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-v1.8.1.elf",
+      "url": "https://github.com/seregonwar/zftpd/releases/download/v1.9.0/zftpd-ps5-v1.9.0.elf",
       "description": "Fast FTP and HTTP file server.",
-      "version": "1.8.1",
+      "version": "1.9.0",
       "category": "Files",
       "author": "seregonwar",
-      "size": 486928,
-      "checksum": "9765b248051c3a4a73f895cf651f8e71032b9ed1514ba3b1415e4b8b9b2d6418",
-      "sha256": "9765b248051c3a4a73f895cf651f8e71032b9ed1514ba3b1415e4b8b9b2d6418",
-      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.8.1/zftpd-ps5-v1.8.1.elf",
+      "size": 487880,
+      "checksum": "17a245b6ef85bfcc887c177869f556cba8c0c0fdaf78792c480b4fce81b3e686",
+      "sha256": "17a245b6ef85bfcc887c177869f556cba8c0c0fdaf78792c480b4fce81b3e686",
+      "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.9.0/zftpd-ps5-v1.9.0.elf",
       "github_latest": {
         "repo": "seregonwar/zftpd",
         "asset": "^zftpd-ps5(-v[0-9.]+)?\\.elf$"
@@ -1244,15 +1244,15 @@
       "icon": "https://raw.githubusercontent.com/manos555555/PS5-Suite/650145210358642163acc9742b77c0effb6fb2f8/payload/ps5_icon.png",
       "filename": "ps5_suite_server.elf",
       "path": "files/ps5_suite_server.elf",
-      "url": "https://github.com/manos555555/PS5-Suite/releases/download/v8.2.2/ps5_suite_server.elf",
+      "url": "https://github.com/manos555555/PS5-Suite/releases/download/v8.3.0/ps5_suite_server.elf",
       "description": "Server for the PS5-Suite PC/Android app: transfers, mounting, PKG installs.",
-      "version": "v8.2.2",
+      "version": "v8.3.0",
       "category": "Files",
       "author": "manos555555",
-      "size": 1933920,
-      "checksum": "6b6611e9d3c7cbee3e970d413962e83567609d3bdbdcc5ba786f473c31e72afa",
-      "sha256": "6b6611e9d3c7cbee3e970d413962e83567609d3bdbdcc5ba786f473c31e72afa",
-      "source_direct": "https://github.com/manos555555/PS5-Suite/releases/download/v8.2.2/ps5_suite_server.elf",
+      "size": 2081392,
+      "checksum": "faf0867bf903e61f37aa44afc892182acdcfbde39e52719f11d1532b199a8cd2",
+      "sha256": "faf0867bf903e61f37aa44afc892182acdcfbde39e52719f11d1532b199a8cd2",
+      "source_direct": "https://github.com/manos555555/PS5-Suite/releases/download/v8.3.0/ps5_suite_server.elf",
       "github_latest": {
         "repo": "manos555555/PS5-Suite",
         "asset": "^ps5_suite_server\\.elf$"
@@ -1332,7 +1332,7 @@
         "repo": "earthonion/garlic-worker",
         "asset": "^garlic-worker-ps5\\.elf$"
       },
-      "stars": 37
+      "stars": 42
     },
     {
       "name": "ps5-syslang-en-US.elf",
@@ -1359,15 +1359,15 @@
       "icon": "https://avatars.githubusercontent.com/u/278731968?v=4&s=256",
       "filename": "ps5-date-time-sync.elf",
       "path": "system/ps5-date-time-sync.elf",
-      "url": "https://github.com/kerrdec97/ps5-date-time-sync/releases/download/v1.0.0/ps5-date-time-sync.elf",
+      "url": "https://github.com/kerrdec97/ps5-date-time-sync/releases/download/v1.1.0/ps5-date-time-sync.elf",
       "description": "Sets the date and time from internet time servers.",
-      "version": "v1.0.0",
+      "version": "v1.1.0",
       "category": "System",
       "author": "kerrdec97",
-      "size": 130240,
-      "checksum": "91806229803845930b2173174e1afeadf509e4c171f6396788f929558fad6849",
-      "sha256": "91806229803845930b2173174e1afeadf509e4c171f6396788f929558fad6849",
-      "source_direct": "https://github.com/kerrdec97/ps5-date-time-sync/releases/download/v1.0.0/ps5-date-time-sync.elf",
+      "size": 131576,
+      "checksum": "c6c9633615f0d6b1bdaae9195b3eefac8df5f3c7f1179117c92ac93f2c329357",
+      "sha256": "c6c9633615f0d6b1bdaae9195b3eefac8df5f3c7f1179117c92ac93f2c329357",
+      "source_direct": "https://github.com/kerrdec97/ps5-date-time-sync/releases/download/v1.1.0/ps5-date-time-sync.elf",
       "github_latest": {
         "repo": "kerrdec97/ps5-date-time-sync",
         "asset": "^ps5-date-time-sync\\.elf$"
@@ -1527,7 +1527,7 @@
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
       },
-      "stars": 495
+      "stars": 548
     },
     {
       "name": "glm.elf",
@@ -1589,20 +1589,20 @@
       "icon": "https://raw.githubusercontent.com/MisterTemaki/snes9xPS5/e1a8d0249f877e548feff347818d1ad13feb42c5/ps5/app/sce_sys/icon0.png",
       "filename": "Snes9xPS5.elf",
       "path": "media/Snes9xPS5.elf",
-      "url": "https://github.com/MisterTemaki/snes9xPS5/releases/download/v2.12/Snes9xPS5-v2.12.elf",
+      "url": "https://github.com/MisterTemaki/snes9xPS5/releases/download/v2.13/Snes9xPS5-v2.13.elf",
       "description": "SNES emulator (Snes9x).",
-      "version": "v2.12",
+      "version": "v2.13",
       "category": "Media",
       "author": "MisterTemaki",
-      "size": 20241288,
-      "checksum": "2a7143dfe4c8c4071a1e7e50c59e841c8ff68dc15e1342c92bcd2788be10cfd3",
-      "sha256": "2a7143dfe4c8c4071a1e7e50c59e841c8ff68dc15e1342c92bcd2788be10cfd3",
-      "source_direct": "https://github.com/MisterTemaki/snes9xPS5/releases/download/v2.12/Snes9xPS5-v2.12.elf",
+      "size": 20339792,
+      "checksum": "be91f5431066e570108e900bb81e4abe57aa8ed9eb136087464db2c085127911",
+      "sha256": "be91f5431066e570108e900bb81e4abe57aa8ed9eb136087464db2c085127911",
+      "source_direct": "https://github.com/MisterTemaki/snes9xPS5/releases/download/v2.13/Snes9xPS5-v2.13.elf",
       "github_latest": {
         "repo": "MisterTemaki/snes9xPS5",
         "asset": "^Snes9xPS5(-v[0-9.]+)?\\.elf$"
       },
-      "stars": 67
+      "stars": 74
     },
     {
       "name": "librespot-ps5.elf",
@@ -1658,7 +1658,7 @@
         "repo": "Marice/ps5-exporter",
         "asset": "^ps5-exporter\\.elf$"
       },
-      "stars": 13
+      "stars": 18
     },
     {
       "name": "airpsx.elf",
