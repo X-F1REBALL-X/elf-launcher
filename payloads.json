@@ -204,7 +204,7 @@
         "asset": "^[Oo]nionHEN\\.elf$"
       },
       "sha256": "a88f144b6b4b9c034ed54589be2193dcfa05c913f7391f5071ed78d5b5c36b67",
-      "stars": 738
+      "stars": 819
     },
     {
       "name": "kstuff-lite.elf",
@@ -539,19 +539,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.19/ps5upload-14.0.19.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.21/ps5upload-14.0.21.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.19",
+      "version": "v14.0.21",
       "category": "Files",
       "author": "phantomptr",
-      "size": 12922344,
-      "checksum": "154a8affe006526d4b8ecfbfee31b4ab8e5030c3c8257ba7a1cf07b70de99fd7",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.19/ps5upload-14.0.19.elf",
+      "size": 13047824,
+      "checksum": "390b682c869a2cb849260e53b3c6bfdb977c2f93f4eb5e91f9ef0eb4f804b9f4",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.21/ps5upload-14.0.21.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "154a8affe006526d4b8ecfbfee31b4ab8e5030c3c8257ba7a1cf07b70de99fd7",
+      "sha256": "390b682c869a2cb849260e53b3c6bfdb977c2f93f4eb5e91f9ef0eb4f804b9f4",
       "stars": 2070
     },
     {
@@ -618,19 +618,19 @@
       "icon": "https://raw.githubusercontent.com/owendswang/ps5-web-file-manager/3659cbbc40022e32229f9919f045018a988f2ef5/assets/icon0.png",
       "filename": "web-file-mgr.elf",
       "path": "files/web-file-mgr.elf",
-      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.18/web-file-mgr-v1.18.elf",
+      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.19/web-file-mgr-v1.19.elf",
       "description": "File manager with its own web page.",
-      "version": "v1.18",
+      "version": "v1.19",
       "category": "Files",
       "author": "owendswang",
-      "size": 1084968,
-      "checksum": "256cea35bffa7e3135561af3dab61e6aa258e91ecd6b6b41348e9a5f382cd9f8",
-      "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.18/web-file-mgr-v1.18.elf",
+      "size": 1101384,
+      "checksum": "c1f6cbbb0d38036cb86cb3e76c82e7bdf47d9cb108df84aca08d91b30db4712c",
+      "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.19/web-file-mgr-v1.19.elf",
       "github_latest": {
         "repo": "owendswang/ps5-web-file-manager",
         "asset": "^web-file-mgr(-v[0-9.]+)?\\.elf$"
       },
-      "sha256": "256cea35bffa7e3135561af3dab61e6aa258e91ecd6b6b41348e9a5f382cd9f8",
+      "sha256": "c1f6cbbb0d38036cb86cb3e76c82e7bdf47d9cb108df84aca08d91b30db4712c",
       "stars": 502
     },
     {
@@ -1237,7 +1237,7 @@
         "repo": "holdmysocks/ps5-tailscale",
         "asset": "^tailscale(-[0-9.]+)?\\.elf$"
       },
-      "stars": 95
+      "stars": 105
     },
     {
       "name": "ps5_suite_server.elf",
