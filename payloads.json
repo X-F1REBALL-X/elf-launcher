@@ -72,7 +72,7 @@
       },
       "sha256": "23bf9d4840b1fd84ad5af77ed988e6107dfcfb07d391737476885f20d7cf87b0",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.8/WK_Store_V1.2.8.elf",
-      "stars": 59
+      "stars": 65
     },
     {
       "name": "wk-autoloader.elf",
@@ -92,7 +92,7 @@
       },
       "sha256": "609bfaeeab4185ddd430e18400df4f2291f257b3ca7a49ec1587d63eda82b5a7",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.8/WK_Autoloader_V1.2.8.elf",
-      "stars": 59
+      "stars": 65
     },
     {
       "name": "wk-store-restore.elf",
@@ -112,7 +112,7 @@
       },
       "sha256": "0acead7b00b1b66df2c0de684c84a8d74ac096fd4033b388067eb0042c9bc172",
       "source_direct": "https://github.com/X-F1REBALL-X/wk-store/releases/download/v1.2.7/WK_Store_Restore_V1.2.7.elf",
-      "stars": 59
+      "stars": 65
     },
     {
       "name": "launchpad-install.elf",
@@ -231,20 +231,20 @@
       "icon": "https://avatars.githubusercontent.com/u/9498332?v=4&s=256",
       "filename": "ElKerninoStuff.elf",
       "path": "hen/ElKerninoStuff.elf",
-      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.9/kstuff.elf",
+      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.2.0/kstuff.elf",
       "description": "kstuff-ng for PS5 14.00-14.42 with PS4/PS5 fPKG support (Fenix46)",
-      "version": "v0.1.9",
+      "version": "v0.2.0",
       "category": "HEN",
       "author": "Fenix46",
-      "size": 2110408,
-      "checksum": "c5bcd8141fb73ff896644a597ef502380f4c5a3631ca7032f7b27b13a111117b",
-      "sha256": "c5bcd8141fb73ff896644a597ef502380f4c5a3631ca7032f7b27b13a111117b",
-      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.9/kstuff.elf",
+      "size": 2126808,
+      "checksum": "07805360bf759b0761520ba1f90ba7e32347a8776b5739edc49318e1af162e68",
+      "sha256": "07805360bf759b0761520ba1f90ba7e32347a8776b5739edc49318e1af162e68",
+      "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.2.0/kstuff.elf",
       "github_latest": {
         "repo": "Fenix46/kstuff-ng-14.23",
         "asset": "^kstuff\\.elf$"
       },
-      "stars": 583
+      "stars": 651
     },
     {
       "name": "kstuff1.13-fpkg-dr-test8-rest-fast.elf",
@@ -513,7 +513,7 @@
         "asset": "^Common_FPS_PS5(_v[0-9.]+)?\\.elf$"
       },
       "sha256": "9b647d6f38d395beaf613c1311d41bda72216cfc381fb17ec62ed4b6943eef5a",
-      "stars": 45
+      "stars": 50
     },
     {
       "name": "patch-bundle-loader-prospero.elf",
@@ -539,20 +539,20 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.21/ps5upload-14.0.21.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.23/ps5upload-14.0.23.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.21",
+      "version": "v14.0.23",
       "category": "Files",
       "author": "phantomptr",
-      "size": 13047824,
-      "checksum": "390b682c869a2cb849260e53b3c6bfdb977c2f93f4eb5e91f9ef0eb4f804b9f4",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.21/ps5upload-14.0.21.elf",
+      "size": 13068400,
+      "checksum": "2cc487c0492fe9c7d3a7ec2a248316f24e576c56d82c7159fcd8e1c21bcf0fae",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.23/ps5upload-14.0.23.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "390b682c869a2cb849260e53b3c6bfdb977c2f93f4eb5e91f9ef0eb4f804b9f4",
-      "stars": 2070
+      "sha256": "2cc487c0492fe9c7d3a7ec2a248316f24e576c56d82c7159fcd8e1c21bcf0fae",
+      "stars": 2290
     },
     {
       "name": "BFpilot.elf",
@@ -765,7 +765,7 @@
         "repo": "X-F1REBALL-X/HearBridge-PS5",
         "asset": "^HearBridge-(PS5-)?[0-9.]+\\.elf$"
       },
-      "stars": 341
+      "stars": 382
     },
     {
       "name": "HearBridge-Browser.elf",
@@ -1141,7 +1141,7 @@
         "repo": "notmaj0r/ProsperoMgr",
         "asset": "^ProsperoMgr\\.elf$"
       },
-      "stars": 459
+      "stars": 505
     },
     {
       "name": "zftpd-ps5.elf",
@@ -1244,15 +1244,15 @@
       "icon": "https://raw.githubusercontent.com/manos555555/PS5-Suite/650145210358642163acc9742b77c0effb6fb2f8/payload/ps5_icon.png",
       "filename": "ps5_suite_server.elf",
       "path": "files/ps5_suite_server.elf",
-      "url": "https://github.com/manos555555/PS5-Suite/releases/download/v8.3.0/ps5_suite_server.elf",
+      "url": "https://github.com/manos555555/PS5-Suite/releases/download/v8.3.4/ps5_suite_server.elf",
       "description": "Server for the PS5-Suite PC/Android app: transfers, mounting, PKG installs.",
-      "version": "v8.3.0",
+      "version": "v8.3.4",
       "category": "Files",
       "author": "manos555555",
-      "size": 2081392,
-      "checksum": "faf0867bf903e61f37aa44afc892182acdcfbde39e52719f11d1532b199a8cd2",
-      "sha256": "faf0867bf903e61f37aa44afc892182acdcfbde39e52719f11d1532b199a8cd2",
-      "source_direct": "https://github.com/manos555555/PS5-Suite/releases/download/v8.3.0/ps5_suite_server.elf",
+      "size": 2212192,
+      "checksum": "5d9bdb857e1fb1575351c6067b1a0b0e67c1b5870d7573fb6b03f5438e4b1c0c",
+      "sha256": "5d9bdb857e1fb1575351c6067b1a0b0e67c1b5870d7573fb6b03f5438e4b1c0c",
+      "source_direct": "https://github.com/manos555555/PS5-Suite/releases/download/v8.3.4/ps5_suite_server.elf",
       "github_latest": {
         "repo": "manos555555/PS5-Suite",
         "asset": "^ps5_suite_server\\.elf$"
@@ -1474,15 +1474,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.7/PS5_Cooling_System_Center_v2.17.7.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.8/PS5_Cooling_System_Center_v2.17.8.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.17.7",
+      "version": "v2.17.8",
       "category": "System",
       "author": "strongt1me",
-      "size": 27788680,
-      "checksum": "346f4ee502cb86d7fb9f395813186649227e166b855b54689126976a0b4b9e60",
-      "sha256": "346f4ee502cb86d7fb9f395813186649227e166b855b54689126976a0b4b9e60",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.7/PS5_Cooling_System_Center_v2.17.7.elf",
+      "size": 27854216,
+      "checksum": "88252b2ea7780bc3548e4822ba0de54ef1876a64f6f7c7f3b5ac4ecf3983fa27",
+      "sha256": "88252b2ea7780bc3548e4822ba0de54ef1876a64f6f7c7f3b5ac4ecf3983fa27",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.8/PS5_Cooling_System_Center_v2.17.8.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
@@ -1514,20 +1514,20 @@
       "icon": "https://raw.githubusercontent.com/knutwurst/ps5-patchdl/cb7a86551b5daed2916518ccb2b5af957501f155/assets/icon0.png",
       "filename": "patchdl.elf",
       "path": "storage/patchdl.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.22/patchdl_0.3.22.elf",
       "description": "Finds and downloads official game updates from your browser.",
-      "version": "v0.3.20",
+      "version": "v0.3.22",
       "category": "Game Storage",
       "author": "knutwurst",
-      "size": 10501616,
-      "checksum": "8489503dbc0f66b966c6083bcec1803e66071834101c80d895334605ddb30cae",
-      "sha256": "8489503dbc0f66b966c6083bcec1803e66071834101c80d895334605ddb30cae",
-      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf",
+      "size": 10518800,
+      "checksum": "a5948b62e618e790a1dfa50ee8d2cc11f9922ade5d1d5570549c15157c47b22b",
+      "sha256": "a5948b62e618e790a1dfa50ee8d2cc11f9922ade5d1d5570549c15157c47b22b",
+      "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.22/patchdl_0.3.22.elf",
       "github_latest": {
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
       },
-      "stars": 548
+      "stars": 635
     },
     {
       "name": "glm.elf",
@@ -1816,20 +1816,20 @@
       "icon": "https://avatars.githubusercontent.com/u/223144107?v=4&s=256",
       "filename": "ps5cleanup.elf",
       "path": "files/ps5cleanup.elf",
-      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.9/ps5cleanup_v1.9.elf",
+      "url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v2.0/ps5cleanup_v2.0.elf",
       "description": "List and delete games, saves and leftover files by name. Starts in test mode.",
-      "version": "v1.9",
+      "version": "v2.0",
       "category": "Files",
       "author": "da_Chris86",
-      "size": 24658032,
-      "checksum": "991f4840dd048a7dbca6a0d03dd6c977d67cc7880c34c19f12b89c396fb76367",
-      "sha256": "991f4840dd048a7dbca6a0d03dd6c977d67cc7880c34c19f12b89c396fb76367",
-      "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.9/ps5cleanup_v1.9.elf",
+      "size": 15172528,
+      "checksum": "de7a7ba7d8ca40ddbb5da025023ae659acf7b33e5bcc019642bdbd511aa83369",
+      "sha256": "de7a7ba7d8ca40ddbb5da025023ae659acf7b33e5bcc019642bdbd511aa83369",
+      "source_direct": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v2.0/ps5cleanup_v2.0.elf",
       "github_latest": {
         "repo": "xXBneutzerNameXx/PS5-Cleanup",
         "asset": "^ps5cleanup_v[0-9.]+\\.elf$"
       },
-      "stars": 223
+      "stars": 264
     },
     {
       "name": "usb_format.elf",
