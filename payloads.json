@@ -169,7 +169,7 @@
         "repo": "etaHEN/etaHEN",
         "asset": "^etaHEN(-[0-9.]+[A-Za-z]?)?\\.bin$"
       },
-      "stars": 851
+      "stars": 940
     },
     {
       "name": "Lapy-JB-Daemon.elf",
@@ -539,19 +539,19 @@
       "icon": "https://raw.githubusercontent.com/phantomptr/ps5upload/60bb7d2a21d1c0ccc2ad64709c7d7fbe8e52cba4/client/icons/linux/icon_256x256.png",
       "filename": "ps5upload.elf",
       "path": "apps/ps5upload.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.23/ps5upload-14.0.23.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.26/ps5upload-14.0.26.elf",
       "description": "Fast LAN transfer, PKG install, image mount, files, and payload send.",
-      "version": "v14.0.23",
+      "version": "v14.0.26",
       "category": "Files",
       "author": "phantomptr",
-      "size": 13068400,
-      "checksum": "2cc487c0492fe9c7d3a7ec2a248316f24e576c56d82c7159fcd8e1c21bcf0fae",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.23/ps5upload-14.0.23.elf",
+      "size": 13139688,
+      "checksum": "95654582521f1f68fe9ef1c757a7dae646bc9e15a91a1b37b04900908c9d5e39",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.26/ps5upload-14.0.26.elf",
       "github_latest": {
         "repo": "phantomptr/ps5upload",
         "asset": "^ps5upload(-[0-9.]+)?\\.elf$"
       },
-      "sha256": "2cc487c0492fe9c7d3a7ec2a248316f24e576c56d82c7159fcd8e1c21bcf0fae",
+      "sha256": "95654582521f1f68fe9ef1c757a7dae646bc9e15a91a1b37b04900908c9d5e39",
       "stars": 2290
     },
     {
@@ -638,18 +638,18 @@
       "icon": "https://raw.githubusercontent.com/owendswang/ps5-web-file-manager/3659cbbc40022e32229f9919f045018a988f2ef5/assets/icon0.png",
       "filename": "wfm-7zip-helper.elf",
       "path": "files/wfm-7zip-helper.elf",
-      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.18/wfm-7zip-helper.elf",
+      "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.19/wfm-7zip-helper.elf",
       "description": "Packs and unpacks archives for the web file manager.",
-      "version": "v1.18",
+      "version": "v1.19",
       "category": "Files",
       "author": "owendswang",
       "size": 1181448,
-      "checksum": "d9ed8bfba5d674cb23ccbf51ac5c68248bc4e8439093ab68c33544b31115d03e",
+      "checksum": "a67e978de362eac5f0b368fe86c8bfe9c8c60c06c6af573791d21992723137f8",
       "github_latest": {
         "repo": "owendswang/ps5-web-file-manager",
         "asset": "^wfm-7zip-helper\\.elf$"
       },
-      "sha256": "d9ed8bfba5d674cb23ccbf51ac5c68248bc4e8439093ab68c33544b31115d03e",
+      "sha256": "a67e978de362eac5f0b368fe86c8bfe9c8c60c06c6af573791d21992723137f8",
       "stars": 502
     },
     {
@@ -1474,15 +1474,15 @@
       "icon": "https://raw.githubusercontent.com/strongt1me/ps5-cooling-system-center-pro/87705e716e62a98d1134d02068aa29b9424ffb4b/tile/sce_sys/icon0.png",
       "filename": "PS5_Cooling_System_Center.elf",
       "path": "system/PS5_Cooling_System_Center.elf",
-      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.8/PS5_Cooling_System_Center_v2.17.8.elf",
+      "url": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.9/PS5_Cooling_System_Center_v2.17.9.elf",
       "description": "Fan control and temperature monitor with a web page.",
-      "version": "v2.17.8",
+      "version": "v2.17.9",
       "category": "System",
       "author": "strongt1me",
-      "size": 27854216,
-      "checksum": "88252b2ea7780bc3548e4822ba0de54ef1876a64f6f7c7f3b5ac4ecf3983fa27",
-      "sha256": "88252b2ea7780bc3548e4822ba0de54ef1876a64f6f7c7f3b5ac4ecf3983fa27",
-      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.8/PS5_Cooling_System_Center_v2.17.8.elf",
+      "size": 27903368,
+      "checksum": "4b8e9107ea5f31cd59acce2390c44c02bcb39671a17981110b8b1980f561af71",
+      "sha256": "4b8e9107ea5f31cd59acce2390c44c02bcb39671a17981110b8b1980f561af71",
+      "source_direct": "https://github.com/strongt1me/ps5-cooling-system-center-pro/releases/download/v2.17.9/PS5_Cooling_System_Center_v2.17.9.elf",
       "github_latest": {
         "repo": "strongt1me/ps5-cooling-system-center-pro",
         "asset": "^PS5_Cooling_System_Center(_v[0-9.]+)?\\.elf$"
@@ -1527,7 +1527,7 @@
         "repo": "knutwurst/ps5-patchdl",
         "asset": "^patchdl(_[0-9.]+)?\\.elf$"
       },
-      "stars": 635
+      "stars": 706
     },
     {
       "name": "glm.elf",
